@@ -164,6 +164,7 @@ def page(path, title, body, description, home=False, root=False):
   {'' if home else '<nav class="sidebar" aria-label="Main navigation">' + "".join(nav) + '</nav>'}
   <main id="main" class="content">
 {body}
+<footer class="site-footer"><p>Pallet is free to use under the <a href="{GITHUB}/blob/main/LICENSE">MIT License</a>. Designed and built by Mayank Jain in 2026.</p></footer>
   </main>
   {toc}
 </div>

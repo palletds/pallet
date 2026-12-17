@@ -201,7 +201,7 @@ body { -webkit-font-smoothing: antialiased; }
 
 /* Guides: sidebar, content and an on-this-page menu */
 .layout { grid-template-columns: 264px minmax(0, 1fr) 232px; }
-.content { max-width: 1000px; width: 100%; padding: var(--pallet-spacing-5xl) 56px 120px; }
+.content { max-width: 1000px; width: 100%; padding: var(--pallet-spacing-5xl) 56px 0; }
 .page-title { font-size: var(--pallet-h1-font-size); line-height: var(--pallet-h1-line-height); }
 .lead { color: var(--pallet-text-body); font-size: 20px; line-height: 30px; }
 section > h2 { padding-top: var(--pallet-spacing-lg); scroll-margin-top: 80px; }
@@ -222,7 +222,7 @@ section { scroll-margin-top: 80px; }
 .code-block pre { margin: 0; padding: var(--pallet-spacing-lg) var(--pallet-spacing-2xl) var(--pallet-spacing-2xl); white-space: pre-wrap; background: none; color: var(--pallet-text-default); border: 0; border-radius: 0; overflow-x: auto; }
 
 /* Home and full-width pages */
-.home-layout { max-width: 1280px; margin: 0 auto; padding: 0 var(--pallet-spacing-5xl) 120px; }
+.home-layout { max-width: 1280px; margin: 0 auto; padding: 0 var(--pallet-spacing-5xl); }
 .home-layout .content { max-width: none; padding: 0; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; margin: 0; padding: 72px 0 64px; }
 .hero h1 { margin: 0 0 var(--pallet-spacing-lg); font-size: var(--pallet-display-font-size); line-height: var(--pallet-display-line-height); font-weight: var(--pallet-display-font-weight); letter-spacing: -0.01em; }
@@ -577,6 +577,12 @@ kbd { font-weight: var(--pallet-label-semibold-font-weight); }
   .guide-bar__label, .guide-bar__text small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .guide-bar__text small { color: var(--pallet-text-body); font-size: 14px; line-height: 18px; font-weight: var(--pallet-body-font-weight); }
   .guide-bar a:focus-visible { outline: var(--pallet-border-weight-md) solid var(--pallet-border-focus); outline-offset: 2px; border-radius: var(--pallet-radius-md); }
-  body:has(.guide-bar) .content { padding-bottom: 120px; }
+  body:has(.guide-bar) .content { padding-bottom: 72px; }
   body.menu-open .guide-bar { display: none; }
 }
+
+/* Footer with the license, at the end of every page. */
+.site-footer { margin-top: var(--pallet-spacing-5xl); padding: var(--pallet-spacing-2xl) 0 var(--pallet-spacing-3xl); border-top: var(--pallet-border-weight-sm) solid var(--pallet-border-default); }
+.site-footer p { margin: 0; color: var(--pallet-text-body); font-size: 14px; line-height: 20px; }
+.site-footer a { color: var(--pallet-text-action); }
+.home-layout .site-footer { margin-top: 0; }
