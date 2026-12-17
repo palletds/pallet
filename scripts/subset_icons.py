@@ -17,9 +17,13 @@ for f in glob.glob("dist/*.js") + glob.glob("assets/*.js") + glob.glob("waybill/
     t = open(f).read()
     names.update(re.findall(r'pallet-icon[^>]*>([a-z_0-9]+)<', t))
     names.update(re.findall(r'textContent\s*=[^;]*?"([a-z_0-9]+)"', t))
+    # Helpers in waybill/assets/viewer.js, such as icon("arrow_back") and device("tablet", "tablet", ...).
+    names.update(re.findall(r'\bicon\("([a-z_0-9]+)"\)', t))
+    names.update(re.findall(r'\bdevice\("[^"]+",\s*"([a-z_0-9]+)"', t))
 # Icons that scripts swap in, such as the open and closed menu icon.
 names.update({"menu", "close", "keyboard_arrow_up", "keyboard_arrow_down"})
 names.discard("")
+names.discard("Copied")
 icon_list = ",".join(sorted(names))
 link = re.compile(r'(<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?family=Material\+Symbols\+Outlined:opsz,wght,FILL,GRAD@20,400,0\.\.1,0)(?:&amp;|&)?(?:icon_names=[a-z_0-9,]*)?(?:&amp;|&)?(display=block)?(">)')
 for f in pages:
