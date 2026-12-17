@@ -1041,7 +1041,8 @@ def build_home():
 </section>
 <section class="band" id="waybill" aria-labelledby="w-title">
   <div class="band-head"><h2 id="w-title">Waybill screens built with Pallet</h2></div>
-  <div class="thumbs">{thumbs}</div>
+  <div class="thumbs" tabindex="0" aria-label="Waybill screens, swipe for more">{thumbs}</div>
+  <p class="thumbs-count" aria-live="polite">1 of {len(TEMPLATES)}</p>
 </section>
 <section class="band" id="use" aria-labelledby="u-title">
   <div class="band-head"><h2 id="u-title">Ways to use Pallet</h2></div>

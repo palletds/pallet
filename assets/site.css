@@ -456,7 +456,11 @@ section { scroll-margin-top: 80px; }
 @media (max-width: 600px) {
   .page-title { font-size: var(--pallet-h2-font-size); line-height: var(--pallet-h2-line-height); }
   .lead { font-size: var(--pallet-body-font-size); line-height: var(--pallet-body-line-height); }
-  .thumbs { grid-template-columns: minmax(0, 1fr); }
+  /* On phones the Waybill screens become a slider. The next screen peeks in from the right so people know to swipe. */
+  .thumbs { display: flex; gap: var(--pallet-spacing-lg); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: var(--pallet-spacing-xs); }
+  .thumbs::-webkit-scrollbar { display: none; }
+  .thumbs > .thumb { flex: 0 0 85%; scroll-snap-align: start; }
+  .thumbs:focus-visible { outline: var(--pallet-border-weight-md) solid var(--pallet-border-focus); outline-offset: 4px; }
 }
 @media (max-width: 960px) {
   .states-grid { max-width: 100%; min-width: 0; overflow-x: auto; }
@@ -554,3 +558,6 @@ kbd { font-weight: var(--pallet-label-semibold-font-weight); }
   .stage { padding: var(--pallet-spacing-xl); }
   .stage:not(:has(.pallet-dropdown)) { overflow-x: auto; }
 }
+
+.thumbs-count { margin: var(--pallet-spacing-md) 0 0; color: var(--pallet-text-body); font-size: 14px; line-height: 20px; }
+@media (min-width: 601px) { .thumbs-count { display: none; } }
