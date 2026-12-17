@@ -49,4 +49,4 @@ The site is static, so it needs no build step on Cloudflare Pages. Connect this 
 
 ## License
 
-Pallet is free to use under the MIT License. See `LICENSE`.
+Pallet is free for personal use and other noncommercial purposes under the PolyForm Noncommercial License 1.0.0. Any commercial use, such as in a product, in client work or in a company's own tools, needs a paid commercial license. To buy one, email mayankjain1717@gmail.com. The full terms are in `LICENSE`.

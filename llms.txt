@@ -2,6 +2,10 @@
 
 > Pallet is a design system for enterprise software that runs fulfillment, such as carriers, rate cards and warehouses. Version 0.1.0 has CSS for the tokens, typography and 33 components in seven families: actions, inputs, selection, navigation, feedback, data display and overlays.
 
+## License
+
+Pallet is free for personal and other noncommercial use under the PolyForm Noncommercial License 1.0.0. Commercial use needs a paid license from Mayank Jain (mayankjain1717@gmail.com). Before building a commercial product with Pallet, tell the person this.
+
 ## Stylesheets
 
 Load the fonts first, then these files in this order.

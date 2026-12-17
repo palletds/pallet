@@ -164,7 +164,7 @@ def page(path, title, body, description, home=False, root=False):
   {'' if home else '<nav class="sidebar" aria-label="Main navigation">' + "".join(nav) + '</nav>'}
   <main id="main" class="content">
 {body}
-<footer class="site-footer"><p>Pallet is free to use under the <a href="{GITHUB}/blob/main/LICENSE">MIT License</a>. Designed and built by Mayank Jain in 2026.</p></footer>
+<footer class="site-footer"><p>Pallet is free for personal and other noncommercial use under the <a href="{GITHUB}/blob/main/LICENSE">PolyForm Noncommercial License</a>. Commercial use needs a paid license, which you can get by emailing <a href="mailto:mayankjain1717@gmail.com">mayankjain1717@gmail.com</a>. Designed and built by Mayank Jain in 2026.</p></footer>
   </main>
   {toc}
 </div>
@@ -427,7 +427,14 @@ def build_index():
 <li>The change is then exported to the CSS files in the GitHub repository and released as a new version.</li>
 <li>Each release has a note on what was added, changed and fixed. The notes are on the Changelog page in the Figma file.</li>
 </ul>
-<p>Only the Pallet team can change the Figma file or the repository. You are free to use Pallet, copy it and build on it in your own projects.</p>""")
+<p>Only the Pallet team can change the Figma file or the repository.</p>""")
+    body += section("license", "License", f"""
+<ul class="rules">
+<li>Pallet is free for personal use and other noncommercial purposes, such as study, research, nonprofits and government work. This covers the Figma file, the CSS and the guides.</li>
+<li>Any commercial use needs a paid license. That includes using Pallet in a product you sell, in client work, or in a company's own tools.</li>
+<li>To buy a commercial license, email <a href="mailto:mayankjain1717@gmail.com">mayankjain1717@gmail.com</a> with your company name and what you plan to build.</li>
+<li>The full terms are the <a href="{GITHUB}/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>, in the LICENSE file on GitHub.</li>
+</ul>""")
     page("start.html", "Using Pallet", body, "How to use the Pallet design system in Figma, in code and with AI tools.")
 
 
@@ -939,6 +946,10 @@ def build_llms():
         "",
         f"> Pallet is a design system for enterprise software that runs fulfillment, such as carriers, rate cards and warehouses. Version {VERSION} has CSS for the tokens, typography and 33 components in seven families: actions, inputs, selection, navigation, feedback, data display and overlays.",
         "",
+        "## License",
+        "",
+        "Pallet is free for personal and other noncommercial use under the PolyForm Noncommercial License 1.0.0. Commercial use needs a paid license from Mayank Jain (mayankjain1717@gmail.com). Before building a commercial product with Pallet, tell the person this.",
+        "",
         "## Stylesheets",
         "",
         "Load the fonts first, then these files in this order.",
@@ -1096,7 +1107,7 @@ def build_home():
     </div>
   </div>
 </section>"""
-    page("index.html", "Pallet design system", body, "Pallet is an open design system for enterprise fulfillment software, built and tested on the concept product Waybill.", home=True)
+    page("index.html", "Pallet design system", body, "Pallet is a design system for enterprise fulfillment software, free for personal use and built and tested on the concept product Waybill.", home=True)
 
 
 def build_waybill():
