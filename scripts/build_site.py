@@ -98,7 +98,6 @@ def page(path, title, body, description, home=False, root=False):
             return f'<a class="guide-bar__{cls}" href="{up}{h}">{inner}</a>'
         guide_bar = ('<nav class="guide-bar" aria-label="Previous and next guide">'
                      + side(idx - 1, "prev", "chevron_left", "Previous")
-                     + '<button type="button" class="pallet-button-icon pallet-button-icon--outlined guide-bar__all" aria-controls="site-menu" aria-label="All guides"><span class="pallet-icon" aria-hidden="true">menu</span></button>'
                      + side(idx + 1, "next", "chevron_right", "Next")
                      + '</nav>')
     doc = f"""<!doctype html>
@@ -154,7 +153,6 @@ def page(path, title, body, description, home=False, root=False):
     <a href="{up}waybill.html"{' aria-current="page"' if top == 'waybill' else ''}>Waybill</a>
     <a href="{up}moodboard.html"{' aria-current="page"' if top == 'moodboard' else ''}>Moodboard</a>
   </nav>
-  <nav class="sidebar mobile-menu__guides" aria-label="Guides">{"".join(nav)}</nav>
   <div class="mobile-menu__external">
     <a class="pallet-link-button" href="{FIGMA}">{brand("figma")}<span>Figma file</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
     <a class="pallet-link-button" href="{GITHUB}">{brand("github")}<span>GitHub</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
@@ -164,7 +162,7 @@ def page(path, title, body, description, home=False, root=False):
   {'' if home else '<nav class="sidebar" aria-label="Main navigation">' + "".join(nav) + '</nav>'}
   <main id="main" class="content">
 {body}
-<footer class="site-footer"><p>Pallet is free for personal and other noncommercial use under the <a href="{GITHUB}/blob/main/LICENSE">PolyForm Noncommercial License</a>. Commercial use needs a paid license, which you can get by emailing <a href="mailto:mayankjain1717@gmail.com">mayankjain1717@gmail.com</a>. Designed and built by Mayank Jain in 2026.</p></footer>
+<footer class="site-footer"><p class="site-footer__license">Pallet is free for personal and other noncommercial use under the <a href="{GITHUB}/blob/main/LICENSE">PolyForm Noncommercial License</a>. Commercial use needs a paid license, which you can get by emailing <a href="mailto:mayankjain1717@gmail.com">mayankjain1717@gmail.com</a>.</p></footer>
   </main>
   {toc}
 </div>
