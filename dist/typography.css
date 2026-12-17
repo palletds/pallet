@@ -1,0 +1,78 @@
+/* Pallet text styles. Each class matches a text style in the Figma file. */
+
+.pallet-display {
+  font-family: var(--pallet-display-font-family);
+  font-size: var(--pallet-display-font-size);
+  line-height: var(--pallet-display-line-height);
+  font-weight: var(--pallet-display-font-weight);
+}
+
+.pallet-h1 {
+  font-family: var(--pallet-h1-font-family);
+  font-size: var(--pallet-h1-font-size);
+  line-height: var(--pallet-h1-line-height);
+  font-weight: var(--pallet-h1-font-weight);
+}
+
+.pallet-h2 {
+  font-family: var(--pallet-h2-font-family);
+  font-size: var(--pallet-h2-font-size);
+  line-height: var(--pallet-h2-line-height);
+  font-weight: var(--pallet-h2-font-weight);
+}
+
+.pallet-h3 {
+  font-family: var(--pallet-h3-font-family);
+  font-size: var(--pallet-h3-font-size);
+  line-height: var(--pallet-h3-line-height);
+  font-weight: var(--pallet-h3-font-weight);
+}
+
+.pallet-h4 {
+  font-family: var(--pallet-h4-font-family);
+  font-size: var(--pallet-h4-font-size);
+  line-height: var(--pallet-h4-line-height);
+  font-weight: var(--pallet-h4-font-weight);
+}
+
+.pallet-h5 {
+  font-family: var(--pallet-h5-font-family);
+  font-size: var(--pallet-h5-font-size);
+  line-height: var(--pallet-h5-line-height);
+  font-weight: var(--pallet-h5-font-weight);
+}
+
+.pallet-body {
+  font-family: var(--pallet-body-font-family);
+  font-size: var(--pallet-body-font-size);
+  line-height: var(--pallet-body-line-height);
+  font-weight: var(--pallet-body-font-weight);
+}
+
+.pallet-body-small {
+  font-family: var(--pallet-body-small-font-family);
+  font-size: var(--pallet-body-small-font-size);
+  line-height: var(--pallet-body-small-line-height);
+  font-weight: var(--pallet-body-small-font-weight);
+}
+
+.pallet-label-regular {
+  font-family: var(--pallet-label-regular-font-family);
+  font-size: var(--pallet-label-regular-font-size);
+  line-height: var(--pallet-label-regular-line-height);
+  font-weight: var(--pallet-label-regular-font-weight);
+}
+
+.pallet-label-medium {
+  font-family: var(--pallet-label-medium-font-family);
+  font-size: var(--pallet-label-medium-font-size);
+  line-height: var(--pallet-label-medium-line-height);
+  font-weight: var(--pallet-label-medium-font-weight);
+}
+
+.pallet-label-semibold {
+  font-family: var(--pallet-label-semibold-font-family);
+  font-size: var(--pallet-label-semibold-font-size);
+  line-height: var(--pallet-label-semibold-line-height);
+  font-weight: var(--pallet-label-semibold-font-weight);
+}

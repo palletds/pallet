@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using Pallet | Pallet design system</title>
+<meta name="claude:search" content="Documentation site for Pallet, a design system for enterprise fulfillment software. People read component guides with live examples, browse colour, type and spacing tokens, and copy HTML snippets. It looks like a white docs site with a left sidebar, similar to other public design system sites.">
+<meta name="description" content="How to use the Pallet design system in Figma, in code and with AI tools.">
+<link rel="icon" href="assets/logo/pallet-logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pallet design system">
+<meta property="og:title" content="Using Pallet | Pallet design system">
+<meta property="og:description" content="How to use the Pallet design system in Figma, in code and with AI tools.">
+<meta property="og:url" content="https://pallet.mayankjaindesign.com/start.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&icon_names=add,arrow_forward,article,block,check_box,check_circle,chevron_left,chevron_right,close,cloud_off,content_copy,credit_card,delete,done,download,edit,edit_note,error,event_available,event_busy,explore,first_page,flag,grid_view,help,help_outline,home,info,inventory_2,keyboard_arrow_down,keyboard_arrow_up,keyboard_return,keyboard_tab,last_page,layers,local_shipping,location_on,map,menu,more_vert,notifications,open_in_new,palette,receipt_long,refresh,schedule,search,settings,space_bar,table_chart,table_rows,task_alt,touch_app,try,upload,upload_file,view_column,view_list,visibility,warehouse,warning&display=block">
+<link rel="stylesheet" href="dist/tokens.css">
+<link rel="stylesheet" href="dist/typography.css">
+<link rel="stylesheet" href="dist/actions.css">
+<link rel="stylesheet" href="dist/components.css">
+<script src="dist/button-group.js" defer></script>
+<script src="dist/dropdown.js" defer></script>
+<script src="dist/checkbox.js" defer></script>
+<script src="dist/tabs.js" defer></script>
+<script src="dist/table.js" defer></script>
+<script src="dist/overlay.js" defer></script>
+<script src="dist/menu.js" defer></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="assets/logo/pallet-logo.svg" alt="" width="28" height="28"><span>Pallet</span></a>
+  <span class="version">Version 0.1.0</span>
+  <nav class="header-links" aria-label="Site">
+    <a href="start.html" aria-current="page">Guides</a>
+    <a href="waybill.html">Waybill</a>
+    <a href="moodboard.html">Moodboard</a>
+  </nav>
+  <button type="button" class="pallet-button-icon pallet-button-icon--transparent menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span class="pallet-icon" aria-hidden="true">menu</span></button>
+  <div class="header-external">
+    <a class="pallet-link-button" href="https://www.figma.com/design/ME7OKQgKS7rRMrIN3tU7XL/Pallet-Design-System" target="_blank" rel="noopener"><svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="312 340 400 600" width="13.33" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+<path d="M312 840C312 784.772 356.772 740 412 740H512V840C512 895.228 467.228 940 412 940C356.772 940 312 895.228 312 840Z" fill="#24CB71"/>
+<path d="M512 340V540H612C667.228 540 712 495.228 712 440C712 384.772 667.228 340 612 340H512Z" fill="#FF7237"/>
+<circle cx="611.167" cy="640" r="100" fill="#00B6FF"/>
+<path d="M312 440C312 495.228 356.772 540 412 540H512V340H412C356.772 340 312 384.772 312 440Z" fill="#FF3737"/>
+<path d="M312 640C312 695.228 356.772 740 412 740H512V540H412C356.772 540 312 584.772 312 640Z" fill="#874FFF"/>
+</svg><span>Figma file</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
+    <a class="pallet-link-button" href="https://github.com/palletds/pallet" target="_blank" rel="noopener"><svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20.0" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
+  </div>
+</header>
+<div id="site-menu" class="mobile-menu" hidden>
+  <nav class="mobile-menu__top" aria-label="Site">
+    <a href="start.html" aria-current="page">Guides</a>
+    <a href="waybill.html">Waybill</a>
+    <a href="moodboard.html">Moodboard</a>
+  </nav>
+  <nav class="sidebar mobile-menu__guides" aria-label="Guides"><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">flag</span>Getting started</p><ul><li><a href="start.html" aria-current="page">Using Pallet</a></li><li><a href="ai.html">Using Pallet with AI</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">palette</span>Foundations</p><ul><li><a href="foundations/colour.html">Colour</a></li><li><a href="foundations/typography.html">Typography</a></li><li><a href="foundations/spacing.html">Spacing and size</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">touch_app</span>Actions</p><ul><li><a href="components/button.html">Button</a></li><li><a href="components/destructive-button.html">Destructive button</a></li><li><a href="components/link-button.html">Link button</a></li><li><a href="components/button-icon.html">Button icon</a></li><li><a href="components/button-group.html">Button group</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">edit_note</span>Inputs</p><ul><li><a href="components/input-field.html">Input field</a></li><li><a href="components/text-area.html">Text area</a></li><li><a href="components/dropdown.html">Dropdown</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">check_box</span>Selection</p><ul><li><a href="components/checkbox.html">Checkbox</a></li><li><a href="components/radio.html">Radio</a></li><li><a href="components/switch.html">Switch</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">explore</span>Navigation</p><ul><li><a href="components/side-nav.html">Side nav</a></li><li><a href="components/header.html">Header</a></li><li><a href="components/breadcrumb.html">Breadcrumb</a></li><li><a href="components/tabs.html">Tabs</a></li><li><a href="components/pagination.html">Pagination</a></li><li><a href="components/stepper.html">Stepper</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">notifications</span>Feedback</p><ul><li><a href="components/status-badge.html">Status badge</a></li><li><a href="components/badge-counter.html">Badge counter</a></li><li><a href="components/snackbar.html">Snackbar</a></li><li><a href="components/progress-bar.html">Progress bar</a></li><li><a href="components/empty-state.html">Empty state</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">table_chart</span>Data display</p><ul><li><a href="components/table.html">Table</a></li><li><a href="components/card.html">Card</a></li><li><a href="components/kpi-card.html">KPI card</a></li><li><a href="components/key-value.html">Key value</a></li><li><a href="components/list.html">List</a></li><li><a href="components/avatar.html">Avatar</a></li><li><a href="components/page-heading.html">Page heading</a></li><li><a href="components/icon-item.html">Icon item</a></li><li><a href="components/separator.html">Separator</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">layers</span>Overlays</p><ul><li><a href="components/modal.html">Modal</a></li><li><a href="components/drawer.html">Drawer</a></li></ul></div></nav>
+  <div class="mobile-menu__external">
+    <a class="pallet-link-button" href="https://www.figma.com/design/ME7OKQgKS7rRMrIN3tU7XL/Pallet-Design-System" target="_blank" rel="noopener"><svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="312 340 400 600" width="13.33" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+<path d="M312 840C312 784.772 356.772 740 412 740H512V840C512 895.228 467.228 940 412 940C356.772 940 312 895.228 312 840Z" fill="#24CB71"/>
+<path d="M512 340V540H612C667.228 540 712 495.228 712 440C712 384.772 667.228 340 612 340H512Z" fill="#FF7237"/>
+<circle cx="611.167" cy="640" r="100" fill="#00B6FF"/>
+<path d="M312 440C312 495.228 356.772 540 412 540H512V340H412C356.772 340 312 384.772 312 440Z" fill="#FF3737"/>
+<path d="M312 640C312 695.228 356.772 740 412 740H512V540H412C356.772 540 312 584.772 312 640Z" fill="#874FFF"/>
+</svg><span>Figma file</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
+    <a class="pallet-link-button" href="https://github.com/palletds/pallet" target="_blank" rel="noopener"><svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20.0" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
+  </div>
+</div>
+<div class="layout">
+  <nav class="sidebar" aria-label="Main navigation"><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">flag</span>Getting started</p><ul><li><a href="start.html" aria-current="page">Using Pallet</a></li><li><a href="ai.html">Using Pallet with AI</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">palette</span>Foundations</p><ul><li><a href="foundations/colour.html">Colour</a></li><li><a href="foundations/typography.html">Typography</a></li><li><a href="foundations/spacing.html">Spacing and size</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">touch_app</span>Actions</p><ul><li><a href="components/button.html">Button</a></li><li><a href="components/destructive-button.html">Destructive button</a></li><li><a href="components/link-button.html">Link button</a></li><li><a href="components/button-icon.html">Button icon</a></li><li><a href="components/button-group.html">Button group</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">edit_note</span>Inputs</p><ul><li><a href="components/input-field.html">Input field</a></li><li><a href="components/text-area.html">Text area</a></li><li><a href="components/dropdown.html">Dropdown</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">check_box</span>Selection</p><ul><li><a href="components/checkbox.html">Checkbox</a></li><li><a href="components/radio.html">Radio</a></li><li><a href="components/switch.html">Switch</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">explore</span>Navigation</p><ul><li><a href="components/side-nav.html">Side nav</a></li><li><a href="components/header.html">Header</a></li><li><a href="components/breadcrumb.html">Breadcrumb</a></li><li><a href="components/tabs.html">Tabs</a></li><li><a href="components/pagination.html">Pagination</a></li><li><a href="components/stepper.html">Stepper</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">notifications</span>Feedback</p><ul><li><a href="components/status-badge.html">Status badge</a></li><li><a href="components/badge-counter.html">Badge counter</a></li><li><a href="components/snackbar.html">Snackbar</a></li><li><a href="components/progress-bar.html">Progress bar</a></li><li><a href="components/empty-state.html">Empty state</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">table_chart</span>Data display</p><ul><li><a href="components/table.html">Table</a></li><li><a href="components/card.html">Card</a></li><li><a href="components/kpi-card.html">KPI card</a></li><li><a href="components/key-value.html">Key value</a></li><li><a href="components/list.html">List</a></li><li><a href="components/avatar.html">Avatar</a></li><li><a href="components/page-heading.html">Page heading</a></li><li><a href="components/icon-item.html">Icon item</a></li><li><a href="components/separator.html">Separator</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">layers</span>Overlays</p><ul><li><a href="components/modal.html">Modal</a></li><li><a href="components/drawer.html">Drawer</a></li></ul></div></nav>
+  <main id="main" class="content">
+<h1 class="page-title">Using Pallet</h1><p class="lead">Pallet is a design system for enterprise software that runs fulfillment, such as carriers, rate cards and warehouses. This page shows what is in it, and how to use it in Figma, in code and with AI tools.</p><section id="whats-in"><h2>What is in this version</h2>
+<ul class="rules">
+<li>Version 0.1 has the foundations, which are colour, typography, and spacing and size.</li>
+<li>It has 33 components in seven families: actions, inputs, selection, navigation, feedback, data display and overlays.</li>
+<li>Every component has a guide with live examples, and CSS you can use in your own pages today.</li>
+<li>The Waybill screens on this site are built only from these components, so they show how the parts fit together.</li>
+</ul></section><section id="figma"><h2>Use Pallet in Figma</h2>
+<ul class="rules">
+<li>Open the <a class="pallet-link-button inline" href="https://www.figma.com/design/ME7OKQgKS7rRMrIN3tU7XL/Pallet-Design-System" target="_blank" rel="noopener">Pallet Figma file</a> to see every component, its variants and its guide.</li>
+<li>Read the Start here page in the file first. It shows where everything is and how the component pages are laid out.</li>
+<li>Duplicate the whole file into your drafts, or turn it on as a library for your team.</li>
+<li>Change components through their properties, such as Type, State and Label, and avoid detaching them, so your screens keep getting updates.</li>
+<li>Anything you change in your copy stays in your copy. The original file only changes when a new version of Pallet is released.</li>
+</ul></section><section id="code"><h2>Use Pallet in code</h2>
+<ol class="use-codesteps">
+<li><h3>Link the stylesheets</h3><p>You don't need to install anything. Add the fonts and Pallet's stylesheets to the <code>&lt;head&gt;</code> of your page, starting with the tokens.</p>
+<div class="code-block"><div class="code-head"><button type="button" class="pallet-button pallet-button--transparent code-copy" data-copy="code-1"><span class="pallet-icon" aria-hidden="true">content_copy</span><span>Copy code</span></button></div><pre id="code-1"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/typography.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/actions.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/components.css&quot;&gt;</code></pre></div></li>
+<li><h3>Write HTML with Pallet's classes</h3><p>Every Waybill screen on this site is built this way, so you can open one and copy its markup.</p>
+<div class="use-coderesult"><div class="code-block"><div class="code-head"><button type="button" class="pallet-button pallet-button--transparent code-copy" data-copy="code-2"><span class="pallet-icon" aria-hidden="true">content_copy</span><span>Copy code</span></button></div><pre id="code-2"><code>&lt;button type=&quot;button&quot; class=&quot;pallet-button pallet-button--filled&quot;&gt;
+  &lt;span class=&quot;pallet-icon&quot; aria-hidden=&quot;true&quot;&gt;add&lt;/span&gt;
+  &lt;span&gt;Add carrier&lt;/span&gt;
+&lt;/button&gt;</code></pre></div><div class="use-result"><span class="use-result__label">Result</span><button type="button" class="pallet-button pallet-button--filled"><span class="pallet-icon" aria-hidden="true">add</span><span>Add carrier</span></button></div></div></li>
+<li><h3>Add scripts for the parts that move</h3><p>Some components need a small script for keyboard and selection behaviour. Add the ones you use at the end of the <code>&lt;body&gt;</code>, from the same address as the stylesheets.</p>
+<div class="code-block"><div class="code-head"><button type="button" class="pallet-button pallet-button--transparent code-copy" data-copy="code-3"><span class="pallet-icon" aria-hidden="true">content_copy</span><span>Copy code</span></button></div><pre id="code-3"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/tabs.js&quot; defer&gt;&lt;/script&gt;</code></pre></div>
+<div class="table-wrap"><table class=""><thead><tr><th scope="col">Component</th><th scope="col">Script</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Button group</td><td><code>button-group.js</code></td><td>Moves between options with the arrow keys.</td></tr><tr><td>Dropdown</td><td><code>dropdown.js</code></td><td>Turns a native select into Pallet's field and menu.</td></tr><tr><td>Checkbox</td><td><code>checkbox.js</code></td><td>Keeps a parent checkbox in step with the options under it.</td></tr><tr><td>Tabs</td><td><code>tabs.js</code></td><td>Moves between tabs with the arrow keys, Home and End.</td></tr><tr><td>Table</td><td><code>table.js</code></td><td>Selects rows and shows the bulk action bar.</td></tr><tr><td>Modal and drawer</td><td><code>overlay.js</code></td><td>Opens and closes the overlay, and moves focus into it.</td></tr><tr><td>Menu button</td><td><code>menu.js</code></td><td>Opens a menu from a button, such as the account menu on the logo in the side nav.</td></tr></tbody></table></div></li>
+</ol>
+<p>The version number in the address, such as <code>@v0.1.0</code>, keeps your screens on that release. Updates only reach your project when you change the number yourself.</p></section><section id="ai"><h2>Use Pallet with an AI tool</h2>
+<div class="use-ai">
+<div class="use-ai__part"><span class="use-result__label">You paste the prompt</span><div class="use-prompt"><p>Use the Pallet design system to build this screen.</p><p>Pallet's guides are at https://pallet.mayankjaindesign.com. Read the summary at llms.txt before you start.</p><p>The screen I want: a Carriers page with a table of carriers, and Import CSV and Add carrier buttons in the header.</p></div></div>
+<div class="use-ai__part"><span class="use-result__label">The tool builds it with Pallet</span><div class="use-ai__result" inert><div class="mock-row" style="width:100%"><span class="pallet-h5" style="margin-right:auto">Carriers</span><button type="button" class="pallet-button pallet-button--outlined"><span class="pallet-icon" aria-hidden="true">upload</span><span>Import CSV</span></button><button type="button" class="pallet-button pallet-button--filled"><span class="pallet-icon" aria-hidden="true">add</span><span>Add carrier</span></button></div></div></div>
+</div>
+<p>Claude, Cursor and v0 can all draft screens this way. <a class="pallet-link-button inline" href="ai.html">Using Pallet with AI</a> has the full prompt and a checklist for reviewing what the tool makes.</p></section><section id="rules"><h2>Rules for using Pallet</h2>
+<ul class="rules">
+<li>Use the semantic tokens in your own CSS, such as <code>var(--pallet-surface-action)</code>, instead of copying hex values. If a colour changes in a future version, your screens follow it.</li>
+<li>Don't edit Pallet's files. If you need a different look, override it in your own stylesheet, which loads after Pallet's.</li>
+<li>Keep one filled button per page, for the main action.</li>
+<li>Pair every status colour with a word, so the meaning never depends on colour alone.</li>
+<li>Write labels, titles and buttons in sentence case.</li>
+<li>Follow the guide for each component before you add your own variations.</li>
+</ul></section><section id="updates"><h2>How Pallet changes</h2>
+<ul class="rules">
+<li>Figma is the source for every value in Pallet. A change starts as an edit to a Figma variable or component.</li>
+<li>The change is then exported to the CSS files in the GitHub repository and released as a new version.</li>
+<li>Each release has a note on what was added, changed and fixed. The notes are on the Changelog page in the Figma file.</li>
+</ul>
+<p>Only the Pallet team can change the Figma file or the repository. You are free to use Pallet, copy it and build on it in your own projects.</p></section>
+  </main>
+  <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#whats-in">What is in this version</a></li><li><a href="#figma">Use Pallet in Figma</a></li><li><a href="#code">Use Pallet in code</a></li><li><a href="#ai">Use Pallet with an AI tool</a></li><li><a href="#rules">Rules for using Pallet</a></li><li><a href="#updates">How Pallet changes</a></li></ul></nav>
+</div>
+<script src="assets/anatomy.js" defer></script>
+<script src="assets/toc.js" defer></script>
+<script src="assets/frames.js" defer></script>
+<script src="assets/copy.js" defer></script>
+<script src="assets/menu.js" defer></script>
+</body>
+</html>

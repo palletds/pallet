@@ -1,0 +1,258 @@
+# Pallet design system
+
+> Pallet is a design system for enterprise software that runs fulfillment, such as carriers, rate cards and warehouses. Version 0.1.0 has CSS for the tokens, typography and 33 components in seven families: actions, inputs, selection, navigation, feedback, data display and overlays.
+
+## Stylesheets
+
+Load the fonts first, then these files in this order.
+
+- Fonts: https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap
+- Icons: https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0
+- Tokens: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/tokens.css
+- Typography: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/typography.css
+- Actions: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/actions.css
+- Other components: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/components.css
+- Button group keyboard script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/button-group.js
+- Dropdown script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/dropdown.js. It turns a native select inside .pallet-dropdown into Pallet's field and menu.
+- Tabs script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/tabs.js. It moves between tabs with the arrow keys, Home and End.
+- Table script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/table.js. It selects rows, sets the header checkbox and swaps the toolbar for the bulk action bar.
+- Overlay script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/overlay.js. It opens a <dialog> modal or drawer from data-pallet-open and closes it from data-pallet-close.
+- Menu script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/menu.js. A button with aria-haspopup="menu" and aria-controls opens the .pallet-menu with that id, such as the account menu on the side nav logo.
+- Checkbox script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/checkbox.js. It keeps a parent checkbox in a .pallet-checkbox-tree checked, unchecked or indeterminate.
+
+## Rules
+
+- Use semantic tokens such as var(--pallet-surface-action) for every colour, space and radius. Don't add new hex values, sizes or fonts.
+- Use IBM Plex Sans for all text. Nothing is smaller than 14px.
+- Each area of a page has one filled button at most. A page header, a modal and a drawer each count as their own area.
+- Write button labels in sentence case, in two or three words that say what happens, such as Add carrier.
+- Use a destructive button only for the final step of a delete that can't be undone, and name what is lost, such as Delete site.
+- Use a link button to go to another page, and a button for an action on the current page.
+- Every button icon needs an aria-label that names its action.
+- Use aria-disabled="true" for disabled buttons so they stay reachable by keyboard, and show the reason next to them.
+- When a screen needs a component Pallet has no CSS for yet, build it with Pallet tokens and say that it was built outside Pallet.
+
+## Components
+
+- [Button](https://pallet.mayankjaindesign.com/components/button.html): <button class="pallet-button pallet-button--filled">. Types are --filled, --outlined and --transparent. Icons go in <span class="pallet-icon" aria-hidden="true">icon_name</span>.
+- [Destructive button](https://pallet.mayankjaindesign.com/components/destructive-button.html): <button class="pallet-destructive-button pallet-destructive-button--filled">. Types are --filled, --outlined and --transparent.
+- [Link button](https://pallet.mayankjaindesign.com/components/link-button.html): <a class="pallet-link-button" href="..."> for a destination, or a <button> with the same class for an action.
+- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html): <button class="pallet-button-icon pallet-button-icon--transparent" aria-label="More actions">. Types are --filled, --outlined and --transparent.
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html): <fieldset class="pallet-button-group"> with a <legend class="pallet-visually-hidden">, holding <label class="pallet-button-group__option"><input type="radio" name="view"><span>Cards</span></label> for each option. Add --icon to the fieldset for icon-only options. Load https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/button-group.js once per page so the arrow keys move focus and Space or Enter selects.
+- [Input field](https://pallet.mayankjaindesign.com/components/input-field.html): <div class="pallet-input-field"> holding <label class="pallet-label" for="id">, <div class="pallet-field"><input id="id"></div>, then an optional <p class="pallet-input-field__error"> with an error icon and an optional <p class="pallet-input-field__hint">. The error sits above the hint and never replaces it. Set aria-invalid="true" and aria-describedby on the input. Add pallet-label--required and aria-required="true" for required fields. Every field has a placeholder with an example value. A search field is the exception, and its placeholder says what people can search by.
+- [Text area](https://pallet.mayankjaindesign.com/components/text-area.html): the input field with <div class="pallet-field pallet-field--multiline"><textarea rows="4"></textarea></div>, with the hint right under the label, and an optional <div class="pallet-input-field__foot"> under the field holding the error message on the left and a <p class="pallet-input-field__count"> such as 0/200 on the right.
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html): the input field with <div class="pallet-dropdown"> around .pallet-field, holding a native <select> and a keyboard_arrow_down icon. Load dropdown.js so the open menu uses Pallet's style. Use radio buttons for four options or fewer. Menus for actions use <ul class="pallet-menu"> with <li class="pallet-menu__item">, and destructive items go last after <li class="pallet-menu__divider">. For long or data-driven lists, add pallet-menu--search with a search field at the top. For several values, use role="listbox" aria-multiselectable="true" with a .pallet-checkbox inside each .pallet-menu__item--check.
+- [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html): <label class="pallet-checkbox"><input type="checkbox"><span>Blue Dart</span></label>. Group them in <fieldset class="pallet-choice-group"> with <legend class="pallet-label"> and <div class="pallet-choice-group__options">, then an optional .pallet-input-field__error and .pallet-input-field__hint. Options sit in a row; add pallet-choice-group--vertical in compact layouts. For a parent, use .pallet-checkbox-tree with .pallet-checkbox-tree__children and load checkbox.js.
+- [Radio](https://pallet.mayankjaindesign.com/components/radio.html): <label class="pallet-radio"><input type="radio" name="service"><span>Surface</span></label>, in the same .pallet-choice-group. Use radios for four options or fewer, always with one option checked, and add a None option when people may need to leave it empty.
+- [Switch](https://pallet.mayankjaindesign.com/components/switch.html): <label class="pallet-switch"><input type="checkbox" role="switch"><span class="pallet-switch__track" aria-hidden="true"></span><span>Accept new orders</span></label>. Add pallet-switch--outlined on grey or tinted surfaces. Apply the change at once where you can. Explain a disabled switch in a .pallet-input-field__hint inside .pallet-switch-field.
+- [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html): <nav class="pallet-side-nav" aria-label="Main"> with .pallet-workspace (logo), <ul class="pallet-side-nav__main"> and <ul class="pallet-side-nav__bottom"> holding <a class="pallet-nav-item">. Mark the current section with aria-current="page". Add pallet-side-nav--compact for tablets. Use it when there are more than five sections.
+- [Header](https://pallet.mayankjaindesign.com/components/header.html): <header class="pallet-header"> with the breadcrumb on the left and only app-wide tools on the right, as outlined buttons and button icons.
+- [Breadcrumb](https://pallet.mayankjaindesign.com/components/breadcrumb.html): <nav aria-label="Breadcrumb"><ol class="pallet-breadcrumb"> with a link per level and <span aria-current="page"> last. Only for pages more than one level deep.
+- [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html): <div class="pallet-tabs" role="tablist"> with <button class="pallet-tab" role="tab" aria-selected="true">, an optional .pallet-badge-counter. Never use tabs to move between pages. Load tabs.js.
+- [Pagination](https://pallet.mayankjaindesign.com/components/pagination.html): <div class="pallet-pagination"> right under the table, with rows per page, and Page n of N between outlined button icons.
+- [Stepper](https://pallet.mayankjaindesign.com/components/stepper.html): <ol class="pallet-stepper"> with li.is-done, li[aria-current="step"], li.is-error, li.is-disabled and plain li. Only for fixed-order tasks of three or more steps.
+- [Status badge](https://pallet.mayankjaindesign.com/components/status-badge.html): <span class="pallet-status-badge pallet-status-badge--success">Covered</span>. Types are neutral (no modifier), --success, --warning and --error; add --comfortable outside tables. Only for states that change what people do, in sentence case.
+- [Badge counter](https://pallet.mayankjaindesign.com/components/badge-counter.html): <span class="pallet-badge-counter">8</span>, with --info, --success, --warning, --error or --dot. Numbers only, next to a label, formatted for the person's locale.
+- [Snackbar](https://pallet.mayankjaindesign.com/components/snackbar.html): <div class="pallet-snackbar pallet-snackbar--success" role="status"> with an icon, .pallet-snackbar__body (title, text, one optional link button) and .pallet-snackbar__close. Bottom right, for short temporary feedback only.
+- [Progress bar](https://pallet.mayankjaindesign.com/components/progress-bar.html): .pallet-progress with .pallet-progress__row and a .pallet-progress__track role="progressbar" holding .pallet-progress__bar. Always give it an aria-label.
+- [Empty state](https://pallet.mayankjaindesign.com/components/empty-state.html): .pallet-empty-state with an optional .pallet-icon-item, .pallet-empty-state__text (title and p) and .pallet-empty-state__actions with one filled button and an optional outlined help button.
+- [Table](https://pallet.mayankjaindesign.com/components/table.html): .pallet-table-block holding .pallet-table-toolbar (up to five actions), .pallet-table-batch (the bulk action bar, shown while rows are selected, with two link-button actions at most and a more menu) and .pallet-table-wrap > table.pallet-table. Column titles are one or two words; wrap long ones in .pallet-table__head with a title attribute. Use .pallet-skeleton rows while loading.
+- [Card](https://pallet.mayankjaindesign.com/components/card.html): .pallet-card with .pallet-card__head, __title and __sub. Never use a card to reveal more information or actions.
+- [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html): .pallet-kpi-card with a .pallet-icon-item and a .pallet-key-value. The label stays on one line and cuts off with an ellipsis, so keep it to three or four words.
+- [Key value](https://pallet.mayankjaindesign.com/components/key-value.html): .pallet-key-value with __label, __value and an optional __meta.
+- [List](https://pallet.mayankjaindesign.com/components/list.html): <ol class="pallet-list"> with .pallet-list__item (add is-done), __marker, __title and __desc. For simple data only; large or nested data goes in a table.
+- [Avatar](https://pallet.mayankjaindesign.com/components/avatar.html): <img class="pallet-avatar" alt="Name"> or .pallet-avatar--initials, in a .pallet-avatar-label. Use alt="" when the name is written next to it.
+- [Page heading](https://pallet.mayankjaindesign.com/components/page-heading.html): .pallet-page-heading with an h1 (tabindex=-1, focused on load) and a p. Short titles that wrap.
+- [Icon item](https://pallet.mayankjaindesign.com/components/icon-item.html): .pallet-icon-item with --default, --success, --warning or --error, and --md for 60px.
+- [Separator](https://pallet.mayankjaindesign.com/components/separator.html): <hr class="pallet-separator">.
+- [Modal](https://pallet.mayankjaindesign.com/components/modal.html): <dialog class="pallet-modal"> with h2, .pallet-modal__body, a separator and .pallet-modal__actions (right-aligned, primary last, repeating the title's verb). Sizes --sm and --lg. Autofocus the first field or the primary button. One modal at a time.
+- [Drawer](https://pallet.mayankjaindesign.com/components/drawer.html): <dialog class="pallet-drawer"> with .pallet-drawer__head (page heading and close button), .pallet-drawer__body and .pallet-drawer__foot. For longer tasks while the page stays in view.
+
+- [Typography](https://pallet.mayankjaindesign.com/foundations/typography.html): classes .pallet-display, .pallet-h1 to .pallet-h5, .pallet-body, .pallet-body-small, .pallet-label-regular, .pallet-label-medium and .pallet-label-semibold.
+
+States: hover, pressed (CSS :active) and focus come from the browser. Disabled uses aria-disabled="true", or the disabled attribute on a button group input.
+
+## Pages
+
+- [Using Pallet](https://pallet.mayankjaindesign.com/start.html)
+- [Using Pallet with AI](https://pallet.mayankjaindesign.com/ai.html)
+- [Colour](https://pallet.mayankjaindesign.com/foundations/colour.html)
+- [Typography](https://pallet.mayankjaindesign.com/foundations/typography.html)
+- [Spacing and size](https://pallet.mayankjaindesign.com/foundations/spacing.html)
+- [Button](https://pallet.mayankjaindesign.com/components/button.html)
+- [Destructive button](https://pallet.mayankjaindesign.com/components/destructive-button.html)
+- [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
+- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
+- [Input field](https://pallet.mayankjaindesign.com/components/input-field.html)
+- [Text area](https://pallet.mayankjaindesign.com/components/text-area.html)
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
+- [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html)
+- [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
+- [Switch](https://pallet.mayankjaindesign.com/components/switch.html)
+- [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html)
+- [Header](https://pallet.mayankjaindesign.com/components/header.html)
+- [Breadcrumb](https://pallet.mayankjaindesign.com/components/breadcrumb.html)
+- [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
+- [Pagination](https://pallet.mayankjaindesign.com/components/pagination.html)
+- [Stepper](https://pallet.mayankjaindesign.com/components/stepper.html)
+- [Status badge](https://pallet.mayankjaindesign.com/components/status-badge.html)
+- [Badge counter](https://pallet.mayankjaindesign.com/components/badge-counter.html)
+- [Snackbar](https://pallet.mayankjaindesign.com/components/snackbar.html)
+- [Progress bar](https://pallet.mayankjaindesign.com/components/progress-bar.html)
+- [Empty state](https://pallet.mayankjaindesign.com/components/empty-state.html)
+- [Table](https://pallet.mayankjaindesign.com/components/table.html)
+- [Card](https://pallet.mayankjaindesign.com/components/card.html)
+- [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
+- [Key value](https://pallet.mayankjaindesign.com/components/key-value.html)
+- [List](https://pallet.mayankjaindesign.com/components/list.html)
+- [Avatar](https://pallet.mayankjaindesign.com/components/avatar.html)
+- [Page heading](https://pallet.mayankjaindesign.com/components/page-heading.html)
+- [Icon item](https://pallet.mayankjaindesign.com/components/icon-item.html)
+- [Separator](https://pallet.mayankjaindesign.com/components/separator.html)
+- [Modal](https://pallet.mayankjaindesign.com/components/modal.html)
+- [Drawer](https://pallet.mayankjaindesign.com/components/drawer.html)
+- [Waybill, built with Pallet](https://pallet.mayankjaindesign.com/waybill.html)
+- [Moodboard](https://pallet.mayankjaindesign.com/moodboard.html)
+
+## Tokens
+
+Each line gives the token name, its CSS variable and its value.
+- surface/action: --pallet-surface-action = #2e5bda
+- text/on-action: --pallet-text-on-action = #ffffff
+- border/action: --pallet-border-action = #2e5bda
+- surface/action-hover: --pallet-surface-action-hover = #2549ae
+- icons/on-action: --pallet-icons-on-action = #ffffff
+- display/font-size: --pallet-display-font-size = 48px
+- display/line-height: --pallet-display-line-height = 56px
+- display/font-weight: --pallet-display-font-weight = 600
+- display/paragraph-spacing: --pallet-display-paragraph-spacing = 32px
+- h1/font-size: --pallet-h1-font-size = 40px
+- h1/line-height: --pallet-h1-line-height = 48px
+- h1/font-weight: --pallet-h1-font-weight = 600
+- h1/paragraph-spacing: --pallet-h1-paragraph-spacing = 32px
+- h2/font-size: --pallet-h2-font-size = 32px
+- h2/line-height: --pallet-h2-line-height = 40px
+- h2/font-weight: --pallet-h2-font-weight = 600
+- h2/paragraph-spacing: --pallet-h2-paragraph-spacing = 24px
+- h3/font-size: --pallet-h3-font-size = 28px
+- h3/line-height: --pallet-h3-line-height = 32px
+- h3/font-weight: --pallet-h3-font-weight = 600
+- h3/paragraph-spacing: --pallet-h3-paragraph-spacing = 20px
+- h4/font-size: --pallet-h4-font-size = 24px
+- h4/line-height: --pallet-h4-line-height = 28px
+- h4/font-weight: --pallet-h4-font-weight = 600
+- h4/paragraph-spacing: --pallet-h4-paragraph-spacing = 20px
+- h5/font-size: --pallet-h5-font-size = 20px
+- h5/line-height: --pallet-h5-line-height = 24px
+- h5/font-weight: --pallet-h5-font-weight = 600
+- h5/paragraph-spacing: --pallet-h5-paragraph-spacing = 16px
+- body/font-size: --pallet-body-font-size = 16px
+- body/line-height: --pallet-body-line-height = 24px
+- body/font-weight: --pallet-body-font-weight = 400
+- body/paragraph-spacing: --pallet-body-paragraph-spacing = 20px
+- label-medium/font-size: --pallet-label-medium-font-size = 16px
+- label-medium/line-height: --pallet-label-medium-line-height = 20px
+- label-medium/font-weight: --pallet-label-medium-font-weight = 500
+- label-medium/paragraph-spacing: --pallet-label-medium-paragraph-spacing = 0px
+- border-weight/none: --pallet-border-weight-none = 0px
+- radius/none: --pallet-radius-none = 0px
+- border-weight/sm: --pallet-border-weight-sm = 1px
+- border-weight/md: --pallet-border-weight-md = 2px
+- border-weight/lg: --pallet-border-weight-lg = 4px
+- radius/sm: --pallet-radius-sm = 1px
+- radius/md: --pallet-radius-md = 2px
+- radius/lg: --pallet-radius-lg = 4px
+- radius/xl: --pallet-radius-xl = 8px
+- border/action-hover: --pallet-border-action-hover = #2549ae
+- border/focus: --pallet-border-focus = #2e5bda
+- surface/disabled: --pallet-surface-disabled = #ebebed
+- text/disabled: --pallet-text-disabled = #aeb1b5
+- border/disabled: --pallet-border-disabled = #ebebed
+- icons/disabled: --pallet-icons-disabled = #aeb1b5
+- surface/default: --pallet-surface-default = #ffffff
+- text/default: --pallet-text-default = #353c47
+- border/default: --pallet-border-default = #d7d8da
+- icons/default: --pallet-icons-default = #353c47
+- surface/hover-strong: --pallet-surface-hover-strong = #d7d8da
+- icons/action: --pallet-icons-action = #2e5bda
+- text/action: --pallet-text-action = #2e5bda
+- icons/error: --pallet-icons-error = #d92d20
+- text/error: --pallet-text-error = #d92d20
+- label-regular/font-size: --pallet-label-regular-font-size = 16px
+- label-regular/line-height: --pallet-label-regular-line-height = 20px
+- label-regular/font-weight: --pallet-label-regular-font-weight = 400
+- label-regular/paragraph-spacing: --pallet-label-regular-paragraph-spacing = 0px
+- label-semibold/font-size: --pallet-label-semibold-font-size = 16px
+- label-semibold/line-height: --pallet-label-semibold-line-height = 20px
+- label-semibold/font-weight: --pallet-label-semibold-font-weight = 600
+- label-semibold/paragraph-spacing: --pallet-label-semibold-paragraph-spacing = 0px
+- text/placeholder: --pallet-text-placeholder = #868a91
+- border/strong: --pallet-border-strong = #868a91
+- surface/error: --pallet-surface-error = #d92d20
+- border/error: --pallet-border-error = #d92d20
+- text/error-strong: --pallet-text-error-strong = #ae241a
+- border/error-strong: --pallet-border-error-strong = #ae241a
+- icons/error-strong: --pallet-icons-error-strong = #ae241a
+- surface/hover-subtle: --pallet-surface-hover-subtle = #ebebed
+- surface/error-subtle: --pallet-surface-error-subtle = #fbeae9
+- text/body: --pallet-text-body = #5d636c
+- surface/selected-strong: --pallet-surface-selected-strong = #d5def8
+- surface/selected-subtle: --pallet-surface-selected-subtle = #eaeffb
+- surface/muted: --pallet-surface-muted = #ebebed
+- text/action-hover: --pallet-text-action-hover = #2549ae
+- icons/action-hover: --pallet-icons-action-hover = #2549ae
+- surface/strong: --pallet-surface-strong = #868a91
+- body-small/font-size: --pallet-body-small-font-size = 14px
+- body-small/font-weight: --pallet-body-small-font-weight = 500
+- body-small/line-height: --pallet-body-small-line-height = 20px
+- body-small/paragraph-spacing: --pallet-body-small-paragraph-spacing = 12px
+- surface/success: --pallet-surface-success = #2e9a51
+- surface/warning: --pallet-surface-warning = #c77700
+- icons/body: --pallet-icons-body = #5d636c
+- surface/success-subtle: --pallet-surface-success-subtle = #eaf5ee
+- surface/warning-subtle: --pallet-surface-warning-subtle = #f9f1e5
+- icons/success: --pallet-icons-success = #2e9a51
+- text/success: --pallet-text-success = #2e9a51
+- icons/warning: --pallet-icons-warning = #c77700
+- text/warning: --pallet-text-warning = #c77700
+- text/success-strong: --pallet-text-success-strong = #257b41
+- text/warning-strong: --pallet-text-warning-strong = #9f5f00
+- surface/inverse: --pallet-surface-inverse = #353c47
+- surface/subtle: --pallet-surface-subtle = #f5f5f6
+- surface/error-strong: --pallet-surface-error-strong = #ae241a
+- border/error-subtle: --pallet-border-error-subtle = #fbeae9
+- border/success: --pallet-border-success = #2e9a51
+- border/warning: --pallet-border-warning = #c77700
+- border/inverse: --pallet-border-inverse = #353c47
+- icons/success-strong: --pallet-icons-success-strong = #257b41
+- icons/warning-strong: --pallet-icons-warning-strong = #9f5f00
+- border/success-subtle: --pallet-border-success-subtle = #eaf5ee
+- border/success-strong: --pallet-border-success-strong = #257b41
+- border/warning-subtle: --pallet-border-warning-subtle = #f9f1e5
+- border/warning-strong: --pallet-border-warning-strong = #9f5f00
+- surface/overlay: --pallet-surface-overlay = #353c47
+- spacing/none: --pallet-spacing-none = 0px
+- spacing/2xs: --pallet-spacing-2xs = 2px
+- spacing/xs: --pallet-spacing-xs = 4px
+- spacing/sm: --pallet-spacing-sm = 8px
+- spacing/md: --pallet-spacing-md = 12px
+- spacing/lg: --pallet-spacing-lg = 16px
+- spacing/xl: --pallet-spacing-xl = 20px
+- spacing/2xl: --pallet-spacing-2xl = 24px
+- spacing/3xl: --pallet-spacing-3xl = 32px
+- spacing/4xl: --pallet-spacing-4xl = 40px
+- spacing/5xl: --pallet-spacing-5xl = 48px
+- radius/full: --pallet-radius-full = 999px
+- size/control-sm: --pallet-size-control-sm = 32px
+- size/control-md: --pallet-size-control-md = 40px
+- size/control-lg: --pallet-size-control-lg = 48px
+- size/row: --pallet-size-row = 52px
+- surface/action-pressed: --pallet-surface-action-pressed = #1c3783
+- border/action-pressed: --pallet-border-action-pressed = #1c3783
+- text/action-pressed: --pallet-text-action-pressed = #1c3783
+- icons/action-pressed: --pallet-icons-action-pressed = #1c3783
+- surface/error-stronger: --pallet-surface-error-stronger = #821b13
+- border/error-stronger: --pallet-border-error-stronger = #821b13
+- text/error-stronger: --pallet-text-error-stronger = #821b13
+- icons/error-stronger: --pallet-icons-error-stronger = #821b13

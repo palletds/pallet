@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pallet design system</title>
+<meta name="claude:search" content="Documentation site for Pallet, a design system for enterprise fulfillment software. People read component guides with live examples, browse colour, type and spacing tokens, and copy HTML snippets. It looks like a white docs site with a left sidebar, similar to other public design system sites.">
+<meta name="description" content="Pallet is an open design system for enterprise fulfillment software, built and tested on the concept product Waybill.">
+<link rel="icon" href="assets/logo/pallet-logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pallet design system">
+<meta property="og:title" content="Pallet design system">
+<meta property="og:description" content="Pallet is an open design system for enterprise fulfillment software, built and tested on the concept product Waybill.">
+<meta property="og:url" content="https://pallet.mayankjaindesign.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&icon_names=add,arrow_forward,article,block,check_box,check_circle,chevron_left,chevron_right,close,cloud_off,content_copy,credit_card,delete,done,download,edit,edit_note,error,event_available,event_busy,explore,first_page,flag,grid_view,help,help_outline,home,info,inventory_2,keyboard_arrow_down,keyboard_arrow_up,keyboard_return,keyboard_tab,last_page,layers,local_shipping,location_on,map,menu,more_vert,notifications,open_in_new,palette,receipt_long,refresh,schedule,search,settings,space_bar,table_chart,table_rows,task_alt,touch_app,try,upload,upload_file,view_column,view_list,visibility,warehouse,warning&display=block">
+<link rel="stylesheet" href="dist/tokens.css">
+<link rel="stylesheet" href="dist/typography.css">
+<link rel="stylesheet" href="dist/actions.css">
+<link rel="stylesheet" href="dist/components.css">
+<script src="dist/button-group.js" defer></script>
+<script src="dist/dropdown.js" defer></script>
+<script src="dist/checkbox.js" defer></script>
+<script src="dist/tabs.js" defer></script>
+<script src="dist/table.js" defer></script>
+<script src="dist/overlay.js" defer></script>
+<script src="dist/menu.js" defer></script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="assets/logo/pallet-logo.svg" alt="" width="28" height="28"><span>Pallet</span></a>
+  <span class="version">Version 0.1.0</span>
+  <nav class="header-links" aria-label="Site">
+    <a href="start.html">Guides</a>
+    <a href="waybill.html">Waybill</a>
+    <a href="moodboard.html">Moodboard</a>
+  </nav>
+  <button type="button" class="pallet-button-icon pallet-button-icon--transparent menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span class="pallet-icon" aria-hidden="true">menu</span></button>
+  <div class="header-external">
+    <a class="pallet-link-button" href="https://www.figma.com/design/ME7OKQgKS7rRMrIN3tU7XL/Pallet-Design-System" target="_blank" rel="noopener"><svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="312 340 400 600" width="13.33" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+<path d="M312 840C312 784.772 356.772 740 412 740H512V840C512 895.228 467.228 940 412 940C356.772 940 312 895.228 312 840Z" fill="#24CB71"/>
+<path d="M512 340V540H612C667.228 540 712 495.228 712 440C712 384.772 667.228 340 612 340H512Z" fill="#FF7237"/>
+<circle cx="611.167" cy="640" r="100" fill="#00B6FF"/>
+<path d="M312 440C312 495.228 356.772 540 412 540H512V340H412C356.772 340 312 384.772 312 440Z" fill="#FF3737"/>
+<path d="M312 640C312 695.228 356.772 740 412 740H512V540H412C356.772 540 312 584.772 312 640Z" fill="#874FFF"/>
+</svg><span>Figma file</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
+    <a class="pallet-link-button" href="https://github.com/palletds/pallet" target="_blank" rel="noopener"><svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20.0" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
+  </div>
+</header>
+<div id="site-menu" class="mobile-menu" hidden>
+  <nav class="mobile-menu__top" aria-label="Site">
+    <a href="start.html">Guides</a>
+    <a href="waybill.html">Waybill</a>
+    <a href="moodboard.html">Moodboard</a>
+  </nav>
+  <nav class="sidebar mobile-menu__guides" aria-label="Guides"><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">flag</span>Getting started</p><ul><li><a href="start.html">Using Pallet</a></li><li><a href="ai.html">Using Pallet with AI</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">palette</span>Foundations</p><ul><li><a href="foundations/colour.html">Colour</a></li><li><a href="foundations/typography.html">Typography</a></li><li><a href="foundations/spacing.html">Spacing and size</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">touch_app</span>Actions</p><ul><li><a href="components/button.html">Button</a></li><li><a href="components/destructive-button.html">Destructive button</a></li><li><a href="components/link-button.html">Link button</a></li><li><a href="components/button-icon.html">Button icon</a></li><li><a href="components/button-group.html">Button group</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">edit_note</span>Inputs</p><ul><li><a href="components/input-field.html">Input field</a></li><li><a href="components/text-area.html">Text area</a></li><li><a href="components/dropdown.html">Dropdown</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">check_box</span>Selection</p><ul><li><a href="components/checkbox.html">Checkbox</a></li><li><a href="components/radio.html">Radio</a></li><li><a href="components/switch.html">Switch</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">explore</span>Navigation</p><ul><li><a href="components/side-nav.html">Side nav</a></li><li><a href="components/header.html">Header</a></li><li><a href="components/breadcrumb.html">Breadcrumb</a></li><li><a href="components/tabs.html">Tabs</a></li><li><a href="components/pagination.html">Pagination</a></li><li><a href="components/stepper.html">Stepper</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">notifications</span>Feedback</p><ul><li><a href="components/status-badge.html">Status badge</a></li><li><a href="components/badge-counter.html">Badge counter</a></li><li><a href="components/snackbar.html">Snackbar</a></li><li><a href="components/progress-bar.html">Progress bar</a></li><li><a href="components/empty-state.html">Empty state</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">table_chart</span>Data display</p><ul><li><a href="components/table.html">Table</a></li><li><a href="components/card.html">Card</a></li><li><a href="components/kpi-card.html">KPI card</a></li><li><a href="components/key-value.html">Key value</a></li><li><a href="components/list.html">List</a></li><li><a href="components/avatar.html">Avatar</a></li><li><a href="components/page-heading.html">Page heading</a></li><li><a href="components/icon-item.html">Icon item</a></li><li><a href="components/separator.html">Separator</a></li></ul></div><div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">layers</span>Overlays</p><ul><li><a href="components/modal.html">Modal</a></li><li><a href="components/drawer.html">Drawer</a></li></ul></div></nav>
+  <div class="mobile-menu__external">
+    <a class="pallet-link-button" href="https://www.figma.com/design/ME7OKQgKS7rRMrIN3tU7XL/Pallet-Design-System" target="_blank" rel="noopener"><svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="312 340 400 600" width="13.33" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+<path d="M312 840C312 784.772 356.772 740 412 740H512V840C512 895.228 467.228 940 412 940C356.772 940 312 895.228 312 840Z" fill="#24CB71"/>
+<path d="M512 340V540H612C667.228 540 712 495.228 712 440C712 384.772 667.228 340 612 340H512Z" fill="#FF7237"/>
+<circle cx="611.167" cy="640" r="100" fill="#00B6FF"/>
+<path d="M312 440C312 495.228 356.772 540 412 540H512V340H412C356.772 340 312 384.772 312 440Z" fill="#FF3737"/>
+<path d="M312 640C312 695.228 356.772 740 412 740H512V540H412C356.772 540 312 584.772 312 640Z" fill="#874FFF"/>
+</svg><span>Figma file</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
+    <a class="pallet-link-button" href="https://github.com/palletds/pallet" target="_blank" rel="noopener"><svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20.0" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
+  </div>
+</div>
+<div class="home-layout">
+  
+  <main id="main" class="content">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <h1 id="hero-title">A design system for fulfillment software</h1>
+    <p>Pallet covers the screens fulfillment teams use every day, such as carrier management, rate cards and warehouses. Every component was built and tested on Waybill, a concept product you can explore on this site.</p>
+    <div class="hero-actions"><a class="pallet-button pallet-button--filled" href="start.html"><span>Read the guides</span><span class="pallet-icon" aria-hidden="true">arrow_forward</span></a><a class="pallet-button pallet-button--outlined" href="https://www.figma.com/design/ME7OKQgKS7rRMrIN3tU7XL/Pallet-Design-System" target="_blank" rel="noopener"><svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="312 340 400 600" width="13.33" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+<path d="M312 840C312 784.772 356.772 740 412 740H512V840C512 895.228 467.228 940 412 940C356.772 940 312 895.228 312 840Z" fill="#24CB71"/>
+<path d="M512 340V540H612C667.228 540 712 495.228 712 440C712 384.772 667.228 340 612 340H512Z" fill="#FF7237"/>
+<circle cx="611.167" cy="640" r="100" fill="#00B6FF"/>
+<path d="M312 440C312 495.228 356.772 540 412 540H512V340H412C356.772 340 312 384.772 312 440Z" fill="#FF3737"/>
+<path d="M312 640C312 695.228 356.772 740 412 740H512V540H412C356.772 540 312 584.772 312 640Z" fill="#874FFF"/>
+</svg><span>Open the Figma file</span></a><a class="pallet-link-button" href="ai.html"><span>Use it with AI tools</span></a></div>
+  </div>
+  <figure class="hero-shot"><div class="screen-frame is-hero"><iframe loading="lazy" src="waybill/carriers.html#embed" title="Carriers screen from Waybill" tabindex="-1" aria-hidden="true"></iframe></div><figcaption>The Carriers screen from Waybill, rendered live from Pallet's CSS.</figcaption></figure>
+</section>
+<section class="band" id="waybill" aria-labelledby="w-title">
+  <div class="band-head"><h2 id="w-title">Waybill screens built with Pallet</h2></div>
+  <div class="thumbs"><a class="thumb" href="waybill.html#sign-in"><div class="screen-frame "><iframe loading="lazy" src="waybill/sign-in.html#embed" title="Sign in screen from Waybill" tabindex="-1" aria-hidden="true"></iframe></div><span>Sign in</span></a><a class="thumb" href="waybill.html#create-account"><div class="screen-frame "><iframe loading="lazy" src="waybill/create-account.html#embed" title="Create account screen from Waybill" tabindex="-1" aria-hidden="true"></iframe></div><span>Create account</span></a><a class="thumb" href="waybill.html#carriers"><div class="screen-frame "><iframe loading="lazy" src="waybill/carriers.html#embed" title="Carriers screen from Waybill" tabindex="-1" aria-hidden="true"></iframe></div><span>Carriers</span></a><a class="thumb" href="waybill.html#carriers-deactivate"><div class="screen-frame "><iframe loading="lazy" src="waybill/carriers-deactivate.html#embed" title="Deactivate carriers screen from Waybill" tabindex="-1" aria-hidden="true"></iframe></div><span>Deactivate carriers</span></a><a class="thumb" href="waybill.html#serviceability"><div class="screen-frame "><iframe loading="lazy" src="waybill/serviceability.html#embed" title="Serviceability screen from Waybill" tabindex="-1" aria-hidden="true"></iframe></div><span>Serviceability</span></a><a class="thumb" href="waybill.html#sites"><div class="screen-frame "><iframe loading="lazy" src="waybill/sites.html#embed" title="Sites and warehouses screen from Waybill" tabindex="-1" aria-hidden="true"></iframe></div><span>Sites and warehouses</span></a><a class="thumb" href="waybill.html#sites-added"><div class="screen-frame "><iframe loading="lazy" src="waybill/sites-added.html#embed" title="Site added screen from Waybill" tabindex="-1" aria-hidden="true"></iframe></div><span>Site added</span></a><a class="thumb" href="waybill.html#sites-add"><div class="screen-frame "><iframe loading="lazy" src="waybill/sites-add.html#embed" title="Add a site screen from Waybill" tabindex="-1" aria-hidden="true"></iframe></div><span>Add a site</span></a></div>
+</section>
+<section class="band" id="use" aria-labelledby="u-title">
+  <div class="band-head"><h2 id="u-title">Ways to use Pallet</h2></div>
+  <ul class="ways">
+    <li><h3>In Figma</h3><p>Copy the Figma file into your drafts and use the components, variables and text styles in your own designs.</p><a class="pallet-link-button" href="https://www.figma.com/design/ME7OKQgKS7rRMrIN3tU7XL/Pallet-Design-System" target="_blank" rel="noopener"><span>Open the Figma file</span></a></li>
+    <li><h3>In code</h3><p>Link Pallet's stylesheets and write plain HTML with its class names. Pinning the version keeps your screens the same until you choose to upgrade.</p><a class="pallet-link-button" href="start.html#code"><span>See the setup</span></a></li>
+    <li><h3>With AI tools</h3><div><p>Paste one prompt into an AI tool such as Claude, Cursor or v0, and it builds screens from Pallet's own rules.</p><ul class="tool-logos" aria-label="AI tools"><li><svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20.0" height="20" fill="#D97757" aria-hidden="true" focusable="false"><path d="m4.714 15.956 4.718-2.648.079-.23-.08-.128h-.23l-.79-.048-2.695-.073-2.337-.097-2.265-.122-.57-.121-.535-.704.055-.353.48-.321.685.06 1.518.104 2.277.157 1.651.098 2.447.255h.389l.054-.158-.133-.097-.103-.098-2.356-1.596-2.55-1.688-1.336-.972-.722-.491L2 6.223l-.158-1.008.656-.722.88.06.224.061.893.686 1.906 1.476 2.49 1.833.364.304.146-.104.018-.072-.164-.274-1.354-2.446-1.445-2.49-.644-1.032-.17-.619a3 3 0 0 1-.103-.729L6.287.133 6.7 0l.995.134.42.364.619 1.415L9.735 4.14l1.555 3.03.455.898.243.832.09.255h.159V9.01l.127-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.583.28.48.685-.067.444-.286 1.851-.558 2.903-.365 1.942h.213l.243-.242.983-1.306 1.652-2.064.728-.82.85-.904.547-.431h1.032l.759 1.129-.34 1.166-1.063 1.347-.88 1.142-1.263 1.7-.79 1.36.074.11.188-.02 2.853-.606 1.542-.28 1.84-.315.832.388.09.395-.327.807-1.967.486-2.307.462-3.436.813-.043.03.049.061 1.548.146.662.036h1.62l3.018.225.79.522.473.638-.08.485-1.213.62-1.64-.389-3.825-.91-1.31-.329h-.183v.11l1.093 1.068 2.003 1.81 2.508 2.33.127.578-.321.455-.34-.049-2.204-1.657-.85-.747-1.925-1.62h-.127v.17l.443.649 2.343 3.521.122 1.08-.17.353-.607.213-.668-.122-1.372-1.924-1.415-2.168-1.141-1.943-.14.08-.674 7.254-.316.37-.728.28-.607-.461-.322-.747.322-1.476.388-1.924.316-1.53.285-1.9.17-.632-.012-.042-.14.018-1.432 1.967-2.18 2.945-1.724 1.845-.413.164-.716-.37.066-.662.401-.589 2.386-3.036 1.439-1.882.929-1.086-.006-.158h-.055L4.138 18.56l-1.13.146-.485-.456.06-.746.231-.243 1.907-1.312Z"/></svg><span>Claude</span></li><li><svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20.0" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg><span>Cursor</span></li><li><svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24.0" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.066 6.028v2.22h5.729q.075-.001.148.005l-5.853 5.752a2 2 0 0 1-.024-.309V8.247h-2.353v5.45c0 2.322 1.935 4.222 4.258 4.222h5.675v-2.22h-5.675q-.03 0-.059-.003l5.729-5.629q.006.082.006.166v5.465H24v-5.465a4.204 4.204 0 0 0-4.205-4.205zM0 8.245l8.28 9.266c.839.94 2.396.346 2.396-.914V8.245H8.19v5.44l-4.86-5.44Z"/></svg><span class="pallet-visually-hidden">v0</span></li></ul></div><a class="pallet-link-button" href="ai.html"><span>Copy the prompt</span></a></li>
+  </ul>
+</section>
+<section class="band split" id="principles" aria-labelledby="p-title">
+  <div class="split-head">
+    <h2 id="p-title">Built for dense, operational screens</h2>
+    <p>People in fulfillment scan long tables all day. These four rules keep those screens easy to read.</p>
+  </div>
+  <ul class="principles">
+    <li><div class="principle-visual" aria-hidden="true"><div class="num-col"><span>Blue Dart</span><b>₹42.50</b><span>Delhivery</span><b>₹118.00</b><span>DTDC</span><b>₹7.25</b></div></div>
+      <h3>Numbers line up</h3><p>Numbers use tabular figures, so prices, weights and AWB codes sit in straight columns. The zero is slashed, so an AWB code is never misread.</p></li>
+    <li><div class="principle-visual" aria-hidden="true"><div class="num-col"><span>India</span><b>1,00,000</b><span>United States</span><b>100,000</b><span>Germany</span><b>100.000</b></div></div>
+      <h3>Numbers in local format</h3><p>Counts and prices follow the reader's locale. A team in India reads 1,00,000 where a team in the US reads 100,000.</p></li>
+    <li><div class="principle-visual" aria-hidden="true"><div class="ramp"><i style="background:var(--pallet-surface-default)"></i><i style="background:var(--pallet-surface-subtle)"></i><i style="background:var(--pallet-surface-muted)"></i><i style="background:var(--pallet-border-default)"></i><i style="background:var(--pallet-border-strong)"></i><i style="background:var(--pallet-text-body)"></i><i style="background:var(--pallet-text-default)"></i><i class="ramp-accent"></i></div></div>
+      <h3>One accent on cool greys</h3><p>A cool grey ramp does most of the work, and cobalt blue marks the one thing to act on.</p></li>
+    <li><div class="principle-visual" aria-hidden="true"><div class="hair-rows"><span>Delhivery</span><span>1,240 orders</span><span>Blue Dart</span><span>860 orders</span><span>DTDC</span><span>312 orders</span></div></div>
+      <h3>Lines instead of boxes</h3><p>Tables and lists are divided by thin lines instead of boxed cards, so busy screens stay calm.</p></li>
+  </ul>
+</section>
+<section class="band split" id="about" aria-labelledby="a-title">
+  <div class="split-head"><h2 id="a-title">Made by Mayank Jain</h2></div>
+  <div class="about">
+    <span class="pallet-avatar pallet-avatar--initials about-avatar" aria-hidden="true">MJ</span>
+    <div class="about-text">
+      <p>Mayank is a product designer with 13 years in B2B SaaS and enterprise software, including four years designing fulfillment software at ShipBob. He designed and built Pallet.</p>
+      <div class="about-links"><a class="pallet-link-button" href="https://mayankjaindesign.com" target="_blank" rel="noopener"><span>See the portfolio</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a><a class="pallet-link-button" href="https://www.linkedin.com/in/maynkjain/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a></div>
+    </div>
+  </div>
+</section>
+  </main>
+  
+</div>
+<script src="assets/anatomy.js" defer></script>
+<script src="assets/toc.js" defer></script>
+<script src="assets/frames.js" defer></script>
+<script src="assets/copy.js" defer></script>
+<script src="assets/menu.js" defer></script>
+</body>
+</html>

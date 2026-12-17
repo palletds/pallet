@@ -1,0 +1,347 @@
+/* Pallet actions: button, destructive button, link button, button icon and button group.
+   Every value comes from tokens.css. Load tokens.css and typography.css first.
+   The .is-hover, .is-pressed and .is-focus classes only exist so the docs can show a state without a mouse. */
+
+.pallet-icon {
+  font-family: "Material Symbols Outlined";
+  font-size: 20px;
+  line-height: 1;
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  color: var(--_icon, currentColor);
+  flex: none;
+}
+
+/* Shared base for button, destructive button and button icon */
+.pallet-button,
+.pallet-destructive-button,
+.pallet-button-icon {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pallet-spacing-sm);
+  /* Figma draws the border inside the button, so the padding gives the border its share. */
+  padding: calc(var(--pallet-spacing-sm) - var(--pallet-border-weight-md)) calc(var(--pallet-spacing-md) - var(--pallet-border-weight-md));
+  border: var(--pallet-border-weight-md) solid transparent;
+  border-radius: var(--pallet-radius-lg);
+  font-family: var(--pallet-label-medium-font-family);
+  font-size: var(--pallet-label-medium-font-size);
+  line-height: var(--pallet-label-medium-line-height);
+  font-weight: var(--pallet-label-medium-font-weight);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+}
+
+.pallet-button-icon {
+  padding: calc(var(--pallet-spacing-sm) - var(--pallet-border-weight-md));
+}
+
+.pallet-button:focus-visible,
+.pallet-destructive-button:focus-visible,
+.pallet-button-icon:focus-visible,
+.pallet-link-button:focus-visible,
+.is-focus.pallet-button,
+.is-focus.pallet-destructive-button,
+.is-focus.pallet-button-icon,
+.is-focus.pallet-link-button {
+  outline: var(--pallet-border-weight-md) solid var(--pallet-border-focus);
+  outline-offset: 2px;
+}
+
+/* Button */
+.pallet-button--filled {
+  background: var(--pallet-surface-action);
+  border-color: var(--pallet-border-action);
+  color: var(--pallet-text-on-action);
+  --_icon: var(--pallet-icons-on-action);
+}
+.pallet-button--filled:hover,
+.pallet-button--filled.is-hover {
+  background: var(--pallet-surface-action-hover);
+  border-color: var(--pallet-border-action-hover);
+}
+.pallet-button--filled:active,
+.pallet-button--filled.is-pressed {
+  background: var(--pallet-surface-action-pressed);
+  border-color: var(--pallet-border-action-pressed);
+}
+.pallet-button--outlined {
+  background: var(--pallet-surface-default);
+  border-color: var(--pallet-border-default);
+  color: var(--pallet-text-default);
+  --_icon: var(--pallet-icons-default);
+}
+.pallet-button--outlined:hover,
+.pallet-button--outlined.is-hover {
+  background: var(--pallet-surface-hover-subtle);
+}
+.pallet-button--outlined:active,
+.pallet-button--outlined.is-pressed {
+  background: var(--pallet-surface-hover-strong);
+}
+.pallet-button--transparent {
+  color: var(--pallet-text-action);
+  --_icon: var(--pallet-icons-action);
+}
+.pallet-button--transparent:hover,
+.pallet-button--transparent.is-hover {
+  color: var(--pallet-text-action-hover);
+  --_icon: var(--pallet-icons-action-hover);
+}
+.pallet-button--transparent:active,
+.pallet-button--transparent.is-pressed {
+  color: var(--pallet-text-action-pressed);
+  --_icon: var(--pallet-icons-action-pressed);
+}
+
+/* Destructive button */
+.pallet-destructive-button--filled {
+  background: var(--pallet-surface-error);
+  border-color: var(--pallet-border-error);
+  color: var(--pallet-text-on-action);
+  --_icon: var(--pallet-icons-on-action);
+}
+.pallet-destructive-button--filled:hover,
+.pallet-destructive-button--filled.is-hover {
+  background: var(--pallet-surface-error-strong);
+  border-color: var(--pallet-border-error-strong);
+}
+.pallet-destructive-button--filled:active,
+.pallet-destructive-button--filled.is-pressed {
+  background: var(--pallet-surface-error-stronger);
+  border-color: var(--pallet-border-error-stronger);
+}
+.pallet-destructive-button--outlined {
+  background: var(--pallet-surface-default);
+  border-color: var(--pallet-border-error);
+  color: var(--pallet-text-error);
+  --_icon: var(--pallet-icons-error);
+}
+.pallet-destructive-button--outlined:hover,
+.pallet-destructive-button--outlined.is-hover {
+  background: var(--pallet-surface-error-subtle);
+}
+.pallet-destructive-button--outlined:active,
+.pallet-destructive-button--outlined.is-pressed {
+  background: var(--pallet-surface-error);
+  color: var(--pallet-text-on-action);
+  --_icon: var(--pallet-icons-on-action);
+}
+.pallet-destructive-button--transparent {
+  color: var(--pallet-text-error);
+  --_icon: var(--pallet-icons-error);
+}
+.pallet-destructive-button--transparent:hover,
+.pallet-destructive-button--transparent.is-hover {
+  color: var(--pallet-text-error-strong);
+  --_icon: var(--pallet-icons-error-strong);
+}
+.pallet-destructive-button--transparent:active,
+.pallet-destructive-button--transparent.is-pressed {
+  color: var(--pallet-text-error-stronger);
+  --_icon: var(--pallet-icons-error-stronger);
+}
+
+/* Button icon */
+.pallet-button-icon--filled {
+  background: var(--pallet-surface-action);
+  border-color: var(--pallet-border-action);
+  --_icon: var(--pallet-icons-on-action);
+}
+.pallet-button-icon--filled:hover,
+.pallet-button-icon--filled.is-hover {
+  background: var(--pallet-surface-action-hover);
+  border-color: var(--pallet-border-action-hover);
+}
+.pallet-button-icon--filled:active,
+.pallet-button-icon--filled.is-pressed {
+  background: var(--pallet-surface-action-pressed);
+  border-color: var(--pallet-border-action-pressed);
+}
+.pallet-button-icon--outlined {
+  background: var(--pallet-surface-default);
+  border-color: var(--pallet-border-default);
+  --_icon: var(--pallet-icons-default);
+}
+.pallet-button-icon--outlined:hover,
+.pallet-button-icon--outlined.is-hover {
+  background: var(--pallet-surface-hover-subtle);
+}
+.pallet-button-icon--outlined:active,
+.pallet-button-icon--outlined.is-pressed {
+  background: var(--pallet-surface-hover-strong);
+}
+.pallet-button-icon--transparent {
+  --_icon: var(--pallet-icons-default);
+}
+.pallet-button-icon--transparent:hover,
+.pallet-button-icon--transparent.is-hover {
+  background: var(--pallet-surface-hover-subtle);
+}
+.pallet-button-icon--transparent:active,
+.pallet-button-icon--transparent.is-pressed {
+  background: var(--pallet-surface-hover-strong);
+}
+
+/* Disabled. Prefer aria-disabled="true" so the button stays reachable by keyboard. */
+.pallet-button:is(:disabled, [aria-disabled="true"]),
+.pallet-destructive-button:is(:disabled, [aria-disabled="true"]),
+.pallet-button-icon:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  color: var(--pallet-text-disabled);
+  --_icon: var(--pallet-icons-disabled);
+}
+.pallet-button--filled:is(:disabled, [aria-disabled="true"]),
+.pallet-destructive-button--filled:is(:disabled, [aria-disabled="true"]),
+.pallet-destructive-button--outlined:is(:disabled, [aria-disabled="true"]),
+.pallet-button-icon--filled:is(:disabled, [aria-disabled="true"]) {
+  background: var(--pallet-surface-disabled);
+  border-color: var(--pallet-border-disabled);
+}
+.pallet-button--outlined:is(:disabled, [aria-disabled="true"]),
+.pallet-button-icon--outlined:is(:disabled, [aria-disabled="true"]) {
+  background: var(--pallet-surface-default);
+  border-color: var(--pallet-border-disabled);
+}
+.pallet-button--transparent:is(:disabled, [aria-disabled="true"]),
+.pallet-destructive-button--transparent:is(:disabled, [aria-disabled="true"]),
+.pallet-button-icon--transparent:is(:disabled, [aria-disabled="true"]) {
+  background: transparent;
+  border-color: transparent;
+}
+
+/* Link button */
+.pallet-link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pallet-spacing-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--pallet-radius-lg);
+  background: none;
+  color: var(--pallet-text-action);
+  --_icon: var(--pallet-icons-action);
+  font-family: var(--pallet-label-medium-font-family);
+  font-size: var(--pallet-label-medium-font-size);
+  line-height: var(--pallet-label-medium-line-height);
+  font-weight: var(--pallet-label-medium-font-weight);
+  text-decoration: none;
+  cursor: pointer;
+}
+.pallet-link-button:hover,
+.pallet-link-button.is-hover {
+  color: var(--pallet-text-action-hover);
+  --_icon: var(--pallet-icons-action-hover);
+}
+.pallet-link-button:active,
+.pallet-link-button.is-pressed {
+  color: var(--pallet-text-action-pressed);
+  --_icon: var(--pallet-icons-action-pressed);
+}
+.pallet-link-button:is(:disabled, [aria-disabled="true"]) {
+  color: var(--pallet-text-disabled);
+  --_icon: var(--pallet-icons-disabled);
+  cursor: not-allowed;
+}
+
+/* Button group. Built from native radio buttons, so arrow keys and screen readers work without script. */
+.pallet-button-group {
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: var(--pallet-spacing-xs);
+  padding: var(--pallet-spacing-xs);
+  border: 0;
+  margin: 0;
+  background: var(--pallet-surface-muted);
+  border-radius: var(--pallet-radius-xl);
+}
+.pallet-button-group--icon {
+  gap: var(--pallet-spacing-2xs);
+}
+.pallet-button-group__option {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pallet-spacing-sm);
+  min-height: var(--pallet-size-control-sm);
+  padding: var(--pallet-spacing-xs) var(--pallet-spacing-2xl);
+  border: var(--pallet-border-weight-sm) solid transparent;
+  border-radius: var(--pallet-radius-lg);
+  font-family: var(--pallet-label-semibold-font-family);
+  font-size: var(--pallet-label-semibold-font-size);
+  line-height: var(--pallet-label-semibold-line-height);
+  font-weight: var(--pallet-label-semibold-font-weight);
+  color: var(--pallet-text-body);
+  --_icon: var(--pallet-icons-body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pallet-button-group--icon .pallet-button-group__option {
+  flex: none;
+  padding: var(--pallet-spacing-sm);
+}
+.pallet-button-group__option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: inherit;
+}
+.pallet-button-group__option:hover,
+.pallet-button-group__option.is-hover {
+  background: var(--pallet-surface-hover-strong);
+}
+.pallet-button-group__option:has(input:checked) {
+  background: var(--pallet-surface-default);
+  border-color: var(--pallet-border-default);
+  color: var(--pallet-text-default);
+  --_icon: var(--pallet-icons-default);
+}
+.pallet-button-group__option:has(input:checked):hover,
+.pallet-button-group__option:has(input:checked).is-hover {
+  border-color: var(--pallet-border-strong);
+}
+.pallet-button-group__option:has(input:focus-visible),
+.pallet-button-group__option.is-focus {
+  outline: var(--pallet-border-weight-md) solid var(--pallet-border-focus);
+  outline-offset: 2px;
+}
+.pallet-button-group__option:has(input:disabled) {
+  background: var(--pallet-surface-disabled);
+  border-color: var(--pallet-border-disabled);
+  color: var(--pallet-text-disabled);
+  --_icon: var(--pallet-icons-disabled);
+  cursor: not-allowed;
+}
+
+/* Buttons use filled icons, matching the Filled style in the Figma library. */
+.pallet-button .pallet-icon,
+.pallet-destructive-button .pallet-icon,
+.pallet-button-icon .pallet-icon,
+.pallet-link-button .pallet-icon,
+.pallet-button-group .pallet-icon {
+  font-variation-settings: "FILL" 1;
+}
+
+.pallet-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
