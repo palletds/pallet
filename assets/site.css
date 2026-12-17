@@ -561,3 +561,22 @@ kbd { font-weight: var(--pallet-label-semibold-font-weight); }
 
 .thumbs-count { margin: var(--pallet-spacing-md) 0 0; color: var(--pallet-text-body); font-size: 14px; line-height: 20px; }
 @media (min-width: 601px) { .thumbs-count { display: none; } }
+
+/* Small screens: a bar fixed to the bottom of every guide, with the previous guide, a button that opens the list of all guides, and the next guide. */
+.guide-bar { display: none; }
+@media (max-width: 960px) {
+  .guide-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--pallet-spacing-md);
+    padding: var(--pallet-spacing-sm) var(--pallet-spacing-lg) calc(var(--pallet-spacing-sm) + env(safe-area-inset-bottom));
+    background: var(--pallet-surface-default); border-top: var(--pallet-border-weight-sm) solid var(--pallet-border-default);
+  }
+  .guide-bar a { display: flex; align-items: center; gap: var(--pallet-spacing-xs); min-width: 0; min-height: 44px; color: var(--pallet-text-default); text-decoration: none; font-weight: var(--pallet-label-medium-font-weight); }
+  .guide-bar__next { justify-content: flex-end; text-align: right; }
+  .guide-bar__text { display: flex; flex-direction: column; min-width: 0; }
+  .guide-bar__label, .guide-bar__text small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .guide-bar__text small { color: var(--pallet-text-body); font-size: 14px; line-height: 18px; font-weight: var(--pallet-body-font-weight); }
+  .guide-bar a:focus-visible { outline: var(--pallet-border-weight-md) solid var(--pallet-border-focus); outline-offset: 2px; border-radius: var(--pallet-radius-md); }
+  body:has(.guide-bar) .content { padding-bottom: 120px; }
+  body.menu-open .guide-bar { display: none; }
+}

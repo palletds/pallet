@@ -85,6 +85,22 @@ def page(path, title, body, description, home=False, root=False):
         heads = re.findall(r'<section id="([^"]+)"><h2>(.*?)</h2>', body)
         if len(heads) > 2:
             toc = '<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul>' + "".join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>' for i, t in heads) + '</ul></nav>'
+    guide_bar = ""
+    flat = [(l, h) for _, links in NAV for l, h in links]
+    idx = next((i for i, (_, h) in enumerate(flat) if h == path), None)
+    if idx is not None and not home:
+        def side(i, cls, icon_name, label_word):
+            if i < 0 or i >= len(flat):
+                return f'<span class="guide-bar__{cls}"></span>'
+            l, h = flat[i]
+            ic = f'<span class="pallet-icon" aria-hidden="true">{icon_name}</span>'
+            inner = (ic + f'<span class="guide-bar__text"><small>{label_word}</small><span class="guide-bar__label">{l}</span></span>') if cls == "prev" else (f'<span class="guide-bar__text"><small>{label_word}</small><span class="guide-bar__label">{l}</span></span>' + ic)
+            return f'<a class="guide-bar__{cls}" href="{up}{h}">{inner}</a>'
+        guide_bar = ('<nav class="guide-bar" aria-label="Previous and next guide">'
+                     + side(idx - 1, "prev", "chevron_left", "Previous")
+                     + '<button type="button" class="pallet-button-icon pallet-button-icon--outlined guide-bar__all" aria-controls="site-menu" aria-label="All guides"><span class="pallet-icon" aria-hidden="true">menu</span></button>'
+                     + side(idx + 1, "next", "chevron_right", "Next")
+                     + '</nav>')
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -151,6 +167,7 @@ def page(path, title, body, description, home=False, root=False):
   </main>
   {toc}
 </div>
+{guide_bar}
 <script src="{up}assets/anatomy.js" defer></script>
 <script src="{up}assets/toc.js" defer></script>
 <script src="{up}assets/frames.js" defer></script>
