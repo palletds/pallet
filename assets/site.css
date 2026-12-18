@@ -446,7 +446,10 @@ section { scroll-margin-top: 80px; }
   .mobile-menu .sidebar.mobile-menu__guides { display: block; position: static; height: auto; overflow: visible; padding: 0; border: 0; }
   .mobile-menu__top a { padding: var(--pallet-spacing-sm) var(--pallet-spacing-md); border-radius: var(--pallet-radius-lg); color: var(--pallet-text-default); text-decoration: none; font-size: var(--pallet-h5-font-size); line-height: var(--pallet-h5-line-height); font-weight: var(--pallet-label-medium-font-weight); }
   .mobile-menu__top a[aria-current="page"] { background: var(--pallet-surface-selected-strong); }
-  .mobile-menu__external { display: flex; flex-wrap: wrap; gap: var(--pallet-spacing-2xl); padding-top: var(--pallet-spacing-2xl); border-top: var(--pallet-border-weight-sm) solid var(--pallet-border-default); }
+  /* Figma and GitHub sit in the main menu list, with their logo before the name and the new-tab icon after it. */
+  .mobile-menu__top a.mobile-menu__ext { display: flex; align-items: center; gap: var(--pallet-spacing-sm); }
+  .mobile-menu__ext img { width: 20px; height: 20px; }
+  .mobile-menu__ext .pallet-icon { color: var(--pallet-icons-body); }
 
   /* The side menu moves into the mobile menu */
   .layout, .layout.no-toc { grid-template-columns: minmax(0, 1fr); }

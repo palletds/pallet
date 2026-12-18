@@ -153,12 +153,10 @@ def page(path, title, body, description, home=False, root=False):
     <a href="{up}start.html"{' aria-current="page"' if top == 'guides' else ''}>Guides</a>
     <a href="{up}waybill.html"{' aria-current="page"' if top == 'waybill' else ''}>Waybill</a>
     <a href="{up}moodboard.html"{' aria-current="page"' if top == 'moodboard' else ''}>Moodboard</a>
+    <a class="mobile-menu__ext" href="{FIGMA}">{brand("figma")}<span>Figma file</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
+    <a class="mobile-menu__ext" href="{GITHUB}">{brand("github")}<span>GitHub</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
   </nav>
   <nav class="sidebar mobile-menu__guides" aria-label="Guides">{"".join(nav)}</nav>
-  <div class="mobile-menu__external">
-    <a class="pallet-link-button" href="{FIGMA}">{brand("figma")}<span>Figma file</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
-    <a class="pallet-link-button" href="{GITHUB}">{brand("github")}<span>GitHub</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
-  </div>
 </div>
 <div class="{'home-layout' if home else 'layout'}{'' if (home or toc) else ' no-toc'}">
   {'' if home else '<nav class="sidebar" aria-label="Main navigation">' + "".join(nav) + '</nav>'}
