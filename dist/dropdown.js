@@ -196,14 +196,61 @@
       else if (k === "Tab") { choose(active); close(); }
       else if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { var j = typeAhead(k); if (j >= 0) setActive(j); }
     });
-    document.addEventListener("mousedown", function (e) { if (isOpen() && !wrap.contains(e.target)) close(); });
+    function outside(e) { if (isOpen() && !wrap.contains(e.target)) close(); }
+    document.addEventListener("mousedown", outside);
     select.addEventListener("change", render);
 
+    // What update() needs: the options this menu was built from, a way to redraw the value, and a way to undo the setup.
+    wrap._pallet = {
+      signature: signature(select),
+      render: render,
+      destroy: function () {
+        document.removeEventListener("mousedown", outside);
+        select.removeEventListener("change", render);
+        trigger.remove(); list.remove();
+        field.hidden = false;
+        select.removeAttribute("tabindex"); select.removeAttribute("aria-hidden");
+        delete wrap.dataset.ready; delete wrap._pallet;
+      }
+    };
     render();
   }
 
-  function init() { document.querySelectorAll(".pallet-dropdown").forEach(enhance); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  function signature(select) {
+    return Array.prototype.map.call(select.options, function (o) { return o.value + "|" + o.textContent + "|" + o.disabled; }).join("\n");
+  }
+  // Call after code changes the select's value or options. New options rebuild the menu; a new value redraws the field.
+  function update(wrap) {
+    wrap = wrap && (wrap.closest ? wrap.closest(".pallet-dropdown") : null);
+    if (!wrap) return;
+    var state = wrap._pallet, select = wrap.querySelector("select");
+    if (!state || !select) { enhance(wrap); return; }
+    if (state.signature !== signature(select)) { state.destroy(); enhance(wrap); }
+    else state.render();
+  }
+  function init(root) {
+    root = root || document;
+    if (root.matches && root.matches(".pallet-dropdown")) enhance(root);
+    root.querySelectorAll(".pallet-dropdown").forEach(enhance);
+  }
+  // Parts of the page added later, such as by React or Vue, are set up as they appear.
+  function watch(found) {
+    if (!window.MutationObserver) return;
+    new MutationObserver(function (list) {
+      list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) found(n); }); });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  window.Pallet = window.Pallet || {};
+  window.Pallet.dropdown = { init: init, update: update };
+  function start() {
+    init(document);
+    watch(function (n) {
+      // An option added to a select that is already set up rebuilds its menu. Anything else is checked for new dropdowns.
+      if (n.tagName === "OPTION" || n.tagName === "OPTGROUP") { update(n); return; }
+      init(n);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
 
 /* Multiselect menus: keep each option's selected state in step with its checkbox. */

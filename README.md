@@ -11,16 +11,16 @@ Link the fonts and the stylesheets, pinned to a release:
 ```html
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/tokens.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/typography.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/actions.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/components.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/typography.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/actions.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/components.css">
 ```
 
 Components that respond to clicks or keys need their script too. Add only the ones you use, such as:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/dropdown.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/dropdown.js" defer></script>
 ```
 
 The Using Pallet page on the site lists which component needs which script.
@@ -40,7 +40,7 @@ Don't edit these files in your own project. Override them in your own stylesheet
 
 1. Change the variable or component in the Pallet Figma file first.
 2. Update `tokens/figma-export.json` with the new values, or edit the guide text in `scripts/build_site.py`.
-3. Run `python3 scripts/build_tokens.py`, then `cd scripts && python3 build_site.py`, then `cd .. && python3 scripts/build_templates.py && python3 scripts/subset_icons.py && python3 scripts/stamp_assets.py`. The icon step limits the icon font to the icons the site uses, so pages load faster. The stamp step adds a version to each stylesheet and script link, so browsers always load the newest file.
+3. Run `python3 scripts/build_tokens.py`, then `cd scripts && python3 build_site.py`, then `cd .. && python3 scripts/build_templates.py && python3 scripts/subset_icons.py && python3 scripts/build_markdown.py && python3 scripts/stamp_assets.py`. The Markdown step writes a plain copy of each guide, such as `components/table.md`, and joins them into `llms-full.txt` for AI tools. The icon step limits the icon font to the icons the site uses, so pages load faster. The stamp step adds a version to each stylesheet and script link, so browsers always load the newest file.
 4. Commit, then tag a release such as `v0.1.1` so projects can move to it when they are ready.
 
 ## Deploy

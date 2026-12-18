@@ -21,6 +21,14 @@
 }
 
 /* Shared base for button, destructive button and button icon */
+/* Rules from the button guides, at https://pallet.mayankjaindesign.com/components/.
+   Use a button for an action on this page, and a link button to go to another page.
+   Each area of a page (the page, a modal, a drawer, the header) has one filled button at most. Other actions are outlined or transparent.
+   Show up to three actions in a row. Move the rest into a More actions menu on a button icon.
+   Write labels in sentence case, in two or three words that say what happens, such as Add carrier.
+   Use a destructive button only for the last step of a delete that can't be undone, and name what is lost, such as Delete site.
+   Give every button icon an aria-label that names its action.
+   Disable with aria-disabled="true" so the button stays reachable by keyboard, and show the reason next to it. */
 .pallet-button,
 .pallet-destructive-button,
 .pallet-button-icon {
@@ -256,6 +264,8 @@
 }
 
 /* Button group. Built from native radio buttons, so arrow keys and screen readers work without script. */
+/* Rules from the button group guide: use it only when two to four options show the same data in a different way, such as Cards and Table.
+   One option is always selected. Load button-group.js for the arrow keys. */
 .pallet-button-group {
   box-sizing: border-box;
   display: inline-flex;

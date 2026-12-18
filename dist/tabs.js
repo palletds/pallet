@@ -32,12 +32,30 @@
     const list = tab && tab.closest('[role="tablist"]');
     if (list && !tab.disabled && tab.getAttribute("aria-disabled") !== "true") select(list, tab);
   });
-  function init() {
-    document.querySelectorAll('[role="tablist"]').forEach((list) => {
+  function setup(list) {
+    {
       const tabs = [...list.querySelectorAll('[role="tab"]')];
       const sel = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
       tabs.forEach((t) => { t.tabIndex = t === sel ? 0 : -1; });
-    });
+    }
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  function init(root) {
+    root = root || document;
+    if (root.matches && root.matches('[role="tablist"]')) setup(root);
+    root.querySelectorAll('[role="tablist"]').forEach(setup);
+  }
+  // Parts of the page added later, such as by React or Vue, are set up as they appear.
+  function watch(found) {
+    if (!window.MutationObserver) return;
+    new MutationObserver(function (list) {
+      list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) found(n); }); });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  window.Pallet = window.Pallet || {};
+  window.Pallet.tabs = { init: init };
+  function start() {
+    init(document);
+    watch(function (n) { const list = n.closest('[role="tablist"]'); init(list || n); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

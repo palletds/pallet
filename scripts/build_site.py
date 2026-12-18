@@ -10,7 +10,7 @@ from pathlib import Path
 from brands import brand
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 FIGMA = "https://www.figma.com/design/ME7OKQgKS7rRMrIN3tU7XL/Pallet-Design-System"
 GITHUB_ORG = "palletds"  # GitHub organisation that holds the repo. jsDelivr builds the CDN address from it.
 GITHUB = f"https://github.com/{GITHUB_ORG}/pallet"
@@ -399,12 +399,47 @@ def build_index():
 </ol>
 <p>The version number in the address, such as <code>@v{VERSION}</code>, keeps your screens on that release. Updates only reach your project when you change the number yourself.</p>""")
 
+    body += section("frameworks", "Use Pallet in React and other frameworks", f"""
+<ul class="rules">
+<li>Pallet is CSS and a few small scripts, so it works in React, Vue, Svelte and Angular without a separate package.</li>
+<li>Load the stylesheets and scripts once, in the page that holds your app, such as <code>index.html</code>.</li>
+<li>Write Pallet's markup in your components. In React, use <code>className</code> instead of <code>class</code>.</li>
+<li>The scripts set up dropdowns, tabs, tables and checkbox groups on their own when your app adds them, so you don't need to call anything when a component appears.</li>
+<li>When your code changes a dropdown's value or options, call <code>Pallet.dropdown.update(select)</code> so the field shows the change. Pallet does this for you when someone picks an option.</li>
+<li>When your code checks table rows, call <code>Pallet.table.update(block)</code> so the header checkbox and the bulk action bar follow.</li>
+<li>Don't rebuild these components yourself. The scripts already handle the keyboard and screen readers.</li>
+</ul>
+{code('''
+function ServiceField({ value, onChange }) {
+  const select = useRef(null);
+  // Show a value that was set in code, not picked from the menu.
+  useEffect(() => { window.Pallet?.dropdown.update(select.current); }, [value]);
+  return (
+    <div className="pallet-input-field">
+      <label className="pallet-label" htmlFor="service">Service type</label>
+      <div className="pallet-dropdown">
+        <div className="pallet-field">
+          <select id="service" ref={select} value={value} onChange={(e) => onChange(e.target.value)}>
+            <option value="surface">Surface</option>
+            <option value="air">Air</option>
+            <option value="express">Express</option>
+            <option value="same-day">Same day</option>
+            <option value="next-day">Next day</option>
+          </select>
+          <span className="pallet-icon" aria-hidden="true">keyboard_arrow_down</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+''')}""")
+
     # AI
     header = (f'<div class="mock-row" style="width:100%"><span class="pallet-h5" style="margin-right:auto">Carriers</span>'
               f'{btn("button", "outlined", "Import CSV", left="upload")}{btn("button", "filled", "Add carrier", left="add")}</div>')
     body += section("ai", "Use Pallet with an AI tool", f"""
 <div class="use-ai">
-<div class="use-ai__part"><span class="use-result__label">You paste the prompt</span><div class="use-prompt"><p>Use the Pallet design system to build this screen.</p><p>Pallet's guides are at {SITE}. Read the summary at llms.txt before you start.</p><p>The screen I want: a Carriers page with a table of carriers, and Import CSV and Add carrier buttons in the header.</p></div></div>
+<div class="use-ai__part"><span class="use-result__label">You paste the prompt</span><div class="use-prompt"><p>Use the Pallet design system to build this screen.</p><p>Read {SITE}/llms-full.txt first. Before you write code, list each Pallet component you'll use and the rules from its guide.</p><p>The screen I want: a Carriers page with a table of carriers, and Import CSV and Add carrier buttons in the header.</p></div></div>
 <div class="use-ai__part"><span class="use-result__label">The tool builds it with Pallet</span><div class="use-ai__result" inert>{header}</div></div>
 </div>
 <p>Claude, Cursor and v0 can all draft screens this way. <a class="pallet-link-button inline" href="ai.html">Using Pallet with AI</a> has the full prompt and a checklist for reviewing what the tool makes.</p>""")
@@ -878,7 +913,10 @@ def build_families():
 def ai_prompt():
     return f"""Use the Pallet design system to build this screen.
 
-Pallet's guides are at {SITE}. A summary written for AI tools is at {SITE}/llms.txt. Read the summary before you start.
+Before you write any code:
+1. Read {SITE}/llms-full.txt. It has every Pallet rule and every component guide in one file. If you can't open it, read the guide for each component you use, at {SITE}/components/<name>.md, such as {SITE}/components/table.md.
+2. List every Pallet component you will use, the guide you read for it, and the rules from that guide that apply to this screen.
+3. When Pallet has no component for something, say so, and name the guide you checked first.
 
 Load the fonts IBM Plex Sans and Material Symbols Outlined from Google Fonts. Then load these stylesheets in this order:
 {CDN}/tokens.css
@@ -886,7 +924,7 @@ Load the fonts IBM Plex Sans and Material Symbols Outlined from Google Fonts. Th
 {CDN}/actions.css
 {CDN}/components.css
 
-If the screen has a button group, a dropdown, a parent checkbox, tabs, a selectable table, a modal or a drawer, also load these scripts:
+If the screen has a button group, a dropdown, a parent checkbox, tabs, a selectable table, a menu, a modal or a drawer, also load these scripts once:
 {CDN}/button-group.js
 {CDN}/dropdown.js
 {CDN}/checkbox.js
@@ -895,11 +933,13 @@ If the screen has a button group, a dropdown, a parent checkbox, tabs, a selecta
 {CDN}/overlay.js
 {CDN}/menu.js
 
+If you build with React, Vue or another framework, follow the section "Use Pallet in React and other frameworks" in llms-full.txt. Use Pallet's markup and scripts, and don't rebuild their behaviour yourself.
+
 Follow these rules:
-- Use Pallet's classes for buttons, such as pallet-button pallet-button--filled.
 - Use Pallet's tokens for every colour, space and corner radius, such as var(--pallet-surface-action). Don't add new hex colours, sizes or fonts.
-- Follow the rules in each component guide. For example, each area of a page has only one filled button.
-- Pallet has code for buttons, inputs, selection, navigation, feedback, data display and overlays. When the screen needs something Pallet doesn't have, build it with Pallet's tokens and tell me which parts you made yourself.
+- Follow the rules in each component guide. For example, each area of a page has only one filled button, and four options or fewer use radio buttons instead of a dropdown.
+
+When you finish, end with a table of every part of the screen, saying for each one whether it is a Pallet component, a Pallet component whose behaviour you rebuilt, or something you made yourself.
 
 The screen I want: [describe the screen here]"""
 
@@ -908,7 +948,7 @@ def build_ai():
     body = intro("Using Pallet with AI", "AI tools such as Claude, Cursor and v0 can draft screens with Pallet. They need to know where Pallet lives and which rules to follow, and the prompt on this page tells them both.")
     body += TOOLS
     body += section("prompt", "Copy the prompt", f"""
-<p>Paste this at the start of a new chat. Then replace the last line with the screen you want.</p>
+<p>Paste this at the start of a new chat. Then replace the last line with the screen you want.</p>\n<ul class=\"rules\"><li>The prompt asks the tool to read the guides and list the rules it will follow before it writes any code. If the list is missing, stop the tool and ask for it.</li><li>It also asks for a table at the end, so you can see which parts of the screen came from Pallet.</li></ul>
 {code(ai_prompt(), "Copy prompt")}""")
     body += section("describe", "Describe the screen", """
 <p>Name the page, what it shows and the actions people take on it. For example, you could write: a Carriers page with a table of carriers, a search field, and Import CSV and Add carrier buttons in the header.</p>
@@ -924,10 +964,16 @@ def build_ai():
 <li>Button labels are in sentence case and say what happens, such as Add carrier.</li>
 <li>Every button icon has an <code>aria-label</code> that names its action.</li>
 <li>The CSS uses <code>var(--pallet-...)</code> tokens and has no new hex colours.</li>
-<li>The tool has told you which parts it built itself, so you know what to review closely.</li>
+<li>The tool listed the guides it read before it wrote code. If the list is missing, ask for it before you go on.</li>
+<li>The tool ended with a table of each part of the screen, so you know which parts it built itself and should review closely.</li>
 </ul>""")
     body += section("llms", "The file for AI tools", f"""
-<p>The file <a class="pallet-link-button inline" href="llms.txt">llms.txt</a> sits at the top of this site. It lists every Pallet page, the stylesheet links, the class names, the main rules and every token in plain text. An AI tool can read it in one go instead of opening each page. It is rebuilt with every release, so it always matches the version on this site.</p>""")
+<ul class="rules">
+<li><a class="pallet-link-button inline" href="llms-full.txt">llms-full.txt</a> has every rule and every component guide in one plain text file. One read gives an AI tool everything, so the prompt points to this file first.</li>
+<li><a class="pallet-link-button inline" href="llms.txt">llms.txt</a> is the short version. It lists the stylesheets, the main rules, when to use each component, and every token.</li>
+<li>Each guide also has a plain text copy next to it, such as <a class="pallet-link-button inline" href="components/table.md">components/table.md</a>. These copies leave out the menus and live examples, so a tool reads only the rules and the code.</li>
+<li>All of these files are rebuilt from the guides with every release, so they always match the version on this site.</li>
+</ul>""")
     body += section("limits", "What is missing in this version", """
 <ul class="rules">
 <li>Version 0.1 has code for all 33 components, but it doesn't have a date picker, a tooltip, charts or a file upload yet.</li>
@@ -937,11 +983,37 @@ def build_ai():
     page("ai.html", "Using Pallet with AI", body, "A prompt and a checklist for building screens with Pallet in AI tools.")
 
 
+def when_to_use(slug):
+    """The guide's lead and its first "Use ..." line under When to use, as plain text."""
+    f = ROOT / "components" / f"{slug}.html"
+    if not f.exists():
+        return ""
+    t = f.read_text()
+    lead = re.search(r'<p class="lead">(.*?)</p>', t, re.S)
+    sec = re.search(r'<section id="when-to-use">(.*?)</section>', t, re.S)
+    use = re.search(r'<(?:li|p)>(Use [^<]*?\.)</(?:li|p)>', sec.group(1)) if sec else None
+    plain = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+    out = plain(lead.group(1)) if lead else ""
+    if use and plain(use.group(1)) not in out:
+        out += " " + plain(use.group(1))
+    return out.strip()
+
+
+def with_when(line):
+    m = re.match(r"- \[([^\]]+)\]\((https://[^)]+/components/([a-z-]+)\.html)\): (.*)", line)
+    if not m:
+        return line
+    when = when_to_use(m.group(3))
+    return f"- [{m.group(1)}]({m.group(2)}): {when} Markup: {m.group(4)}" if when else line
+
+
 def build_llms():
     lines = [
         "# Pallet design system",
         "",
         f"> Pallet is a design system for enterprise software that runs fulfillment, such as carriers, rate cards and warehouses. Version {VERSION} has CSS for the tokens, typography and 33 components in seven families: actions, inputs, selection, navigation, feedback, data display and overlays.",
+        "",
+        f"Every rule and component guide is in one file at {SITE}/llms-full.txt. Read it before you build. Each guide is also a Markdown file next to its page, such as {SITE}/components/table.md.",
         "",
         "## License",
         "",
@@ -976,6 +1048,12 @@ def build_llms():
         "- Every button icon needs an aria-label that names its action.",
         "- Use aria-disabled=\"true\" for disabled buttons so they stay reachable by keyboard, and show the reason next to them.",
         "- When a screen needs a component Pallet has no CSS for yet, build it with Pallet tokens and say that it was built outside Pallet.",
+        "",
+        "## React, Vue and other frameworks",
+        "",
+        "- Load the stylesheets and scripts once, in the page that holds the app. Write Pallet's markup in your components, with className in React.",
+        "- The scripts set up dropdowns, tabs, tables and checkbox groups when the app adds them. Don't rebuild their behaviour.",
+        "- After code changes a dropdown's value or options, call Pallet.dropdown.update(select). After code checks table rows, call Pallet.table.update(block).",
         "",
         "## Components",
         "",
@@ -1033,6 +1111,7 @@ def build_llms():
         var = web.replace("var(", "").replace(")", "")
         unit = "px" if kind == "F" and "font-weight" not in name else ""
         lines.append(f"- {name}: {var} = {val}{unit}")
+    lines = [with_when(l) for l in lines]
     (ROOT / "llms.txt").write_text("\n".join(lines) + "\n")
 
 

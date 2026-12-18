@@ -18,13 +18,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&icon_names=add,arrow_back,arrow_forward,article,block,check_box,check_circle,chevron_left,chevron_right,close,cloud_off,content_copy,credit_card,delete,desktop_windows,done,download,edit,edit_note,error,event_available,event_busy,explore,first_page,flag,grid_view,help,help_outline,home,info,inventory_2,keyboard_arrow_down,keyboard_arrow_up,keyboard_return,keyboard_tab,last_page,layers,local_shipping,location_on,map,menu,more_vert,notifications,open_in_new,palette,receipt_long,refresh,schedule,search,settings,smartphone,space_bar,table_chart,table_rows,tablet,task_alt,touch_app,try,upload,upload_file,view_column,view_list,visibility,warehouse,warning&display=block">
 <link rel="stylesheet" href="dist/tokens.css?v=e8ce1d0f">
 <link rel="stylesheet" href="dist/typography.css?v=fa005466">
-<link rel="stylesheet" href="dist/actions.css?v=4c499667">
-<link rel="stylesheet" href="dist/components.css?v=4ae84684">
+<link rel="stylesheet" href="dist/actions.css?v=a063ace3">
+<link rel="stylesheet" href="dist/components.css?v=9a784866">
 <script src="dist/button-group.js?v=b067a4c3" defer></script>
-<script src="dist/dropdown.js?v=58199cb7" defer></script>
-<script src="dist/checkbox.js?v=75c1663d" defer></script>
-<script src="dist/tabs.js?v=10c8a77a" defer></script>
-<script src="dist/table.js?v=c67142c0" defer></script>
+<script src="dist/dropdown.js?v=fdce6680" defer></script>
+<script src="dist/checkbox.js?v=41de249f" defer></script>
+<script src="dist/tabs.js?v=094ae516" defer></script>
+<script src="dist/table.js?v=8e8e33d2" defer></script>
 <script src="dist/overlay.js?v=a47b6c5e" defer></script>
 <script src="dist/menu.js?v=08f78c7e" defer></script>
 <link rel="stylesheet" href="assets/site.css?v=04be1006">
@@ -33,7 +33,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="index.html"><img src="assets/logo/pallet-logo.svg" alt="" width="28" height="28"><span>Pallet</span></a>
-  <span class="version">Version 0.1.0</span>
+  <span class="version">Version 0.1.1</span>
   <nav class="header-links" aria-label="Site">
     <a href="start.html" aria-current="page">Guides</a>
     <a href="waybill.html">Waybill</a>
@@ -88,22 +88,53 @@
 <li><h3>Link the stylesheets</h3><p>You don't need to install anything. Add the fonts and Pallet's stylesheets to the <code>&lt;head&gt;</code> of your page, starting with the tokens.</p>
 <div class="code-block"><div class="code-head"><button type="button" class="pallet-button pallet-button--transparent code-copy" data-copy="code-1"><span class="pallet-icon" aria-hidden="true">content_copy</span><span>Copy code</span></button></div><pre id="code-1"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap&quot;&gt;
 &lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&quot;&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/tokens.css&quot;&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/typography.css&quot;&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/actions.css&quot;&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/components.css&quot;&gt;</code></pre></div></li>
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/typography.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/actions.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/components.css&quot;&gt;</code></pre></div></li>
 <li><h3>Write HTML with Pallet's classes</h3><p>Every Waybill screen on this site is built this way, so you can open one and copy its markup.</p>
 <div class="use-coderesult"><div class="code-block"><div class="code-head"><button type="button" class="pallet-button pallet-button--transparent code-copy" data-copy="code-2"><span class="pallet-icon" aria-hidden="true">content_copy</span><span>Copy code</span></button></div><pre id="code-2"><code>&lt;button type=&quot;button&quot; class=&quot;pallet-button pallet-button--filled&quot;&gt;
   &lt;span class=&quot;pallet-icon&quot; aria-hidden=&quot;true&quot;&gt;add&lt;/span&gt;
   &lt;span&gt;Add carrier&lt;/span&gt;
 &lt;/button&gt;</code></pre></div><div class="use-result"><span class="use-result__label">Result</span><button type="button" class="pallet-button pallet-button--filled"><span class="pallet-icon" aria-hidden="true">add</span><span>Add carrier</span></button></div></div></li>
 <li><h3>Add scripts for the parts that move</h3><p>Some components need a small script for keyboard and selection behaviour. Add the ones you use at the end of the <code>&lt;body&gt;</code>, from the same address as the stylesheets.</p>
-<div class="code-block"><div class="code-head"><button type="button" class="pallet-button pallet-button--transparent code-copy" data-copy="code-3"><span class="pallet-icon" aria-hidden="true">content_copy</span><span>Copy code</span></button></div><pre id="code-3"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/tabs.js&quot; defer&gt;&lt;/script&gt;</code></pre></div>
+<div class="code-block"><div class="code-head"><button type="button" class="pallet-button pallet-button--transparent code-copy" data-copy="code-3"><span class="pallet-icon" aria-hidden="true">content_copy</span><span>Copy code</span></button></div><pre id="code-3"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tabs.js&quot; defer&gt;&lt;/script&gt;</code></pre></div>
 <div class="table-wrap"><table class=""><thead><tr><th scope="col">Component</th><th scope="col">Script</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Button group</td><td><code>button-group.js</code></td><td>Moves between options with the arrow keys.</td></tr><tr><td>Dropdown</td><td><code>dropdown.js</code></td><td>Turns a native select into Pallet's field and menu.</td></tr><tr><td>Checkbox</td><td><code>checkbox.js</code></td><td>Keeps a parent checkbox in step with the options under it.</td></tr><tr><td>Tabs</td><td><code>tabs.js</code></td><td>Moves between tabs with the arrow keys, Home and End.</td></tr><tr><td>Table</td><td><code>table.js</code></td><td>Selects rows and shows the bulk action bar.</td></tr><tr><td>Modal and drawer</td><td><code>overlay.js</code></td><td>Opens and closes the overlay, and moves focus into it.</td></tr><tr><td>Menu button</td><td><code>menu.js</code></td><td>Opens a menu from a button, such as the account menu on the logo in the side nav.</td></tr></tbody></table></div></li>
 </ol>
-<p>The version number in the address, such as <code>@v0.1.0</code>, keeps your screens on that release. Updates only reach your project when you change the number yourself.</p></section><section id="ai"><h2>Use Pallet with an AI tool</h2>
+<p>The version number in the address, such as <code>@v0.1.1</code>, keeps your screens on that release. Updates only reach your project when you change the number yourself.</p></section><section id="frameworks"><h2>Use Pallet in React and other frameworks</h2>
+<ul class="rules">
+<li>Pallet is CSS and a few small scripts, so it works in React, Vue, Svelte and Angular without a separate package.</li>
+<li>Load the stylesheets and scripts once, in the page that holds your app, such as <code>index.html</code>.</li>
+<li>Write Pallet's markup in your components. In React, use <code>className</code> instead of <code>class</code>.</li>
+<li>The scripts set up dropdowns, tabs, tables and checkbox groups on their own when your app adds them, so you don't need to call anything when a component appears.</li>
+<li>When your code changes a dropdown's value or options, call <code>Pallet.dropdown.update(select)</code> so the field shows the change. Pallet does this for you when someone picks an option.</li>
+<li>When your code checks table rows, call <code>Pallet.table.update(block)</code> so the header checkbox and the bulk action bar follow.</li>
+<li>Don't rebuild these components yourself. The scripts already handle the keyboard and screen readers.</li>
+</ul>
+<div class="code-block"><div class="code-head"><button type="button" class="pallet-button pallet-button--transparent code-copy" data-copy="code-4"><span class="pallet-icon" aria-hidden="true">content_copy</span><span>Copy code</span></button></div><pre id="code-4"><code>function ServiceField({ value, onChange }) {
+  const select = useRef(null);
+  // Show a value that was set in code, not picked from the menu.
+  useEffect(() =&gt; { window.Pallet?.dropdown.update(select.current); }, [value]);
+  return (
+    &lt;div className=&quot;pallet-input-field&quot;&gt;
+      &lt;label className=&quot;pallet-label&quot; htmlFor=&quot;service&quot;&gt;Service type&lt;/label&gt;
+      &lt;div className=&quot;pallet-dropdown&quot;&gt;
+        &lt;div className=&quot;pallet-field&quot;&gt;
+          &lt;select id=&quot;service&quot; ref={select} value={value} onChange={(e) =&gt; onChange(e.target.value)}&gt;
+            &lt;option value=&quot;surface&quot;&gt;Surface&lt;/option&gt;
+            &lt;option value=&quot;air&quot;&gt;Air&lt;/option&gt;
+            &lt;option value=&quot;express&quot;&gt;Express&lt;/option&gt;
+            &lt;option value=&quot;same-day&quot;&gt;Same day&lt;/option&gt;
+            &lt;option value=&quot;next-day&quot;&gt;Next day&lt;/option&gt;
+          &lt;/select&gt;
+          &lt;span className=&quot;pallet-icon&quot; aria-hidden=&quot;true&quot;&gt;keyboard_arrow_down&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div></section><section id="ai"><h2>Use Pallet with an AI tool</h2>
 <div class="use-ai">
-<div class="use-ai__part"><span class="use-result__label">You paste the prompt</span><div class="use-prompt"><p>Use the Pallet design system to build this screen.</p><p>Pallet's guides are at https://pallet.mayankjaindesign.com. Read the summary at llms.txt before you start.</p><p>The screen I want: a Carriers page with a table of carriers, and Import CSV and Add carrier buttons in the header.</p></div></div>
+<div class="use-ai__part"><span class="use-result__label">You paste the prompt</span><div class="use-prompt"><p>Use the Pallet design system to build this screen.</p><p>Read https://pallet.mayankjaindesign.com/llms-full.txt first. Before you write code, list each Pallet component you'll use and the rules from its guide.</p><p>The screen I want: a Carriers page with a table of carriers, and Import CSV and Add carrier buttons in the header.</p></div></div>
 <div class="use-ai__part"><span class="use-result__label">The tool builds it with Pallet</span><div class="use-ai__result" inert><div class="mock-row" style="width:100%"><span class="pallet-h5" style="margin-right:auto">Carriers</span><button type="button" class="pallet-button pallet-button--outlined"><span class="pallet-icon" aria-hidden="true">upload</span><span>Import CSV</span></button><button type="button" class="pallet-button pallet-button--filled"><span class="pallet-icon" aria-hidden="true">add</span><span>Add carrier</span></button></div></div></div>
 </div>
 <p>Claude, Cursor and v0 can all draft screens this way. <a class="pallet-link-button inline" href="ai.html">Using Pallet with AI</a> has the full prompt and a checklist for reviewing what the tool makes.</p></section><section id="rules"><h2>Rules for using Pallet</h2>
@@ -129,7 +160,7 @@
 </ul></section>
 <footer class="site-footer"><p class="site-footer__license">Pallet is free for personal and other noncommercial use under the <a href="https://github.com/palletds/pallet/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial License</a>. Commercial use needs a paid license, which you can get by emailing <a href="mailto:mayankjain1717@gmail.com">mayankjain1717@gmail.com</a>.</p></footer>
   </main>
-  <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#whats-in">What is in this version</a></li><li><a href="#figma">Use Pallet in Figma</a></li><li><a href="#code">Use Pallet in code</a></li><li><a href="#ai">Use Pallet with an AI tool</a></li><li><a href="#rules">Rules for using Pallet</a></li><li><a href="#updates">How Pallet changes</a></li><li><a href="#license">License</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#whats-in">What is in this version</a></li><li><a href="#figma">Use Pallet in Figma</a></li><li><a href="#code">Use Pallet in code</a></li><li><a href="#frameworks">Use Pallet in React and other frameworks</a></li><li><a href="#ai">Use Pallet with an AI tool</a></li><li><a href="#rules">Rules for using Pallet</a></li><li><a href="#updates">How Pallet changes</a></li><li><a href="#license">License</a></li></ul></nav>
 </div>
 <nav class="guide-bar" aria-label="Previous and next guide"><span class="guide-bar__prev"></span><a class="guide-bar__next" href="ai.html"><span class="guide-bar__text"><small>Next</small><span class="guide-bar__label">Using Pallet with AI</span></span><span class="pallet-icon" aria-hidden="true">chevron_right</span></a></nav>
 <script src="assets/anatomy.js?v=b7de8b40" defer></script>

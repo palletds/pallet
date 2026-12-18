@@ -7,9 +7,11 @@
 .pallet-text-label-semibold { font: var(--pallet-label-semibold-font-weight) var(--pallet-label-semibold-font-size)/var(--pallet-label-semibold-line-height) var(--pallet-label-semibold-font-family); }
 
 /* ---------- Separator ---------- */
+/* Separator rules: use it to split groups inside a card, modal or drawer. Don't use it to frame every section. */
 .pallet-separator { border: 0; height: var(--pallet-spacing-2xl); margin: 0; background: linear-gradient(var(--pallet-border-default), var(--pallet-border-default)) center / 100% var(--pallet-border-weight-sm) no-repeat; }
 
 /* ---------- Badge counter ---------- */
+/* Badge counter rules: numbers only, next to the label they count, formatted for the person's locale. Use --dot when the count doesn't matter. */
 .pallet-badge-counter {
   box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
   min-width: 20px; height: 20px; padding: 0 var(--pallet-spacing-2xs);
@@ -25,6 +27,8 @@
 .pallet-badge-counter--dot { min-width: 12px; width: 12px; height: 12px; padding: 0; border-radius: var(--pallet-radius-full); font-size: 0; }
 
 /* ---------- Status badge ---------- */
+/* Status badge rules: use it only for states that change what people do next. Write the state in sentence case, and keep one meaning per colour.
+   Pair every colour with a word, so the meaning never depends on colour alone. */
 .pallet-status-badge {
   display: inline-flex; align-items: center; gap: var(--pallet-spacing-xs); padding: 0 var(--pallet-spacing-xs);
   border-radius: var(--pallet-radius-md); white-space: nowrap;
@@ -39,6 +43,8 @@
 
 /* ---------- Label, field, input field, dropdown ---------- */
 .pallet-label { display: inline-flex; gap: var(--pallet-spacing-xs); color: var(--pallet-text-default); font: var(--pallet-label-medium-font-weight) var(--pallet-label-medium-font-size)/var(--pallet-label-medium-line-height) var(--pallet-label-medium-font-family); }
+/* Input field rules: every field has a visible label. The placeholder shows an example value, and never repeats the label or holds a rule.
+   Put rules in the hint. The error message sits above the hint and never replaces it. Set aria-invalid and aria-describedby on the input. */
 .pallet-input-field { display: flex; flex-direction: column; gap: var(--pallet-spacing-md); min-width: 0; }
 .pallet-input-field__label-row { display: flex; justify-content: space-between; align-items: center; }
 .pallet-input-field__hint { margin: 0; color: var(--pallet-text-body); font: var(--pallet-label-regular-font-weight) var(--pallet-label-regular-font-size)/var(--pallet-label-regular-line-height) var(--pallet-label-regular-font-family); }
@@ -80,6 +86,8 @@
 .pallet-field__toggle { border: 0; background: none; padding: 0; cursor: pointer; display: inline-flex; --_icon: var(--pallet-icons-default); }
 
 /* ---------- Checkbox and radio ---------- */
+/* Checkbox and radio rules: use checkboxes when people can pick several options, and radio buttons when they pick one from four or fewer.
+   A radio group always has one option checked. Add a None option when people may need to leave it empty. Labels say what is chosen, in sentence case. */
 .pallet-checkbox, .pallet-radio { display: inline-flex; vertical-align: top; align-items: flex-start; gap: var(--pallet-spacing-sm); color: var(--pallet-text-default); cursor: pointer; font: var(--pallet-label-regular-font-weight) var(--pallet-label-regular-font-size)/var(--pallet-label-regular-line-height) var(--pallet-label-regular-font-family); }
 .pallet-radio { gap: var(--pallet-spacing-sm); align-items: flex-start; }
 .pallet-checkbox input, .pallet-radio input {
@@ -98,6 +106,7 @@
 .pallet-checkbox a { color: var(--pallet-text-action); }
 
 /* ---------- Side nav ---------- */
+/* Side nav rules: use it when the app has more than five sections. Mark the current section with aria-current="page". */
 .pallet-side-nav {
   box-sizing: border-box; display: flex; flex-direction: column; width: 250px; height: 100%;
   padding: var(--pallet-spacing-xl) var(--pallet-spacing-md);
@@ -139,12 +148,14 @@ button.pallet-nav-item { border: 0; background: var(--pallet-surface-default); c
 .pallet-avatar-label__role { color: var(--pallet-text-body); font: var(--pallet-label-regular-font-weight) var(--pallet-label-regular-font-size)/var(--pallet-label-regular-line-height) var(--pallet-label-regular-font-family); }
 
 /* ---------- Header and breadcrumb ---------- */
+/* Header rules: the breadcrumb goes on the left, and only tools that work across the whole app go on the right. */
 .pallet-header {
   box-sizing: border-box; display: flex; align-items: center; gap: var(--pallet-spacing-lg);
   padding: var(--pallet-spacing-md) var(--pallet-spacing-2xl);
   background: var(--pallet-surface-default); border-bottom: var(--pallet-border-weight-sm) solid var(--pallet-border-default);
 }
 .pallet-header > nav { flex: 1; min-width: 0; }
+/* Breadcrumb rules: use it only on pages more than one level deep. The last item is the current page, with aria-current="page". */
 .pallet-breadcrumb { flex: 1; display: flex; align-items: center; gap: var(--pallet-spacing-md); margin: 0; padding: 0; list-style: none; color: var(--pallet-text-body); font: var(--pallet-label-regular-font-weight) var(--pallet-label-regular-font-size)/var(--pallet-label-regular-line-height) var(--pallet-label-regular-font-family); }
 .pallet-breadcrumb li { display: flex; gap: var(--pallet-spacing-md); }
 .pallet-breadcrumb li + li::before { content: "/"; }
@@ -159,6 +170,7 @@ button.pallet-nav-item { border: 0; background: var(--pallet-surface-default); c
 .pallet-page-heading p { margin: 0; color: var(--pallet-text-body); font: var(--pallet-body-font-weight) var(--pallet-body-font-size)/var(--pallet-body-line-height) var(--pallet-body-font-family); }
 
 /* ---------- Tabs ---------- */
+/* Tabs rules: use tabs to switch between views of the same content, never to move between pages. Load tabs.js. */
 .pallet-tabs { display: flex; border-bottom: var(--pallet-border-weight-sm) solid var(--pallet-border-default); }
 .pallet-tab {
   display: inline-flex; align-items: center; gap: var(--pallet-spacing-sm);
@@ -174,6 +186,8 @@ button.pallet-nav-item { border: 0; background: var(--pallet-surface-default); c
 .pallet-tab .pallet-icon { color: currentColor; }
 
 /* ---------- Table ---------- */
+/* Table rules: column titles are one or two words. Numbers align right and use tabular figures.
+   The toolbar holds up to five actions. While rows are selected, the bulk action bar shows two actions at most and a More menu. Load table.js. */
 .pallet-table-wrap { border: var(--pallet-border-weight-sm) solid var(--pallet-border-default); border-bottom: 0; border-radius: var(--pallet-radius-md); overflow: hidden; background: var(--pallet-surface-default); }
 .pallet-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .pallet-table th, .pallet-table td { box-sizing: border-box; border-bottom: var(--pallet-border-weight-sm) solid var(--pallet-border-default); text-align: left; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -210,11 +224,13 @@ button.pallet-table__sort:focus-visible { outline: var(--pallet-border-weight-md
 .pallet-table a:hover { color: var(--pallet-text-action-hover); }
 
 /* ---------- Pagination ---------- */
+/* Pagination rules: put it right under the table, with no gap, so it reads as part of the table. */
 .pallet-pagination { display: flex; align-items: center; justify-content: space-between; padding: var(--pallet-spacing-md) var(--pallet-spacing-lg); background: var(--pallet-surface-default); border-bottom: var(--pallet-border-weight-sm) solid var(--pallet-border-default); color: var(--pallet-text-body); font: var(--pallet-label-medium-font-weight) var(--pallet-label-medium-font-size)/var(--pallet-label-medium-line-height) var(--pallet-label-medium-font-family); }
 .pallet-pagination__group { display: flex; align-items: center; gap: var(--pallet-spacing-md); }
 .pallet-pagination .pallet-field { width: auto; }
 
 /* ---------- List ---------- */
+/* List rules: use it for short, simple data. Large or nested data goes in a table. */
 .pallet-list { display: flex; flex-direction: column; gap: var(--pallet-spacing-md); margin: 0; padding: 0; list-style: none; }
 .pallet-list__item { display: flex; align-items: flex-start; gap: var(--pallet-spacing-sm); padding: var(--pallet-spacing-sm); border-radius: var(--pallet-radius-lg); }
 .pallet-list__marker { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-top: var(--pallet-spacing-2xs); border-radius: var(--pallet-radius-full); border: var(--pallet-border-weight-sm) solid var(--pallet-border-default); background: var(--pallet-surface-default); color: var(--pallet-text-default); font: var(--pallet-label-semibold-font-weight) var(--pallet-label-semibold-font-size)/var(--pallet-label-semibold-line-height) var(--pallet-label-semibold-font-family); }
@@ -222,6 +238,7 @@ button.pallet-table__sort:focus-visible { outline: var(--pallet-border-weight-md
 .pallet-list__desc { margin-top: var(--pallet-spacing-xs); color: var(--pallet-text-body); font: var(--pallet-label-regular-font-weight) var(--pallet-label-regular-font-size)/var(--pallet-label-regular-line-height) var(--pallet-label-regular-font-family); }
 
 /* ---------- Key value, icon item and KPI card ---------- */
+/* Key value rules: use it for single facts people read at a glance, such as on a card. For many values in rows, use a table. */
 .pallet-key-value { display: flex; flex-direction: column; gap: var(--pallet-spacing-xs); min-width: 0; }
 .pallet-key-value__label { color: var(--pallet-text-body); font: var(--pallet-label-regular-font-weight) var(--pallet-label-regular-font-size)/var(--pallet-label-regular-line-height) var(--pallet-label-regular-font-family); }
 .pallet-key-value__value { color: var(--pallet-text-default); font: var(--pallet-h5-font-weight) var(--pallet-h5-font-size)/var(--pallet-h5-line-height) var(--pallet-h5-font-family); font-variant-numeric: tabular-nums; }
@@ -236,12 +253,14 @@ button.pallet-table__sort:focus-visible { outline: var(--pallet-border-weight-md
 .pallet-icon-item--md { width: 60px; height: 60px; }
 .pallet-icon-item--md .pallet-icon { font-size: 40px; width: 40px; height: 40px; }
 /* A KPI label stays on one line and cuts off with an ellipsis. Keep labels short so they never need to. */
+/* KPI card rules: one number per card, with a label of three or four words that stays on one line. */
 .pallet-kpi-card > .pallet-key-value { flex: 1; min-width: 0; }
 .pallet-kpi-card .pallet-key-value__label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pallet-key-value__value, .pallet-key-value__meta { align-self: flex-start; max-width: 100%; }
 .pallet-kpi-card { box-sizing: border-box; display: flex; gap: var(--pallet-spacing-md); padding: var(--pallet-spacing-2xl); min-height: 122px; background: var(--pallet-surface-default); border: var(--pallet-border-weight-sm) solid var(--pallet-border-default); border-radius: var(--pallet-radius-lg); }
 
 /* ---------- Progress bar ---------- */
+/* Progress bar rules: always give the track role="progressbar", aria-valuenow and an aria-label. */
 .pallet-progress { display: flex; flex-direction: column; gap: var(--pallet-spacing-sm); }
 .pallet-progress__row { display: flex; justify-content: space-between; color: var(--pallet-text-body); font: var(--pallet-label-medium-font-weight) var(--pallet-label-medium-font-size)/var(--pallet-label-medium-line-height) var(--pallet-label-medium-font-family); }
 .pallet-progress__row b { color: var(--pallet-text-default); font-weight: var(--pallet-label-semibold-font-weight); }
@@ -252,6 +271,7 @@ button.pallet-table__sort:focus-visible { outline: var(--pallet-border-weight-md
 .pallet-progress--success .pallet-progress__bar { background: var(--pallet-surface-success); }
 
 /* ---------- Card ---------- */
+/* Card rules: white fill, one title and an optional subtitle on one line. Never use a card to reveal more information or actions. */
 .pallet-card { box-sizing: border-box; display: flex; flex-direction: column; padding: calc(var(--pallet-spacing-lg) - var(--pallet-border-weight-sm)); background: var(--pallet-surface-default); border: var(--pallet-border-weight-sm) solid var(--pallet-border-default); border-radius: var(--pallet-radius-lg); }
 .pallet-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--pallet-spacing-md); }
 .pallet-card__title { color: var(--pallet-text-default); font: var(--pallet-label-medium-font-weight) var(--pallet-label-medium-font-size)/var(--pallet-label-medium-line-height) var(--pallet-label-medium-font-family); }
@@ -264,6 +284,7 @@ button.pallet-table__sort:focus-visible { outline: var(--pallet-border-weight-md
 .pallet-card__foot span { display: inline-flex; align-items: center; gap: var(--pallet-spacing-xs); }
 
 /* ---------- Stepper ---------- */
+/* Stepper rules: use it only for tasks of three or more steps in a fixed order. */
 .pallet-stepper { display: flex; gap: var(--pallet-spacing-md); margin: 0; padding: 0; list-style: none; }
 .pallet-stepper li { flex: 1; display: flex; flex-direction: column; gap: var(--pallet-spacing-sm); color: var(--pallet-text-body); font: var(--pallet-label-regular-font-weight) var(--pallet-label-regular-font-size)/var(--pallet-label-regular-line-height) var(--pallet-label-regular-font-family); }
 .pallet-stepper li::before { content: ""; height: 8px; border-radius: var(--pallet-radius-full); background: var(--pallet-border-default); }
@@ -277,6 +298,8 @@ button.pallet-table__sort:focus-visible { outline: var(--pallet-border-weight-md
 
 /* ---------- Backdrop, modal, drawer ---------- */
 .pallet-backdrop { position: absolute; inset: 0; background: var(--pallet-surface-overlay); opacity: 0.6; }
+/* Modal and drawer rules: one at a time. Actions sit on the right with the primary action last, and its label repeats the title's verb.
+   Use a modal for a short decision and a drawer for a longer task while the page stays in view. Load overlay.js. */
 .pallet-modal { box-sizing: border-box; position: absolute; width: 520px; padding: var(--pallet-spacing-xl); background: var(--pallet-surface-default); border: var(--pallet-border-weight-sm) solid var(--pallet-border-default); border-radius: var(--pallet-radius-lg); }
 .pallet-modal h2 { margin: 0 0 var(--pallet-spacing-md); color: var(--pallet-text-default); font: var(--pallet-h5-font-weight) var(--pallet-h5-font-size)/var(--pallet-h5-line-height) var(--pallet-h5-font-family); }
 .pallet-modal p { margin: 0; color: var(--pallet-text-body); font: var(--pallet-body-font-weight) var(--pallet-body-font-size)/var(--pallet-body-line-height) var(--pallet-body-font-family); }
@@ -289,6 +312,7 @@ button.pallet-table__sort:focus-visible { outline: var(--pallet-border-weight-md
 .pallet-drawer__foot { display: flex; justify-content: flex-end; gap: var(--pallet-spacing-lg); }
 
 /* ---------- Snackbar ---------- */
+/* Snackbar rules: short, temporary feedback only, in the bottom right, with one optional link button. */
 .pallet-snackbar { box-sizing: border-box; display: grid; grid-template-columns: 20px 1fr 20px; gap: var(--pallet-spacing-sm); width: 400px; max-width: 100%; padding: calc(var(--pallet-spacing-lg) - var(--pallet-border-weight-sm)); border: var(--pallet-border-weight-sm) solid var(--pallet-border-strong); border-radius: var(--pallet-radius-xl); background: var(--pallet-surface-default); --_icon: var(--pallet-icons-default); --_title: var(--pallet-text-default); }
 .pallet-snackbar--success { background: var(--pallet-surface-success-subtle); border-color: var(--pallet-border-success); --_title: var(--pallet-text-success); }
 .pallet-snackbar--success > .pallet-icon { --_icon: var(--pallet-icons-success); }
@@ -341,6 +365,7 @@ button.pallet-table__sort:focus-visible { outline: var(--pallet-border-weight-md
 .pallet-field.is-prompt select { color: var(--pallet-text-placeholder); }
 
 /* Menu: the list that opens from a dropdown or a more button */
+/* Menu rules: destructive items go last, after a divider, in red with a delete icon. Long or data-driven lists get a search field at the top. */
 .pallet-menu { box-sizing: border-box; display: flex; flex-direction: column; margin: 0; padding: var(--pallet-spacing-xs); list-style: none; max-height: 320px; overflow-y: auto; background: var(--pallet-surface-default); border: var(--pallet-border-weight-sm) solid var(--pallet-border-default); border-radius: var(--pallet-radius-md); }
 .pallet-menu__item { display: flex; align-items: center; justify-content: space-between; gap: var(--pallet-spacing-sm); min-height: var(--pallet-size-control-md); box-sizing: border-box; padding: var(--pallet-spacing-sm); border-radius: var(--pallet-radius-lg); background: var(--pallet-surface-default); color: var(--pallet-text-default); --_icon: var(--pallet-icons-default); cursor: pointer; font: var(--pallet-label-regular-font-weight) var(--pallet-label-regular-font-size)/var(--pallet-label-regular-line-height) var(--pallet-label-regular-font-family); }
 .pallet-menu__item:hover, .pallet-menu__item.is-hover { background: var(--pallet-surface-hover-subtle); }
@@ -360,6 +385,8 @@ button.pallet-table__sort:focus-visible { outline: var(--pallet-border-weight-md
 .pallet-menu__item:focus:not(:focus-visible) { outline: none; }
 
 /* Dropdown: dropdown.js draws Pallet's own field and menu in place of the native select */
+/* Dropdown rules: use radio buttons instead for four options or fewer. Keep the native select inside and load dropdown.js.
+   In React or Vue, call Pallet.dropdown.update(select) after code changes the value or options. */
 .pallet-dropdown { position: relative; }
 .pallet-dropdown [hidden] { display: none !important; }
 .pallet-dropdown__trigger { width: 100%; cursor: pointer; justify-content: space-between; user-select: none; }
@@ -407,6 +434,7 @@ button.pallet-table__sort:focus-visible { outline: var(--pallet-border-weight-md
 .pallet-checkbox:has(input:disabled) { color: var(--pallet-text-disabled); cursor: not-allowed; }
 /* A group of checkboxes or radios: a label, the options, then an error and a hint, in the same order as an input field.
    Options sit in a row and wrap; add pallet-choice-group--vertical where space is tight. */
+/* Choice group rules: put the label in a legend. Options sit in a row, or in a column with --vertical in tight spaces. */
 .pallet-choice-group { margin: 0; padding: 0; border: 0; min-width: 0; }
 .pallet-choice-group > legend { padding: 0; margin-bottom: var(--pallet-spacing-md); }
 .pallet-choice-group__options { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: var(--pallet-spacing-2xl); row-gap: var(--pallet-spacing-md); }
@@ -417,6 +445,7 @@ button.pallet-table__sort:focus-visible { outline: var(--pallet-border-weight-md
 .pallet-checkbox-tree__children { display: flex; flex-direction: column; gap: var(--pallet-spacing-md); padding-left: calc(14px + var(--pallet-spacing-sm)); }
 
 /* ---------- Empty state ---------- */
+/* Empty state rules: the body says the next step and what people gain from it, with one filled button and an optional outlined help button. */
 .pallet-empty-state { display: flex; flex-direction: column; align-items: center; gap: var(--pallet-spacing-xl); max-width: 400px; text-align: center; }
 .pallet-empty-state .pallet-icon-item { width: 60px; height: 60px; background: var(--pallet-surface-hover-strong); --_icon: var(--pallet-icons-default); }
 .pallet-empty-state .pallet-icon-item .pallet-icon { font-size: 40px; width: 40px; height: 40px; }

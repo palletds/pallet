@@ -18,13 +18,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&icon_names=add,arrow_back,arrow_forward,article,block,check_box,check_circle,chevron_left,chevron_right,close,cloud_off,content_copy,credit_card,delete,desktop_windows,done,download,edit,edit_note,error,event_available,event_busy,explore,first_page,flag,grid_view,help,help_outline,home,info,inventory_2,keyboard_arrow_down,keyboard_arrow_up,keyboard_return,keyboard_tab,last_page,layers,local_shipping,location_on,map,menu,more_vert,notifications,open_in_new,palette,receipt_long,refresh,schedule,search,settings,smartphone,space_bar,table_chart,table_rows,tablet,task_alt,touch_app,try,upload,upload_file,view_column,view_list,visibility,warehouse,warning&display=block">
 <link rel="stylesheet" href="dist/tokens.css?v=e8ce1d0f">
 <link rel="stylesheet" href="dist/typography.css?v=fa005466">
-<link rel="stylesheet" href="dist/actions.css?v=4c499667">
-<link rel="stylesheet" href="dist/components.css?v=4ae84684">
+<link rel="stylesheet" href="dist/actions.css?v=a063ace3">
+<link rel="stylesheet" href="dist/components.css?v=9a784866">
 <script src="dist/button-group.js?v=b067a4c3" defer></script>
-<script src="dist/dropdown.js?v=58199cb7" defer></script>
-<script src="dist/checkbox.js?v=75c1663d" defer></script>
-<script src="dist/tabs.js?v=10c8a77a" defer></script>
-<script src="dist/table.js?v=c67142c0" defer></script>
+<script src="dist/dropdown.js?v=fdce6680" defer></script>
+<script src="dist/checkbox.js?v=41de249f" defer></script>
+<script src="dist/tabs.js?v=094ae516" defer></script>
+<script src="dist/table.js?v=8e8e33d2" defer></script>
 <script src="dist/overlay.js?v=a47b6c5e" defer></script>
 <script src="dist/menu.js?v=08f78c7e" defer></script>
 <link rel="stylesheet" href="assets/site.css?v=04be1006">
@@ -33,7 +33,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="index.html"><img src="assets/logo/pallet-logo.svg" alt="" width="28" height="28"><span>Pallet</span></a>
-  <span class="version">Version 0.1.0</span>
+  <span class="version">Version 0.1.1</span>
   <nav class="header-links" aria-label="Site">
     <a href="start.html" aria-current="page">Guides</a>
     <a href="waybill.html">Waybill</a>
@@ -72,30 +72,36 @@
   <main id="main" class="content">
 <h1 class="page-title">Using Pallet with AI</h1><p class="lead">AI tools such as Claude, Cursor and v0 can draft screens with Pallet. They need to know where Pallet lives and which rules to follow, and the prompt on this page tells them both.</p><ul class="tool-logos" aria-label="AI tools"><li><svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20.0" height="20" fill="#D97757" aria-hidden="true" focusable="false"><path d="m4.714 15.956 4.718-2.648.079-.23-.08-.128h-.23l-.79-.048-2.695-.073-2.337-.097-2.265-.122-.57-.121-.535-.704.055-.353.48-.321.685.06 1.518.104 2.277.157 1.651.098 2.447.255h.389l.054-.158-.133-.097-.103-.098-2.356-1.596-2.55-1.688-1.336-.972-.722-.491L2 6.223l-.158-1.008.656-.722.88.06.224.061.893.686 1.906 1.476 2.49 1.833.364.304.146-.104.018-.072-.164-.274-1.354-2.446-1.445-2.49-.644-1.032-.17-.619a3 3 0 0 1-.103-.729L6.287.133 6.7 0l.995.134.42.364.619 1.415L9.735 4.14l1.555 3.03.455.898.243.832.09.255h.159V9.01l.127-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.583.28.48.685-.067.444-.286 1.851-.558 2.903-.365 1.942h.213l.243-.242.983-1.306 1.652-2.064.728-.82.85-.904.547-.431h1.032l.759 1.129-.34 1.166-1.063 1.347-.88 1.142-1.263 1.7-.79 1.36.074.11.188-.02 2.853-.606 1.542-.28 1.84-.315.832.388.09.395-.327.807-1.967.486-2.307.462-3.436.813-.043.03.049.061 1.548.146.662.036h1.62l3.018.225.79.522.473.638-.08.485-1.213.62-1.64-.389-3.825-.91-1.31-.329h-.183v.11l1.093 1.068 2.003 1.81 2.508 2.33.127.578-.321.455-.34-.049-2.204-1.657-.85-.747-1.925-1.62h-.127v.17l.443.649 2.343 3.521.122 1.08-.17.353-.607.213-.668-.122-1.372-1.924-1.415-2.168-1.141-1.943-.14.08-.674 7.254-.316.37-.728.28-.607-.461-.322-.747.322-1.476.388-1.924.316-1.53.285-1.9.17-.632-.012-.042-.14.018-1.432 1.967-2.18 2.945-1.724 1.845-.413.164-.716-.37.066-.662.401-.589 2.386-3.036 1.439-1.882.929-1.086-.006-.158h-.055L4.138 18.56l-1.13.146-.485-.456.06-.746.231-.243 1.907-1.312Z"/></svg><span>Claude</span></li><li><svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20.0" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg><span>Cursor</span></li><li><svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24.0" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14.066 6.028v2.22h5.729q.075-.001.148.005l-5.853 5.752a2 2 0 0 1-.024-.309V8.247h-2.353v5.45c0 2.322 1.935 4.222 4.258 4.222h5.675v-2.22h-5.675q-.03 0-.059-.003l5.729-5.629q.006.082.006.166v5.465H24v-5.465a4.204 4.204 0 0 0-4.205-4.205zM0 8.245l8.28 9.266c.839.94 2.396.346 2.396-.914V8.245H8.19v5.44l-4.86-5.44Z"/></svg><span class="pallet-visually-hidden">v0</span></li></ul><section id="prompt"><h2>Copy the prompt</h2>
 <p>Paste this at the start of a new chat. Then replace the last line with the screen you want.</p>
-<div class="code-block"><div class="code-head"><button type="button" class="pallet-button pallet-button--transparent code-copy" data-copy="code-9"><span class="pallet-icon" aria-hidden="true">content_copy</span><span>Copy prompt</span></button></div><pre id="code-9"><code>Use the Pallet design system to build this screen.
+<ul class="rules"><li>The prompt asks the tool to read the guides and list the rules it will follow before it writes any code. If the list is missing, stop the tool and ask for it.</li><li>It also asks for a table at the end, so you can see which parts of the screen came from Pallet.</li></ul>
+<div class="code-block"><div class="code-head"><button type="button" class="pallet-button pallet-button--transparent code-copy" data-copy="code-10"><span class="pallet-icon" aria-hidden="true">content_copy</span><span>Copy prompt</span></button></div><pre id="code-10"><code>Use the Pallet design system to build this screen.
 
-Pallet&#x27;s guides are at https://pallet.mayankjaindesign.com. A summary written for AI tools is at https://pallet.mayankjaindesign.com/llms.txt. Read the summary before you start.
+Before you write any code:
+1. Read https://pallet.mayankjaindesign.com/llms-full.txt. It has every Pallet rule and every component guide in one file. If you can&#x27;t open it, read the guide for each component you use, at https://pallet.mayankjaindesign.com/components/&lt;name&gt;.md, such as https://pallet.mayankjaindesign.com/components/table.md.
+2. List every Pallet component you will use, the guide you read for it, and the rules from that guide that apply to this screen.
+3. When Pallet has no component for something, say so, and name the guide you checked first.
 
 Load the fonts IBM Plex Sans and Material Symbols Outlined from Google Fonts. Then load these stylesheets in this order:
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/tokens.css
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/typography.css
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/actions.css
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/components.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tokens.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/typography.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/actions.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/components.css
 
-If the screen has a button group, a dropdown, a parent checkbox, tabs, a selectable table, a modal or a drawer, also load these scripts:
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/button-group.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/dropdown.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/checkbox.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/tabs.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/table.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/overlay.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.0/dist/menu.js
+If the screen has a button group, a dropdown, a parent checkbox, tabs, a selectable table, a menu, a modal or a drawer, also load these scripts once:
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/button-group.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/dropdown.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/checkbox.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tabs.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/table.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/overlay.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/menu.js
+
+If you build with React, Vue or another framework, follow the section &quot;Use Pallet in React and other frameworks&quot; in llms-full.txt. Use Pallet&#x27;s markup and scripts, and don&#x27;t rebuild their behaviour yourself.
 
 Follow these rules:
-- Use Pallet&#x27;s classes for buttons, such as pallet-button pallet-button--filled.
 - Use Pallet&#x27;s tokens for every colour, space and corner radius, such as var(--pallet-surface-action). Don&#x27;t add new hex colours, sizes or fonts.
-- Follow the rules in each component guide. For example, each area of a page has only one filled button.
-- Pallet has code for buttons, inputs, selection, navigation, feedback, data display and overlays. When the screen needs something Pallet doesn&#x27;t have, build it with Pallet&#x27;s tokens and tell me which parts you made yourself.
+- Follow the rules in each component guide. For example, each area of a page has only one filled button, and four options or fewer use radio buttons instead of a dropdown.
+
+When you finish, end with a table of every part of the screen, saying for each one whether it is a Pallet component, a Pallet component whose behaviour you rebuilt, or something you made yourself.
 
 The screen I want: [describe the screen here]</code></pre></div></section><section id="describe"><h2>Describe the screen</h2>
 <p>Name the page, what it shows and the actions people take on it. For example, you could write: a Carriers page with a table of carriers, a search field, and Import CSV and Add carrier buttons in the header.</p>
@@ -106,9 +112,15 @@ The screen I want: [describe the screen here]</code></pre></div></section><secti
 <li>Button labels are in sentence case and say what happens, such as Add carrier.</li>
 <li>Every button icon has an <code>aria-label</code> that names its action.</li>
 <li>The CSS uses <code>var(--pallet-...)</code> tokens and has no new hex colours.</li>
-<li>The tool has told you which parts it built itself, so you know what to review closely.</li>
+<li>The tool listed the guides it read before it wrote code. If the list is missing, ask for it before you go on.</li>
+<li>The tool ended with a table of each part of the screen, so you know which parts it built itself and should review closely.</li>
 </ul></section><section id="llms"><h2>The file for AI tools</h2>
-<p>The file <a class="pallet-link-button inline" href="llms.txt">llms.txt</a> sits at the top of this site. It lists every Pallet page, the stylesheet links, the class names, the main rules and every token in plain text. An AI tool can read it in one go instead of opening each page. It is rebuilt with every release, so it always matches the version on this site.</p></section><section id="limits"><h2>What is missing in this version</h2>
+<ul class="rules">
+<li><a class="pallet-link-button inline" href="llms-full.txt">llms-full.txt</a> has every rule and every component guide in one plain text file. One read gives an AI tool everything, so the prompt points to this file first.</li>
+<li><a class="pallet-link-button inline" href="llms.txt">llms.txt</a> is the short version. It lists the stylesheets, the main rules, when to use each component, and every token.</li>
+<li>Each guide also has a plain text copy next to it, such as <a class="pallet-link-button inline" href="components/table.md">components/table.md</a>. These copies leave out the menus and live examples, so a tool reads only the rules and the code.</li>
+<li>All of these files are rebuilt from the guides with every release, so they always match the version on this site.</li>
+</ul></section><section id="limits"><h2>What is missing in this version</h2>
 <ul class="rules">
 <li>Version 0.1 has code for all 33 components, but it doesn't have a date picker, a tooltip, charts or a file upload yet.</li>
 <li>When a screen needs one of these, the tool builds it from Pallet's tokens on its own.</li>

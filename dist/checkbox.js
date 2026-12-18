@@ -21,6 +21,21 @@
     }
     sync(tree);
   });
-  function init() { document.querySelectorAll(".pallet-checkbox-tree").forEach(sync); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  function init(root) {
+    root = root || document;
+    const own = root.closest && root.closest(".pallet-checkbox-tree");
+    if (own) sync(own);
+    root.querySelectorAll(".pallet-checkbox-tree").forEach(sync);
+  }
+  // Parts of the page added later, such as by React or Vue, are set up as they appear.
+  function watch(found) {
+    if (!window.MutationObserver) return;
+    new MutationObserver(function (list) {
+      list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) found(n); }); });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  window.Pallet = window.Pallet || {};
+  window.Pallet.checkbox = { init: init, update: sync };
+  function start() { init(document); watch(init); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

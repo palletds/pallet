@@ -1,0 +1,3893 @@
+# Pallet design system
+
+> Pallet is a design system for enterprise software that runs fulfillment, such as carriers, rate cards and warehouses. Version 0.1.1 has CSS for the tokens, typography and 33 components in seven families: actions, inputs, selection, navigation, feedback, data display and overlays.
+
+Every rule and component guide is in one file at https://pallet.mayankjaindesign.com/llms-full.txt. Read it before you build. Each guide is also a Markdown file next to its page, such as https://pallet.mayankjaindesign.com/components/table.md.
+
+## License
+
+Pallet is free for personal and other noncommercial use under the PolyForm Noncommercial License 1.0.0. Commercial use needs a paid license from Mayank Jain (mayankjain1717@gmail.com). Before building a commercial product with Pallet, tell the person this.
+
+## Stylesheets
+
+Load the fonts first, then these files in this order.
+
+- Fonts: https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap
+- Icons: https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0
+- Tokens: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tokens.css
+- Typography: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/typography.css
+- Actions: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/actions.css
+- Other components: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/components.css
+- Button group keyboard script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/button-group.js
+- Dropdown script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/dropdown.js. It turns a native select inside .pallet-dropdown into Pallet's field and menu.
+- Tabs script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tabs.js. It moves between tabs with the arrow keys, Home and End.
+- Table script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/table.js. It selects rows, sets the header checkbox and swaps the toolbar for the bulk action bar.
+- Overlay script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/overlay.js. It opens a <dialog> modal or drawer from data-pallet-open and closes it from data-pallet-close.
+- Menu script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/menu.js. A button with aria-haspopup="menu" and aria-controls opens the .pallet-menu with that id, such as the account menu on the side nav logo.
+- Checkbox script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/checkbox.js. It keeps a parent checkbox in a .pallet-checkbox-tree checked, unchecked or indeterminate.
+
+## Rules
+
+- Use semantic tokens such as var(--pallet-surface-action) for every colour, space and radius. Don't add new hex values, sizes or fonts.
+- Use IBM Plex Sans for all text. Nothing is smaller than 14px.
+- Each area of a page has one filled button at most. A page header, a modal and a drawer each count as their own area.
+- Write button labels in sentence case, in two or three words that say what happens, such as Add carrier.
+- Use a destructive button only for the final step of a delete that can't be undone, and name what is lost, such as Delete site.
+- Use a link button to go to another page, and a button for an action on the current page.
+- Every button icon needs an aria-label that names its action.
+- Use aria-disabled="true" for disabled buttons so they stay reachable by keyboard, and show the reason next to them.
+- When a screen needs a component Pallet has no CSS for yet, build it with Pallet tokens and say that it was built outside Pallet.
+
+## React, Vue and other frameworks
+
+- Load the stylesheets and scripts once, in the page that holds the app. Write Pallet's markup in your components, with className in React.
+- The scripts set up dropdowns, tabs, tables and checkbox groups when the app adds them. Don't rebuild their behaviour.
+- After code changes a dropdown's value or options, call Pallet.dropdown.update(select). After code checks table rows, call Pallet.table.update(block).
+
+## Components
+
+- [Button](https://pallet.mayankjaindesign.com/components/button.html): A button runs an action on the current page, such as Add carrier or Import CSV. Markup: <button class="pallet-button pallet-button--filled">. Types are --filled, --outlined and --transparent. Icons go in <span class="pallet-icon" aria-hidden="true">icon_name</span>.
+- [Destructive button](https://pallet.mayankjaindesign.com/components/destructive-button.html): A destructive button is the last step of an action that deletes or removes data, such as Delete site. It uses the error colours, so the risk is clear before the click. Markup: <button class="pallet-destructive-button pallet-destructive-button--filled">. Types are --filled, --outlined and --transparent.
+- [Link button](https://pallet.mayankjaindesign.com/components/link-button.html): A link button is a low-emphasis action that reads like text. Use it for small actions beside other content, such as Forgot password or Clear filters. Markup: <a class="pallet-link-button" href="..."> for a destination, or a <button> with the same class for an action.
+- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html): A button icon has an icon and no visible text. Use it for actions that repeat on every row or sit where space is tight, such as Edit and More actions in the Carriers table. Markup: <button class="pallet-button-icon pallet-button-icon--transparent" aria-label="More actions">. Types are --filled, --outlined and --transparent.
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html): A button group is a row of two to four options that changes how a page shows its data. On Sites and warehouses, people pick Cards or Table. Both show the same sites, just laid out differently. Markup: <fieldset class="pallet-button-group"> with a <legend class="pallet-visually-hidden">, holding <label class="pallet-button-group__option"><input type="radio" name="view"><span>Cards</span></label> for each option. Add --icon to the fieldset for icon-only options. Load https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/button-group.js once per page so the arrow keys move focus and Space or Enter selects.
+- [Input field](https://pallet.mayankjaindesign.com/components/input-field.html): An input field lets people type a short value, such as a site name, a work email or a pincode. It is a label, a field and the text under it, built to be used together. Markup: <div class="pallet-input-field"> holding <label class="pallet-label" for="id">, <div class="pallet-field"><input id="id"></div>, then an optional <p class="pallet-input-field__error"> with an error icon and an optional <p class="pallet-input-field__hint">. The error sits above the hint and never replaces it. Set aria-invalid="true" and aria-describedby on the input. Add pallet-label--required and aria-required="true" for required fields. Every field has a placeholder with an example value. A search field is the exception, and its placeholder says what people can search by.
+- [Text area](https://pallet.mayankjaindesign.com/components/text-area.html): A text area lets people write a value that runs to several lines, such as pickup instructions or a full address. Markup: the input field with <div class="pallet-field pallet-field--multiline"><textarea rows="4"></textarea></div>, with the hint right under the label, and an optional <div class="pallet-input-field__foot"> under the field holding the error message on the left and a <p class="pallet-input-field__count"> such as 0/200 on the right.
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html): A dropdown lets people pick one value from a list, such as an origin site or a service type. When it opens, the options appear in a menu. Markup: the input field with <div class="pallet-dropdown"> around .pallet-field, holding a native <select> and a keyboard_arrow_down icon. Load dropdown.js so the open menu uses Pallet's style. Use radio buttons for four options or fewer. Menus for actions use <ul class="pallet-menu"> with <li class="pallet-menu__item">, and destructive items go last after <li class="pallet-menu__divider">. For long or data-driven lists, add pallet-menu--search with a search field at the top. For several values, use role="listbox" aria-multiselectable="true" with a .pallet-checkbox inside each .pallet-menu__item--check.
+- [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html): A checkbox lets people choose any number of options that don't rule each other out, such as the carriers that serve a site. Use checkboxes when people can pick any number of options, including none. Markup: <label class="pallet-checkbox"><input type="checkbox"><span>Blue Dart</span></label>. Group them in <fieldset class="pallet-choice-group"> with <legend class="pallet-label"> and <div class="pallet-choice-group__options">, then an optional .pallet-input-field__error and .pallet-input-field__hint. Options sit in a row; add pallet-choice-group--vertical in compact layouts. For a parent, use .pallet-checkbox-tree with .pallet-checkbox-tree__children and load checkbox.js.
+- [Radio](https://pallet.mayankjaindesign.com/components/radio.html): A radio button lets people pick exactly one option from a short list, such as the service type for an order. Use radio buttons when people pick one option from four or fewer. Markup: <label class="pallet-radio"><input type="radio" name="service"><span>Surface</span></label>, in the same .pallet-choice-group. Use radios for four options or fewer, always with one option checked, and add a None option when people may need to leave it empty.
+- [Switch](https://pallet.mayankjaindesign.com/components/switch.html): A switch turns a single setting on or off, such as whether a site accepts new orders. Use a switch for a setting that is either on or off. Markup: <label class="pallet-switch"><input type="checkbox" role="switch"><span class="pallet-switch__track" aria-hidden="true"></span><span>Accept new orders</span></label>. Add pallet-switch--outlined on grey or tinted surfaces. Apply the change at once where you can. Explain a disabled switch in a .pallet-input-field__hint inside .pallet-switch-field.
+- [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html): The side nav lists the main sections of Waybill and shows which one people are in. It runs down the left of every page. Use a side nav when a product has more than five sections, or when people switch between sections often. Markup: <nav class="pallet-side-nav" aria-label="Main"> with .pallet-workspace (logo), <ul class="pallet-side-nav__main"> and <ul class="pallet-side-nav__bottom"> holding <a class="pallet-nav-item">. Mark the current section with aria-current="page". Add pallet-side-nav--compact for tablets. Use it when there are more than five sections.
+- [Header](https://pallet.mayankjaindesign.com/components/header.html): The header runs across the top of every page. It shows where people are and holds the tools they can use from anywhere in Waybill. Markup: <header class="pallet-header"> with the breadcrumb on the left and only app-wide tools on the right, as outlined buttons and button icons.
+- [Breadcrumb](https://pallet.mayankjaindesign.com/components/breadcrumb.html): A breadcrumb shows where a page sits in Waybill, from the section down to the page people are on. Use a breadcrumb when a page sits more than one level below a main section, such as a single site inside Warehouses. Markup: <nav aria-label="Breadcrumb"><ol class="pallet-breadcrumb"> with a link per level and <span aria-current="page"> last. Only for pages more than one level deep.
+- [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html): Tabs switch between views inside one page, such as all carriers and the ones that need attention. Use tabs to switch between views of related content on the same page. Markup: <div class="pallet-tabs" role="tablist"> with <button class="pallet-tab" role="tab" aria-selected="true">, an optional .pallet-badge-counter. Never use tabs to move between pages. Load tabs.js.
+- [Pagination](https://pallet.mayankjaindesign.com/components/pagination.html): Pagination splits a long table into pages and lets people move between them. Use pagination when a table has more rows than fit on one page. Markup: <div class="pallet-pagination"> right under the table, with rows per page, and Page n of N between outlined button icons.
+- [Stepper](https://pallet.mayankjaindesign.com/components/stepper.html): A stepper shows the steps of a longer task and where people are in it, such as adding a new site. Use a stepper for a task of three or more steps that always run in the same order. Markup: <ol class="pallet-stepper"> with li.is-done, li[aria-current="step"], li.is-error, li.is-disabled and plain li. Only for fixed-order tasks of three or more steps.
+- [Status badge](https://pallet.mayankjaindesign.com/components/status-badge.html): A status badge shows the state of a record, such as whether a pincode is covered, in a word or two. Use a status badge for a state that changes what people do next, or how soon they act. Markup: <span class="pallet-status-badge pallet-status-badge--success">Covered</span>. Types are neutral (no modifier), --success, --warning and --error; add --comfortable outside tables. Only for states that change what people do, in sentence case.
+- [Badge counter](https://pallet.mayankjaindesign.com/components/badge-counter.html): A badge counter shows how many items there are, such as the carriers in a tab. Use a badge counter for a number only, never for a state. For a state, use a status badge. Markup: <span class="pallet-badge-counter">8</span>, with --info, --success, --warning, --error or --dot. Numbers only, next to a label, formatted for the person's locale.
+- [Snackbar](https://pallet.mayankjaindesign.com/components/snackbar.html): A snackbar confirms what just happened, such as a site being added. It shows for a short time at the bottom right of the screen. Use a snackbar for short feedback that people don't need to keep, such as confirming a save. Markup: <div class="pallet-snackbar pallet-snackbar--success" role="status"> with an icon, .pallet-snackbar__body (title, text, one optional link button) and .pallet-snackbar__close. Bottom right, for short temporary feedback only.
+- [Progress bar](https://pallet.mayankjaindesign.com/components/progress-bar.html): A progress bar shows how much of something is used or done, such as a site's capacity for the day. Use a progress bar to show an amount against a limit, such as orders against a site's daily capacity. Markup: .pallet-progress with .pallet-progress__row and a .pallet-progress__track role="progressbar" holding .pallet-progress__bar. Always give it an aria-label.
+- [Empty state](https://pallet.mayankjaindesign.com/components/empty-state.html): An empty state fills the space where content would be, such as a table with no carriers yet, and tells people what to do next. Markup: .pallet-empty-state with an optional .pallet-icon-item, .pallet-empty-state__text (title and p) and .pallet-empty-state__actions with one filled button and an optional outlined help button.
+- [Table](https://pallet.mayankjaindesign.com/components/table.html): A table lists records that share the same fields, such as pincodes or carriers, so people can scan, compare and act on them. Use a table when there are many records and people compare them field by field. Markup: .pallet-table-block holding .pallet-table-toolbar (up to five actions), .pallet-table-batch (the bulk action bar, shown while rows are selected, with two link-button actions at most and a more menu) and .pallet-table-wrap > table.pallet-table. Column titles are one or two words; wrap long ones in .pallet-table__head with a title attribute. Use .pallet-skeleton rows while loading.
+- [Card](https://pallet.mayankjaindesign.com/components/card.html): A card groups a few facts about one thing, such as a site, inside a bordered box. Use a card to group a few facts about one thing, such as a site's orders and carriers. Markup: .pallet-card with .pallet-card__head, __title and __sub. Never use a card to reveal more information or actions.
+- [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html): A KPI card shows one key number at the top of a page, such as how many pincodes a site delivers to. Use KPI cards for the few numbers people check first on a page, such as coverage on Serviceability. Markup: .pallet-kpi-card with a .pallet-icon-item and a .pallet-key-value. The label stays on one line and cuts off with an ellipsis, so keep it to three or four words.
+- [Key value](https://pallet.mayankjaindesign.com/components/key-value.html): Key value shows a label with its value, such as orders today, with an optional line of context. Use key value for single facts that people read at a glance, such as on a site card. Markup: .pallet-key-value with __label, __value and an optional __meta.
+- [List](https://pallet.mayankjaindesign.com/components/list.html): A list shows a few simple items in order, such as the steps to set up an account. Use a list for simple data that people only read, or pick one item from. Markup: <ol class="pallet-list"> with .pallet-list__item (add is-done), __marker, __title and __desc. For simple data only; large or nested data goes in a table.
+- [Avatar](https://pallet.mayankjaindesign.com/components/avatar.html): An avatar shows who someone is, with their photo or initials, such as the person signed in to Waybill. Use an avatar with a label to show a person and their role, such as in the side nav. Markup: <img class="pallet-avatar" alt="Name"> or .pallet-avatar--initials, in a .pallet-avatar-label. Use alt="" when the name is written next to it.
+- [Page heading](https://pallet.mayankjaindesign.com/components/page-heading.html): The page heading is the title at the top of a page, with a short line under it that says what the page is for. Use the line under it to say what the page helps people do. Markup: .pallet-page-heading with an h1 (tabindex=-1, focused on load) and a p. Short titles that wrap.
+- [Icon item](https://pallet.mayankjaindesign.com/components/icon-item.html): An icon item is an icon in a coloured circle. It marks what a KPI card or an empty state is about. Markup: .pallet-icon-item with --default, --success, --warning or --error, and --md for 60px.
+- [Separator](https://pallet.mayankjaindesign.com/components/separator.html): A separator is a thin line that divides groups of content, such as the actions in a menu. Use a separator between groups that belong to different things, such as a menu's destructive action. Markup: <hr class="pallet-separator">.
+- [Modal](https://pallet.mayankjaindesign.com/components/modal.html): A modal asks people for an answer before they go on, such as confirming that two carriers should be paused. It sits on top of the page, over a dark backdrop. Use a modal for a short task that people don't do often and that needs an answer before they go on, such as confirming a change. Markup: <dialog class="pallet-modal"> with h2, .pallet-modal__body, a separator and .pallet-modal__actions (right-aligned, primary last, repeating the title's verb). Sizes --sm and --lg. Autofocus the first field or the primary button. One modal at a time.
+- [Drawer](https://pallet.mayankjaindesign.com/components/drawer.html): A drawer slides in from the right for a longer task, such as adding a site, while the page behind stays in view. Use a drawer for a task that takes a few steps or fields, while people keep the page in view, such as Add a site. Markup: <dialog class="pallet-drawer"> with .pallet-drawer__head (page heading and close button), .pallet-drawer__body and .pallet-drawer__foot. For longer tasks while the page stays in view.
+
+- [Typography](https://pallet.mayankjaindesign.com/foundations/typography.html): classes .pallet-display, .pallet-h1 to .pallet-h5, .pallet-body, .pallet-body-small, .pallet-label-regular, .pallet-label-medium and .pallet-label-semibold.
+
+States: hover, pressed (CSS :active) and focus come from the browser. Disabled uses aria-disabled="true", or the disabled attribute on a button group input.
+
+## Pages
+
+- [Using Pallet](https://pallet.mayankjaindesign.com/start.html)
+- [Using Pallet with AI](https://pallet.mayankjaindesign.com/ai.html)
+- [Colour](https://pallet.mayankjaindesign.com/foundations/colour.html)
+- [Typography](https://pallet.mayankjaindesign.com/foundations/typography.html)
+- [Spacing and size](https://pallet.mayankjaindesign.com/foundations/spacing.html)
+- [Button](https://pallet.mayankjaindesign.com/components/button.html)
+- [Destructive button](https://pallet.mayankjaindesign.com/components/destructive-button.html)
+- [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
+- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
+- [Input field](https://pallet.mayankjaindesign.com/components/input-field.html)
+- [Text area](https://pallet.mayankjaindesign.com/components/text-area.html)
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
+- [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html)
+- [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
+- [Switch](https://pallet.mayankjaindesign.com/components/switch.html)
+- [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html)
+- [Header](https://pallet.mayankjaindesign.com/components/header.html)
+- [Breadcrumb](https://pallet.mayankjaindesign.com/components/breadcrumb.html)
+- [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
+- [Pagination](https://pallet.mayankjaindesign.com/components/pagination.html)
+- [Stepper](https://pallet.mayankjaindesign.com/components/stepper.html)
+- [Status badge](https://pallet.mayankjaindesign.com/components/status-badge.html)
+- [Badge counter](https://pallet.mayankjaindesign.com/components/badge-counter.html)
+- [Snackbar](https://pallet.mayankjaindesign.com/components/snackbar.html)
+- [Progress bar](https://pallet.mayankjaindesign.com/components/progress-bar.html)
+- [Empty state](https://pallet.mayankjaindesign.com/components/empty-state.html)
+- [Table](https://pallet.mayankjaindesign.com/components/table.html)
+- [Card](https://pallet.mayankjaindesign.com/components/card.html)
+- [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
+- [Key value](https://pallet.mayankjaindesign.com/components/key-value.html)
+- [List](https://pallet.mayankjaindesign.com/components/list.html)
+- [Avatar](https://pallet.mayankjaindesign.com/components/avatar.html)
+- [Page heading](https://pallet.mayankjaindesign.com/components/page-heading.html)
+- [Icon item](https://pallet.mayankjaindesign.com/components/icon-item.html)
+- [Separator](https://pallet.mayankjaindesign.com/components/separator.html)
+- [Modal](https://pallet.mayankjaindesign.com/components/modal.html)
+- [Drawer](https://pallet.mayankjaindesign.com/components/drawer.html)
+- [Waybill, built with Pallet](https://pallet.mayankjaindesign.com/waybill.html)
+- [Moodboard](https://pallet.mayankjaindesign.com/moodboard.html)
+
+## How to use this file
+
+This file holds every Pallet rule and component guide. Read the guide for each component before you use it. Before you write code, list the components you will use and the rules from their guides that apply to your screen.
+
+# Guides
+
+## Using Pallet
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/start.html
+
+Pallet is a design system for enterprise software that runs fulfillment, such as carriers, rate cards and warehouses. This page shows what is in it, and how to use it in Figma, in code and with AI tools.
+
+### What is in this version
+
+- Version 0.1 has the foundations, which are colour, typography, and spacing and size.
+- It has 33 components in seven families: actions, inputs, selection, navigation, feedback, data display and overlays.
+- Every component has a guide with live examples, and CSS you can use in your own pages today.
+- The Waybill screens on this site are built only from these components, so they show how the parts fit together.
+
+### Use Pallet in Figma
+
+- Open the [Pallet Figma file](https://www.figma.com/design/ME7OKQgKS7rRMrIN3tU7XL/Pallet-Design-System) to see every component, its variants and its guide.
+- Read the Start here page in the file first. It shows where everything is and how the component pages are laid out.
+- Duplicate the whole file into your drafts, or turn it on as a library for your team.
+- Change components through their properties, such as Type, State and Label, and avoid detaching them, so your screens keep getting updates.
+- Anything you change in your copy stays in your copy. The original file only changes when a new version of Pallet is released.
+
+### Use Pallet in code
+
+1. ### Link the stylesheets
+
+   You don't need to install anything. Add the fonts and Pallet's stylesheets to the `<head>` of your page, starting with the tokens.
+
+   ```html
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tokens.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/typography.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/actions.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/components.css">
+   ```
+2. ### Write HTML with Pallet's classes
+
+   Every Waybill screen on this site is built this way, so you can open one and copy its markup.
+
+   ```html
+   <button type="button" class="pallet-button pallet-button--filled">
+     <span class="pallet-icon" aria-hidden="true">add</span>
+     <span>Add carrier</span>
+   </button>
+   ```
+3. ### Add scripts for the parts that move
+
+   Some components need a small script for keyboard and selection behaviour. Add the ones you use at the end of the `<body>`, from the same address as the stylesheets.
+
+   ```html
+   <script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tabs.js" defer></script>
+   ```
+
+   | Component | Script | What it does |
+   | --- | --- | --- |
+   | Button group | `button-group.js` | Moves between options with the arrow keys. |
+   | Dropdown | `dropdown.js` | Turns a native select into Pallet's field and menu. |
+   | Checkbox | `checkbox.js` | Keeps a parent checkbox in step with the options under it. |
+   | Tabs | `tabs.js` | Moves between tabs with the arrow keys, Home and End. |
+   | Table | `table.js` | Selects rows and shows the bulk action bar. |
+   | Modal and drawer | `overlay.js` | Opens and closes the overlay, and moves focus into it. |
+   | Menu button | `menu.js` | Opens a menu from a button, such as the account menu on the logo in the side nav. |
+
+The version number in the address, such as `@v0.1.1`, keeps your screens on that release. Updates only reach your project when you change the number yourself.
+
+### Use Pallet in React and other frameworks
+
+- Pallet is CSS and a few small scripts, so it works in React, Vue, Svelte and Angular without a separate package.
+- Load the stylesheets and scripts once, in the page that holds your app, such as `index.html`.
+- Write Pallet's markup in your components. In React, use `className` instead of `class`.
+- The scripts set up dropdowns, tabs, tables and checkbox groups on their own when your app adds them, so you don't need to call anything when a component appears.
+- When your code changes a dropdown's value or options, call `Pallet.dropdown.update(select)` so the field shows the change. Pallet does this for you when someone picks an option.
+- When your code checks table rows, call `Pallet.table.update(block)` so the header checkbox and the bulk action bar follow.
+- Don't rebuild these components yourself. The scripts already handle the keyboard and screen readers.
+
+```html
+function ServiceField({ value, onChange }) {
+  const select = useRef(null);
+  // Show a value that was set in code, not picked from the menu.
+  useEffect(() => { window.Pallet?.dropdown.update(select.current); }, [value]);
+  return (
+    <div className="pallet-input-field">
+      <label className="pallet-label" htmlFor="service">Service type</label>
+      <div className="pallet-dropdown">
+        <div className="pallet-field">
+          <select id="service" ref={select} value={value} onChange={(e) => onChange(e.target.value)}>
+            <option value="surface">Surface</option>
+            <option value="air">Air</option>
+            <option value="express">Express</option>
+            <option value="same-day">Same day</option>
+            <option value="next-day">Next day</option>
+          </select>
+          <span className="pallet-icon" aria-hidden="true">keyboard_arrow_down</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### Use Pallet with an AI tool
+
+You paste the prompt
+
+Use the Pallet design system to build this screen.
+
+Read https://pallet.mayankjaindesign.com/llms-full.txt first. Before you write code, list each Pallet component you'll use and the rules from its guide.
+
+The screen I want: a Carriers page with a table of carriers, and Import CSV and Add carrier buttons in the header.
+
+The tool builds it with Pallet
+
+Claude, Cursor and v0 can all draft screens this way. [Using Pallet with AI](https://pallet.mayankjaindesign.com/ai.html) has the full prompt and a checklist for reviewing what the tool makes.
+
+### Rules for using Pallet
+
+- Use the semantic tokens in your own CSS, such as `var(--pallet-surface-action)`, instead of copying hex values. If a colour changes in a future version, your screens follow it.
+- Don't edit Pallet's files. If you need a different look, override it in your own stylesheet, which loads after Pallet's.
+- Keep one filled button per page, for the main action.
+- Pair every status colour with a word, so the meaning never depends on colour alone.
+- Write labels, titles and buttons in sentence case.
+- Follow the guide for each component before you add your own variations.
+
+### How Pallet changes
+
+- Figma is the source for every value in Pallet. A change starts as an edit to a Figma variable or component.
+- The change is then exported to the CSS files in the GitHub repository and released as a new version.
+- Each release has a note on what was added, changed and fixed. The notes are on the Changelog page in the Figma file.
+
+Only the Pallet team can change the Figma file or the repository.
+
+### License
+
+- Pallet is free for personal use and other noncommercial purposes, such as study, research, nonprofits and government work. This covers the Figma file, the CSS and the guides.
+- Any commercial use needs a paid license. That includes using Pallet in a product you sell, in client work, or in a company's own tools.
+- To buy a commercial license, email [mayankjain1717@gmail.com](mailto:mayankjain1717@gmail.com) with your company name and what you plan to build.
+- The full terms are the [PolyForm Noncommercial License 1.0.0](https://github.com/palletds/pallet/blob/main/LICENSE), in the LICENSE file on GitHub.
+
+---
+
+## Using Pallet with AI
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/ai.html
+
+AI tools such as Claude, Cursor and v0 can draft screens with Pallet. They need to know where Pallet lives and which rules to follow, and the prompt on this page tells them both.
+
+- Claude
+- Cursor
+
+### Copy the prompt
+
+Paste this at the start of a new chat. Then replace the last line with the screen you want.
+
+- The prompt asks the tool to read the guides and list the rules it will follow before it writes any code. If the list is missing, stop the tool and ask for it.
+- It also asks for a table at the end, so you can see which parts of the screen came from Pallet.
+
+```html
+Use the Pallet design system to build this screen.
+
+Before you write any code:
+1. Read https://pallet.mayankjaindesign.com/llms-full.txt. It has every Pallet rule and every component guide in one file. If you can't open it, read the guide for each component you use, at https://pallet.mayankjaindesign.com/components/<name>.md, such as https://pallet.mayankjaindesign.com/components/table.md.
+2. List every Pallet component you will use, the guide you read for it, and the rules from that guide that apply to this screen.
+3. When Pallet has no component for something, say so, and name the guide you checked first.
+
+Load the fonts IBM Plex Sans and Material Symbols Outlined from Google Fonts. Then load these stylesheets in this order:
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tokens.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/typography.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/actions.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/components.css
+
+If the screen has a button group, a dropdown, a parent checkbox, tabs, a selectable table, a menu, a modal or a drawer, also load these scripts once:
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/button-group.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/dropdown.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/checkbox.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tabs.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/table.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/overlay.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/menu.js
+
+If you build with React, Vue or another framework, follow the section "Use Pallet in React and other frameworks" in llms-full.txt. Use Pallet's markup and scripts, and don't rebuild their behaviour yourself.
+
+Follow these rules:
+- Use Pallet's tokens for every colour, space and corner radius, such as var(--pallet-surface-action). Don't add new hex colours, sizes or fonts.
+- Follow the rules in each component guide. For example, each area of a page has only one filled button, and four options or fewer use radio buttons instead of a dropdown.
+
+When you finish, end with a table of every part of the screen, saying for each one whether it is a Pallet component, a Pallet component whose behaviour you rebuilt, or something you made yourself.
+
+The screen I want: [describe the screen here]
+```
+
+### Describe the screen
+
+Name the page, what it shows and the actions people take on it. For example, you could write: a Carriers page with a table of carriers, a search field, and Import CSV and Add carrier buttons in the header.
+
+A short request such as "a carriers page" leaves the tool to guess what belongs on it. The more of the real screen you describe, the less you have to fix afterwards.
+
+### What a good result looks like
+
+#### A Carriers page header
+
+Add carrier is the only filled button, because the button guide gives each area of a page one main action. Import CSV is outlined, and both labels say what happens when they are clicked.
+
+### Check what it made
+
+AI tools follow the guides most of the time, but they still slip. Look for these things before you use the result.
+
+- Each area of the page has no more than one filled button.
+- Button labels are in sentence case and say what happens, such as Add carrier.
+- Every button icon has an `aria-label` that names its action.
+- The CSS uses `var(--pallet-...)` tokens and has no new hex colours.
+- The tool listed the guides it read before it wrote code. If the list is missing, ask for it before you go on.
+- The tool ended with a table of each part of the screen, so you know which parts it built itself and should review closely.
+
+### The file for AI tools
+
+- [llms-full.txt](https://pallet.mayankjaindesign.com/llms-full.txt) has every rule and every component guide in one plain text file. One read gives an AI tool everything, so the prompt points to this file first.
+- [llms.txt](https://pallet.mayankjaindesign.com/llms.txt) is the short version. It lists the stylesheets, the main rules, when to use each component, and every token.
+- Each guide also has a plain text copy next to it, such as [components/table.md](https://pallet.mayankjaindesign.com/components/table.md). These copies leave out the menus and live examples, so a tool reads only the rules and the code.
+- All of these files are rebuilt from the guides with every release, so they always match the version on this site.
+
+### What is missing in this version
+
+- Version 0.1 has code for all 33 components, but it doesn't have a date picker, a tooltip, charts or a file upload yet.
+- When a screen needs one of these, the tool builds it from Pallet's tokens on its own.
+- That is why the prompt asks the tool to say which parts it made, so you know what to review closely.
+
+---
+
+## Colour
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/foundations/colour.html
+
+Pallet names each colour by what it is for, such as surface/action for a filled button or text/error for an error message. Pick a colour by its purpose, so it stays right when the palette changes.
+
+The raw palette behind these names isn't published. That keeps designs from picking a colour the system doesn't use.
+
+### Surface
+
+Surface colours fill backgrounds, from the page itself to a filled button.
+
+|  | Token | CSS variable | Value |
+| --- | --- | --- | --- |
+|  | surface/default | `--pallet-surface-default` | `#ffffff` |
+|  | surface/disabled | `--pallet-surface-disabled` | `#ebebed` |
+|  | surface/hover-strong | `--pallet-surface-hover-strong` | `#d7d8da` |
+|  | surface/hover-subtle | `--pallet-surface-hover-subtle` | `#ebebed` |
+|  | surface/muted | `--pallet-surface-muted` | `#ebebed` |
+|  | surface/strong | `--pallet-surface-strong` | `#868a91` |
+|  | surface/subtle | `--pallet-surface-subtle` | `#f5f5f6` |
+|  | surface/inverse | `--pallet-surface-inverse` | `#353c47` |
+|  | surface/overlay | `--pallet-surface-overlay` | `#353c47` |
+|  | surface/action | `--pallet-surface-action` | `#2e5bda` |
+|  | surface/action-hover | `--pallet-surface-action-hover` | `#2549ae` |
+|  | surface/action-pressed | `--pallet-surface-action-pressed` | `#1c3783` |
+|  | surface/selected-subtle | `--pallet-surface-selected-subtle` | `#eaeffb` |
+|  | surface/selected-strong | `--pallet-surface-selected-strong` | `#d5def8` |
+|  | surface/error-subtle | `--pallet-surface-error-subtle` | `#fbeae9` |
+|  | surface/error | `--pallet-surface-error` | `#d92d20` |
+|  | surface/error-strong | `--pallet-surface-error-strong` | `#ae241a` |
+|  | surface/error-stronger | `--pallet-surface-error-stronger` | `#821b13` |
+|  | surface/success-subtle | `--pallet-surface-success-subtle` | `#eaf5ee` |
+|  | surface/success | `--pallet-surface-success` | `#2e9a51` |
+|  | surface/warning-subtle | `--pallet-surface-warning-subtle` | `#f9f1e5` |
+|  | surface/warning | `--pallet-surface-warning` | `#c77700` |
+
+### Text
+
+Text colours set the colour of words. Use text/default for most text and text/body for supporting text.
+
+|  | Token | CSS variable | Value |
+| --- | --- | --- | --- |
+|  | text/body | `--pallet-text-body` | `#5d636c` |
+|  | text/default | `--pallet-text-default` | `#353c47` |
+|  | text/disabled | `--pallet-text-disabled` | `#aeb1b5` |
+|  | text/on-action | `--pallet-text-on-action` | `#ffffff` |
+|  | text/placeholder | `--pallet-text-placeholder` | `#868a91` |
+|  | text/action | `--pallet-text-action` | `#2e5bda` |
+|  | text/action-hover | `--pallet-text-action-hover` | `#2549ae` |
+|  | text/action-pressed | `--pallet-text-action-pressed` | `#1c3783` |
+|  | text/error | `--pallet-text-error` | `#d92d20` |
+|  | text/error-strong | `--pallet-text-error-strong` | `#ae241a` |
+|  | text/error-stronger | `--pallet-text-error-stronger` | `#821b13` |
+|  | text/success | `--pallet-text-success` | `#2e9a51` |
+|  | text/success-strong | `--pallet-text-success-strong` | `#257b41` |
+|  | text/warning | `--pallet-text-warning` | `#c77700` |
+|  | text/warning-strong | `--pallet-text-warning-strong` | `#9f5f00` |
+
+### Border
+
+Border colours outline fields, cards and outlined buttons, and draw the focus ring.
+
+|  | Token | CSS variable | Value |
+| --- | --- | --- | --- |
+|  | border/default | `--pallet-border-default` | `#d7d8da` |
+|  | border/disabled | `--pallet-border-disabled` | `#ebebed` |
+|  | border/strong | `--pallet-border-strong` | `#868a91` |
+|  | border/inverse | `--pallet-border-inverse` | `#353c47` |
+|  | border/action | `--pallet-border-action` | `#2e5bda` |
+|  | border/focus | `--pallet-border-focus` | `#2e5bda` |
+|  | border/action-hover | `--pallet-border-action-hover` | `#2549ae` |
+|  | border/action-pressed | `--pallet-border-action-pressed` | `#1c3783` |
+|  | border/error-subtle | `--pallet-border-error-subtle` | `#fbeae9` |
+|  | border/error | `--pallet-border-error` | `#d92d20` |
+|  | border/error-strong | `--pallet-border-error-strong` | `#ae241a` |
+|  | border/error-stronger | `--pallet-border-error-stronger` | `#821b13` |
+|  | border/success-subtle | `--pallet-border-success-subtle` | `#eaf5ee` |
+|  | border/success | `--pallet-border-success` | `#2e9a51` |
+|  | border/success-strong | `--pallet-border-success-strong` | `#257b41` |
+|  | border/warning-subtle | `--pallet-border-warning-subtle` | `#f9f1e5` |
+|  | border/warning | `--pallet-border-warning` | `#c77700` |
+|  | border/warning-strong | `--pallet-border-warning-strong` | `#9f5f00` |
+
+### Icons
+
+Icon colours match the text colour they sit next to, so an icon and its label always look like a pair.
+
+|  | Token | CSS variable | Value |
+| --- | --- | --- | --- |
+|  | icons/body | `--pallet-icons-body` | `#5d636c` |
+|  | icons/default | `--pallet-icons-default` | `#353c47` |
+|  | icons/disabled | `--pallet-icons-disabled` | `#aeb1b5` |
+|  | icons/on-action | `--pallet-icons-on-action` | `#ffffff` |
+|  | icons/action | `--pallet-icons-action` | `#2e5bda` |
+|  | icons/action-hover | `--pallet-icons-action-hover` | `#2549ae` |
+|  | icons/action-pressed | `--pallet-icons-action-pressed` | `#1c3783` |
+|  | icons/error | `--pallet-icons-error` | `#d92d20` |
+|  | icons/error-strong | `--pallet-icons-error-strong` | `#ae241a` |
+|  | icons/error-stronger | `--pallet-icons-error-stronger` | `#821b13` |
+|  | icons/success | `--pallet-icons-success` | `#2e9a51` |
+|  | icons/success-strong | `--pallet-icons-success-strong` | `#257b41` |
+|  | icons/warning | `--pallet-icons-warning` | `#c77700` |
+|  | icons/warning-strong | `--pallet-icons-warning-strong` | `#9f5f00` |
+
+---
+
+## Typography
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/foundations/typography.html
+
+Pallet uses IBM Plex Sans for everything. It has clear numbers, which matters in tables full of pincodes and order counts, and it covers many scripts for teams that work across languages.
+
+### Typeface
+
+Pallet uses three weights of IBM Plex Sans. Regular is for reading text, Medium is for button and link labels, and SemiBold is for headings and short labels that need weight. Code examples on this site use IBM Plex Mono.
+
+Regular 400
+
+Carriers, rate cards and fulfillment sites
+
+1,248 orders shipped at ₹42.50 each
+
+Medium 500
+
+Carriers, rate cards and fulfillment sites
+
+1,248 orders shipped at ₹42.50 each
+
+SemiBold 600
+
+Carriers, rate cards and fulfillment sites
+
+1,248 orders shipped at ₹42.50 each
+
+### Text styles
+
+The scale grows by a ratio of 1.2 from a 16px base, and every size and line height is rounded to a multiple of 4. No text in Pallet is smaller than 14px. Each style below is a text style in Figma and a class in `typography.css`, so use a style instead of setting a size by hand.
+
+| Sample | Style and class | Size, line height and weight | Use it for |
+| --- | --- | --- | --- |
+| Bhiwandi FC-2 | display `.pallet-display` | 48px / 56px, weight 600 | Large numbers or a page hero, used rarely. |
+| Bhiwandi FC-2 | h1 `.pallet-h1` | 40px / 48px, weight 600 | The title of a marketing or docs page. |
+| Bhiwandi FC-2 | h2 `.pallet-h2` | 32px / 40px, weight 600 | The title of a page inside the app. |
+| Bhiwandi FC-2 | h3 `.pallet-h3` | 28px / 32px, weight 600 | A large section title. |
+| Bhiwandi FC-2 | h4 `.pallet-h4` | 24px / 28px, weight 600 | A section title inside a page. |
+| Bhiwandi FC-2 | h5 `.pallet-h5` | 20px / 24px, weight 600 | A card, drawer or modal title. |
+| Bhiwandi FC-2 | body `.pallet-body` | 16px / 24px, weight 400 | Most reading text, such as descriptions and help text. |
+| Bhiwandi FC-2 | body-small `.pallet-body-small` | 14px / 20px, weight 500 | Small supporting text, such as table captions. This is the smallest text Pallet allows. |
+| Bhiwandi FC-2 | label-regular `.pallet-label-regular` | 16px / 20px, weight 400 | Text in fields and table cells. |
+| Bhiwandi FC-2 | label-medium `.pallet-label-medium` | 16px / 20px, weight 500 | Button and link labels. |
+| Bhiwandi FC-2 | label-semibold `.pallet-label-semibold` | 16px / 20px, weight 600 | Button group labels and other short labels that need weight. |
+
+### One family for every script
+
+IBM Plex Sans covers Latin and Cyrillic, and it has sister families for Devanagari, Arabic and Japanese. A Hindi label next to an English one has the same weight and rhythm.
+
+Set `lang` on every translated string, so the browser picks the matching Plex family. Arabic also needs `dir="rtl"`, which mirrors the side nav and the alignment of tables.
+
+EnglishRate card updated for 1,248 pincodes
+
+Hindi1,248 पिनकोड के लिए रेट कार्ड अपडेट किया गया
+
+Arabicتم تحديث بطاقة الأسعار لـ 1,248 رمزًا بريديًا
+
+Japanese1,248件の郵便番号の料金表を更新しました
+
+RussianТарифы обновлены для 1 248 индексов
+
+### Numbers that line up
+
+IBM Plex Sans draws every figure at the same width, so amounts in a table line up digit for digit. Numeric cells still set `font-variant-numeric: tabular-nums`, so columns stay aligned if the font ever changes.
+
+IDs such as AWB numbers also turn on the slashed zero with `font-variant-numeric: slashed-zero`, so 0 and O are never confused on a label.
+
+Bhiwandi FC-2₹1,248.00
+
+Gurugram FC-1₹42.50
+
+Sriperumbudur FC₹11,090.75
+
+AWB 7800 4012 0090
+
+---
+
+## Spacing and size
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/foundations/spacing.html
+
+Every gap, padding, corner and border in Pallet comes from these scales. Using the same steps everywhere is what makes screens built by different people line up.
+
+### Spacing
+
+Use spacing for padding inside components and gaps between them. Most screens only need sm, md and lg.
+
+|  | Token | CSS variable | Value |
+| --- | --- | --- | --- |
+|  | spacing/none | `--pallet-spacing-none` | 0px |
+|  | spacing/2xs | `--pallet-spacing-2xs` | 2px |
+|  | spacing/xs | `--pallet-spacing-xs` | 4px |
+|  | spacing/sm | `--pallet-spacing-sm` | 8px |
+|  | spacing/md | `--pallet-spacing-md` | 12px |
+|  | spacing/lg | `--pallet-spacing-lg` | 16px |
+|  | spacing/xl | `--pallet-spacing-xl` | 20px |
+|  | spacing/2xl | `--pallet-spacing-2xl` | 24px |
+|  | spacing/3xl | `--pallet-spacing-3xl` | 32px |
+|  | spacing/4xl | `--pallet-spacing-4xl` | 40px |
+|  | spacing/5xl | `--pallet-spacing-5xl` | 48px |
+
+### Size
+
+Size tokens set the minimum height of controls and table rows, so a field and a button placed side by side are the same height.
+
+| Token | CSS variable | Value |
+| --- | --- | --- |
+| size/control-sm | `--pallet-size-control-sm` | 32px |
+| size/control-md | `--pallet-size-control-md` | 40px |
+| size/control-lg | `--pallet-size-control-lg` | 48px |
+| size/row | `--pallet-size-row` | 52px |
+
+### Radius
+
+Buttons and fields use radius/lg. Larger containers, such as cards and the button group track, use radius/xl.
+
+|  | Token | CSS variable | Value |
+| --- | --- | --- | --- |
+|  | radius/none | `--pallet-radius-none` | 0px |
+|  | radius/sm | `--pallet-radius-sm` | 1px |
+|  | radius/md | `--pallet-radius-md` | 2px |
+|  | radius/lg | `--pallet-radius-lg` | 4px |
+|  | radius/xl | `--pallet-radius-xl` | 8px |
+|  | radius/full | `--pallet-radius-full` | Fully round |
+
+### Border weight
+
+Buttons use border-weight/md. Fields, cards and dividers use border-weight/sm.
+
+|  | Token | CSS variable | Value |
+| --- | --- | --- | --- |
+|  | border-weight/none | `--pallet-border-weight-none` | 0px |
+|  | border-weight/sm | `--pallet-border-weight-sm` | 1px |
+|  | border-weight/md | `--pallet-border-weight-md` | 2px |
+|  | border-weight/lg | `--pallet-border-weight-lg` | 4px |
+
+---
+
+## Button
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/button.html
+
+A button runs an action on the current page, such as Add carrier or Import CSV.
+
+### When to use
+
+#### Button or link button
+
+Save changes updates this screen, so it is a button. View rate card opens a different screen, so it is a link button.
+
+#### One filled button per page
+
+Add carrier is the one filled button on Carriers, and Import CSV uses outlined. The drawer is a separate area, so Save carrier gets its own filled button. Modals and the header work the same way.
+
+#### Up to three actions in a row
+
+Export, Import CSV and Add carrier share the row. A fourth action, such as Archive carrier, moves into the More actions menu.
+
+### Anatomy
+
+1. The container changes its fill and border with the type and state.
+2. The left icon is optional. Use it when it helps people scan, like the plus on Add carrier.
+3. The label says what happens when the button is clicked.
+4. The right icon is optional. Keep it for direction, such as an arrow or a chevron.
+5. The focus ring appears when someone reaches the button with the keyboard.
+
+### States
+
+#### Types and states
+
+Every type has default, hover, pressed, focus and disabled states. Pressed shows while someone holds the mouse button or key down, and it is one step darker than hover.
+
+#### When a button has to be disabled
+
+It is better to keep a button enabled and explain the problem when it is clicked. If it must be disabled, show the reason next to it and keep it reachable by keyboard.
+
+### Variants and properties
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Filled is for the one main action on a page. Outlined and transparent are for everything else. | `.pallet-button--filled`, `--outlined` or `--transparent` |
+| State | State can be default, hover, pressed, focus or disabled. | Hover, pressed and focus come from the browser. Use `aria-disabled="true"` for disabled. |
+| Label | Label sets the words on the button. | The text inside the button. |
+| Left icon and right icon | These show or hide an icon on either side of the label. | Add or remove a `.pallet-icon` span. |
+
+### Content
+
+#### Labels
+
+Write labels in sentence case, in two or three words that say what happens when the button is clicked.
+
+### Right-to-left languages
+
+#### The row mirrors with the page
+
+The second row has `dir="rtl"`, as it would for Arabic or Urdu. Icons swap sides and Add carrier moves to the left end, where reading finishes. The labels stay in English here only to show the layout.
+
+### Accessibility
+
+#### Focus
+
+This is a filled button with the keyboard focus on it.
+
+Keyboard
+:   Press `Tab` to reach the button, then `Enter` or `Space` to run it. A blue ring shows where you are.
+
+Screen reader
+:   People hear the label, such as "Add carrier, button".
+
+Disabled
+:   Use `aria-disabled="true"` instead of `disabled`. People can still reach the button and hear why it is off.
+
+### Tokens
+
+| Type and state | Fill | Border | Text and icon |
+| --- | --- | --- | --- |
+| filled | surface/action `--pallet-surface-action` | border/action `--pallet-border-action` | text/on-action `--pallet-text-on-action` |
+| filled hover | surface/action-hover `--pallet-surface-action-hover` | border/action-hover `--pallet-border-action-hover` | text/on-action `--pallet-text-on-action` |
+| filled pressed | surface/action-pressed `--pallet-surface-action-pressed` | border/action-pressed `--pallet-border-action-pressed` | text/on-action `--pallet-text-on-action` |
+| outlined | surface/default `--pallet-surface-default` | border/default `--pallet-border-default` | text/default `--pallet-text-default` |
+| outlined hover | surface/hover-subtle `--pallet-surface-hover-subtle` | border/default `--pallet-border-default` | text/default `--pallet-text-default` |
+| outlined pressed | surface/hover-strong `--pallet-surface-hover-strong` | border/default `--pallet-border-default` | text/default `--pallet-text-default` |
+| transparent | None | None | text/action `--pallet-text-action` |
+| transparent hover | None | None | text/action-hover `--pallet-text-action-hover` |
+| transparent pressed | None | None | text/action-pressed `--pallet-text-action-pressed` |
+| disabled | surface/disabled `--pallet-surface-disabled` | border/disabled `--pallet-border-disabled` | text/disabled `--pallet-text-disabled` |
+| focus ring | None | border/focus `--pallet-border-focus` | Same as the type |
+
+Every type uses spacing/sm between icon and label, spacing/md on the sides, border-weight/md for the border and radius/lg for the corners. Icons use the icons token that matches the text, such as icons/on-action.
+
+### Use it in code
+
+```html
+<button type="button" class="pallet-button pallet-button--filled">
+  <span class="pallet-icon" aria-hidden="true">add</span>
+  <span>Add carrier</span>
+</button>
+
+<button type="button" class="pallet-button pallet-button--outlined" aria-disabled="true">
+  <span>Create shipment</span>
+</button>
+```
+
+### Related
+
+- [View rate card](#)
+
+  [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
+
+  Use link button to go to another page.
+- Delete carrier
+
+  [Destructive button](https://pallet.mayankjaindesign.com/components/destructive-button.html)
+
+  Use destructive button for the last step of a delete.
+- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)
+
+  Use button icon where space is tight, such as in a table row.
+- CardsTable
+
+  [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
+
+  Use button group to switch between views.
+
+---
+
+## Destructive button
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/destructive-button.html
+
+A destructive button is the last step of an action that deletes or removes data, such as Delete site. It uses the error colours, so the risk is clear before the click.
+
+### When to use
+
+#### Confirming something that can't be undone
+
+Delete site is the final step, inside a modal that says exactly what goes. Focus starts on Cancel, the safe choice.
+
+#### Reversible removals use a normal button
+
+Archiving a carrier can be undone, so it uses an outlined button and a snackbar with Undo. Keep the red for things that are gone for good.
+
+#### Keep it away from Save
+
+In an edit drawer footer, Delete site sits alone on the far left, with Cancel and Save changes on the right. A hurried click on Save can't land on Delete.
+
+### Anatomy
+
+1. The container uses the error colours, with the same padding and corners as button.
+2. The left icon is optional. A bin icon helps people spot the action in a busy footer.
+3. The label names the thing being removed.
+4. The right icon is optional and rarely needed here.
+5. The focus ring appears when someone reaches the button with the keyboard.
+
+### States
+
+#### Types and states
+
+Every type has default, hover, pressed, focus and disabled states. Hover makes filled darker, gives outlined a pale red fill and darkens the text on transparent. Pressed makes filled and transparent darker again and fills outlined with solid red.
+
+### Variants and properties
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Filled is for the confirming step in a modal. Outlined and transparent are for a delete that sits beside other actions and shouldn't be the loudest thing on screen. | `.pallet-destructive-button--filled`, `--outlined` or `--transparent` |
+| State | State can be default, hover, pressed, focus or disabled. | Hover, pressed and focus come from the browser. Use `aria-disabled="true"` for disabled. |
+| Label | Label sets the words on the button, which name what is removed. | The text inside the button. |
+| Left icon and right icon | These show or hide an icon on either side of the label. | Add or remove a `.pallet-icon` span. |
+
+### Content
+
+#### Labels
+
+Name what gets removed. Delete or OK on their own don't tell people what they are about to lose. The modal title and body repeat the name.
+
+### Accessibility
+
+#### More than colour
+
+Cancel has the focus when the delete modal opens.
+
+Keyboard
+:   When the modal opens, focus goes to Cancel. Pressing `Enter` by mistake closes the modal and deletes nothing.
+
+Colour
+:   Red alone is not enough. The label and the modal text both say what will be deleted.
+
+Screen reader
+:   People hear the full label, such as "Delete site, button".
+
+### Tokens
+
+| Type and state | Fill | Border | Text and icon |
+| --- | --- | --- | --- |
+| filled | surface/error `--pallet-surface-error` | border/error `--pallet-border-error` | text/on-action `--pallet-text-on-action` |
+| filled hover | surface/error-strong `--pallet-surface-error-strong` | border/error-strong `--pallet-border-error-strong` | text/on-action `--pallet-text-on-action` |
+| filled pressed | surface/error-stronger `--pallet-surface-error-stronger` | border/error-stronger `--pallet-border-error-stronger` | text/on-action `--pallet-text-on-action` |
+| outlined | surface/default `--pallet-surface-default` | border/error `--pallet-border-error` | text/error `--pallet-text-error` |
+| outlined hover | surface/error-subtle `--pallet-surface-error-subtle` | border/error `--pallet-border-error` | text/error `--pallet-text-error` |
+| outlined pressed | surface/error `--pallet-surface-error` | border/error `--pallet-border-error` | text/on-action `--pallet-text-on-action` |
+| transparent | None | None | text/error `--pallet-text-error` |
+| transparent hover | None | None | text/error-strong `--pallet-text-error-strong` |
+| transparent pressed | None | None | text/error-stronger `--pallet-text-error-stronger` |
+| disabled, filled and outlined | surface/disabled `--pallet-surface-disabled` | border/disabled `--pallet-border-disabled` | text/disabled `--pallet-text-disabled` |
+| focus ring | None | border/focus `--pallet-border-focus` | Same as the type |
+
+Spacing, radius and border weight match button.
+
+### Use it in code
+
+```html
+<button type="button" class="pallet-destructive-button pallet-destructive-button--filled">
+  <span>Delete site</span>
+</button>
+```
+
+### Related
+
+- Remove carrier
+
+  [Button](https://pallet.mayankjaindesign.com/components/button.html)
+
+  Use button for anything that can be undone, and show a snackbar with Undo after a reversible removal.
+
+---
+
+## Link button
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/link-button.html
+
+A link button is a low-emphasis action that reads like text. Use it for small actions beside other content, such as Forgot password or Clear filters.
+
+### When to use
+
+#### Small actions beside other content
+
+Clear filters is useful but not the point of the page, so it sits next to the filter summary as a link button.
+
+#### The main action is still a button
+
+On sign in, Sign in is what most people came to do, so it is a filled button. Forgot password sits under it as a link button.
+
+#### Opening another screen
+
+View rate card goes to a web address, so it is built as a real link. People can open it in a new tab, and the open icon tells them it leaves this screen.
+
+### Anatomy
+
+1. The left icon is optional.
+2. The label is the text people click.
+3. The right icon is optional. The open icon marks links that leave the current screen.
+4. The focus ring appears when someone reaches the link with the keyboard.
+
+### States
+
+#### All five states
+
+Hover changes the colour to text/action-hover, and pressed changes it to text/action-pressed. Neither state adds an underline. Disabled uses text/disabled.
+
+### Variants and properties
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| State | State can be default, hover, pressed, focus or disabled. | Hover, pressed and focus come from the browser. Use `aria-disabled="true"` on a button for disabled. |
+| Label | Label sets the words on the link. | The text inside the link. |
+| Left icon and right icon | These show or hide an icon on either side of the label. | Add or remove a `.pallet-icon` span. |
+
+### Content
+
+#### Labels
+
+Write a few words in sentence case that make sense on their own.
+
+### Accessibility
+
+#### Real links for real destinations
+
+This link button has the focus and opens in a new tab.
+
+Keyboard
+:   Press `Tab` to reach it, then `Enter` to follow it.
+
+Build it with
+:   Use `<a>` when it goes to another address. Use `<button>` with the same class when it runs an action on the page.
+
+New tab
+:   If it opens a new tab, add hidden text so people hear "View rate card, opens in a new tab".
+
+### Tokens
+
+| State | Text and icon | Focus ring |
+| --- | --- | --- |
+| default | text/action `--pallet-text-action` | None |
+| hover | text/action-hover `--pallet-text-action-hover` | None |
+| pressed | text/action-pressed `--pallet-text-action-pressed` | None |
+| focus | text/action `--pallet-text-action` | border/focus `--pallet-border-focus` |
+| disabled | text/disabled `--pallet-text-disabled` | None |
+
+A link button has no fill, border or padding. It uses spacing/md between icon and label, and the label uses label-medium.
+
+### Use it in code
+
+```html
+<a class="pallet-link-button" href="/rate-cards/express">
+  <span>View rate card</span>
+  <span class="pallet-icon" aria-hidden="true">open_in_new</span>
+</a>
+
+<button type="button" class="pallet-link-button">Clear filters</button>
+```
+
+### Related
+
+- Add carrier
+
+  [Button](https://pallet.mayankjaindesign.com/components/button.html)
+
+  Use button when the action is the main one in its area.
+
+---
+
+## Button icon
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/button-icon.html
+
+A button icon has an icon and no visible text. Use it for actions that repeat on every row or sit where space is tight, such as Edit and More actions in the Carriers table.
+
+### When to use
+
+#### Actions repeated on every row
+
+Edit carrier and More actions appear on every row, so icons keep the table calm. Each one shows its name in a tooltip on hover and focus.
+
+#### When the icon could be misread, add words
+
+An upload arrow could mean import or attach. Import CSV says exactly what happens, so it gets a text button.
+
+#### Switching between views uses a button group
+
+Grid, list and table are views of the same page. The icon version of button group keeps the chosen view visible, which a single button icon can't do.
+
+### Anatomy
+
+1. The container is square, with the same padding on every side.
+2. The icon is 20px. Pick one people already know, such as edit or more.
+3. The focus ring appears when someone reaches the button with the keyboard.
+
+### States
+
+#### Types and states
+
+Every type has default, hover, pressed, focus and disabled states. Hover darkens filled and adds a light grey background behind outlined and transparent. Pressed darkens filled again and makes that grey background darker.
+
+### Variants and properties
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Filled is rare and suits a single main action in a tight space. Use outlined in toolbars and transparent in table rows and headers. | `.pallet-button-icon--filled`, `--outlined` or `--transparent` |
+| State | State can be default, hover, pressed, focus or disabled. | Hover, pressed and focus come from the browser. Use `aria-disabled="true"` for disabled. |
+| Swap icon | This picks the icon. | The icon name inside the `.pallet-icon` span. |
+
+### Content
+
+#### The tooltip carries the words
+
+There is no visible label, so the tooltip names the action, such as Edit carrier or More actions. The same words become its accessible name.
+
+### Accessibility
+
+#### Name and size
+
+This button icon has the focus and a hidden name, Edit carrier.
+
+Screen reader
+:   There is no visible label, so add one with `aria-label`. People then hear "Edit carrier, button".
+
+Keyboard
+:   Press `Tab` to reach it, then `Enter` or `Space` to run it.
+
+Size
+:   The icon is 20px, but the area you can click or tap is 36px.
+
+### Tokens
+
+| Type and state | Fill | Border | Icon |
+| --- | --- | --- | --- |
+| filled | surface/action `--pallet-surface-action` | border/action `--pallet-border-action` | icons/on-action `--pallet-icons-on-action` |
+| filled hover | surface/action-hover `--pallet-surface-action-hover` | border/action-hover `--pallet-border-action-hover` | icons/on-action `--pallet-icons-on-action` |
+| filled pressed | surface/action-pressed `--pallet-surface-action-pressed` | border/action-pressed `--pallet-border-action-pressed` | icons/on-action `--pallet-icons-on-action` |
+| outlined | surface/default `--pallet-surface-default` | border/default `--pallet-border-default` | icons/default `--pallet-icons-default` |
+| outlined hover | surface/hover-subtle `--pallet-surface-hover-subtle` | border/default `--pallet-border-default` | icons/default `--pallet-icons-default` |
+| outlined pressed | surface/hover-strong `--pallet-surface-hover-strong` | border/default `--pallet-border-default` | icons/default `--pallet-icons-default` |
+| transparent | None | None | icons/default `--pallet-icons-default` |
+| transparent hover | surface/hover-subtle `--pallet-surface-hover-subtle` | None | icons/default `--pallet-icons-default` |
+| transparent pressed | surface/hover-strong `--pallet-surface-hover-strong` | None | icons/default `--pallet-icons-default` |
+| disabled | surface/disabled `--pallet-surface-disabled` | border/disabled `--pallet-border-disabled` | icons/disabled `--pallet-icons-disabled` |
+| focus ring | None | border/focus `--pallet-border-focus` | Same as the type |
+
+Padding is spacing/sm on every side, corners are radius/lg and the border is border-weight/md.
+
+### Use it in code
+
+```html
+<button type="button" class="pallet-button-icon pallet-button-icon--transparent"
+        aria-label="Edit carrier" title="Edit carrier">
+  <span class="pallet-icon" aria-hidden="true">edit</span>
+</button>
+```
+
+### Related
+
+- Download CSV
+
+  [Button](https://pallet.mayankjaindesign.com/components/button.html)
+
+  Use button when a text label is clearer than an icon.
+- CardsTable
+
+  [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
+
+  Use button group to switch between two or more views.
+
+---
+
+## Button group
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/button-group.html
+
+A button group is a row of two to four options that changes how a page shows its data. On Sites and warehouses, people pick Cards or Table. Both show the same sites, just laid out differently.
+
+### When to use
+
+#### Showing the same data in a different way
+
+People can see sites as cards or as a table. The page changes as soon as they click, so there is no Save button.
+
+#### Icon version
+
+Use the icon version when space is tight and the icons are easy to recognise, such as grid, list and table. Each option still needs a tooltip, so people know what the icon means.
+
+#### When to use something else
+
+Use a button group only when the options show the same data in a different way. If the choice does anything else, use one of these instead.
+
+### Anatomy
+
+1. The track is the grey background that holds all the options.
+2. The selected option is white with a thin border, so it looks raised above the track.
+3. The unselected option has no background of its own and a softer text colour.
+4. The icon is optional.
+5. The label is the word on the option.
+
+### States
+
+#### Option states
+
+Each option can be selected or unselected, and both can show hover, focus and disabled states. Hover gives the selected option a darker border. Focus shows a blue ring when someone moves through the options with the keyboard.
+
+### Variants and properties
+
+#### Icons only
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Type sets whether an option is selected or unselected. | The `checked` attribute on the radio input. |
+| State | State can be default, hover, focus or disabled. | Hover and focus come from the browser. Use `disabled` on the input for disabled. |
+| Label | Label sets the word on the option. | The text inside the option. |
+| Icon | This shows or hides the icon, and picks which one. | Add or remove a `.pallet-icon` span. |
+
+In Figma you change these properties on each option, not on the group. The text version holds two options and the icon version holds three.
+
+### Content
+
+#### Labels
+
+Use short names of one to three words, such as Cards and Table. Keep every option the same kind of word, so the choice is easy to read.
+
+### Accessibility
+
+#### One choice from a set
+
+The selected option has the focus ring.
+
+Keyboard
+:   Press `Tab` to reach the selected option. Use the arrow keys to move between options, then `Space` or `Enter` to pick one. Moving alone doesn't change the view.
+
+Screen reader
+:   People hear the option, where it sits and whether it is chosen, such as "Table, 2 of 2, selected".
+
+Build it with
+:   Use radio buttons inside a `<fieldset>` with a hidden group name, and load `button-group.js`.
+
+### Tokens
+
+| Part and state | Fill | Border | Text and icon |
+| --- | --- | --- | --- |
+| track | surface/muted `--pallet-surface-muted` | None | None |
+| selected | surface/default `--pallet-surface-default` | border/default `--pallet-border-default` | text/default `--pallet-text-default` |
+| selected hover | surface/default `--pallet-surface-default` | border/strong `--pallet-border-strong` | text/default `--pallet-text-default` |
+| unselected | surface/muted `--pallet-surface-muted` | None | text/body `--pallet-text-body` |
+| unselected hover | surface/hover-strong `--pallet-surface-hover-strong` | None | text/body `--pallet-text-body` |
+| disabled | surface/disabled `--pallet-surface-disabled` | border/disabled `--pallet-border-disabled` | text/disabled `--pallet-text-disabled` |
+| focus ring | None | border/focus `--pallet-border-focus` | Same as the option |
+
+Each option is at least size/control-sm tall. It has spacing/xs above and below, spacing/2xl on each side and radius/lg corners. The track has spacing/xs padding and radius/xl corners. Options sit spacing/xs apart, and icon options sit spacing/2xs apart.
+
+### Use it in code
+
+Add `button-group.js` once per page, so the arrow keys move the focus without selecting.
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/button-group.js" defer></script>
+
+<fieldset class="pallet-button-group">
+  <legend class="pallet-visually-hidden">View</legend>
+  <label class="pallet-button-group__option">
+    <input type="radio" name="view" value="cards" checked>
+    <span class="pallet-icon" aria-hidden="true">grid_view</span>
+    <span>Cards</span>
+  </label>
+  <label class="pallet-button-group__option">
+    <input type="radio" name="view" value="table">
+    <span class="pallet-icon" aria-hidden="true">table_rows</span>
+    <span>Table</span>
+  </label>
+</fieldset>
+```
+
+### Related
+
+- All8Active5
+
+  [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
+
+  Use tabs when each option shows different content.
+- Own warehouse3PL partner
+
+  [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
+
+  Use radio buttons for a choice that is saved with a form.
+- Accept new orders
+
+  [Switch](https://pallet.mayankjaindesign.com/components/switch.html)
+
+  Use a switch to turn a setting on or off straight away.
+- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)
+
+  Use button icon for a single action.
+
+---
+
+## Input field
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/input-field.html
+
+An input field lets people type a short value, such as a site name, a work email or a pincode. It is a label, a field and the text under it, built to be used together.
+
+### When to use
+
+#### Single-line values
+
+Use an input field for values that fit on one line, such as a site name, a work email, a pincode or a site code.
+
+#### A field on its own
+
+In a toolbar, a search box or a filter can be a field without a label, like the search on the Waybill Carriers screen. It still needs a name for screen readers, so set one with `aria-label`, such as Search carriers. Everywhere else, use the full input field.
+
+#### When to use something else
+
+Use a text area for values longer than one line, and a dropdown when people pick from a list you already know.
+
+### Anatomy
+
+1. The label names the value. Its words come from Label text, and the required type adds a red asterisk before it.
+2. The help icon is optional and sits after the label. Show icon turns it on.
+3. The field is the box people type in. It is at least 40px tall and can have an icon on either side.
+4. The placeholder text shows an example while the field is empty. It comes from Placeholder text on the field.
+5. The error message sits right under the field, with the filled error icon. Show error turns it on, and Error message sets its words.
+6. The hint text sits under the error message, or right under the field when there is no error. Show Hint text turns it on.
+
+### States
+
+#### Field states
+
+A field can be unfilled, filled or in error, and each of these has default, hover, active, focus and disabled states. Active has a darker border than hover. In a browser, pressing on a field gives it focus at the same moment, so people see the blue focus border and not the active one.
+
+### Where the menu opens
+
+#### A dropdown near the bottom edge
+
+- The menu opens under the field when there is room for all of it.
+- When the menu would run past the bottom of the window, or of a box that clips its content such as a table, it opens above the field instead.
+- Either way, the menu sits 4px from the field and keeps the same width.
+- Try it by opening the dropdown in this example, which sits at the bottom of a short box.
+
+### Variants and properties
+
+#### Without a label
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Type can be default, email or password. Email brings up the email keyboard on phones. Password hides the characters and adds a show and hide toggle. | The `type` attribute on the input. |
+| Show label | This shows or hides the label. Hide it only for a field on its own, such as a toolbar search. | Leave out the `<label>` and add `aria-label` to the input. |
+| Label text | This sets the words of the label. It sits on the label inside the input field, and shows on the input field in Figma. | The text inside the `<label>`. |
+| Placeholder text | This sets the example shown in the empty field. It sits on the field inside the input field. When the field type is filled, the same text shows as the typed value. | The `placeholder` attribute on the input, or `value` for a filled field. |
+| Show error and Error message | These show the error message and set its text. | Add the `.pallet-input-field__error` paragraph and `aria-invalid="true"` on the input. |
+| Show Hint text and Hint text | These show the helper text and set its words. | Add or remove the `.pallet-input-field__hint` paragraph. |
+| Field type and state | On the field inside, Type can be unfilled, filled or error, and State can be default, hover, active, focus or disabled. | These come from the input itself. Unfilled and filled follow the value, and error follows `aria-invalid`. |
+| Label type | On the label inside, Type can be default or required. Show icon adds the help icon. | Add `pallet-label--required` to the label for the red asterisk. |
+
+Label and Field are parts of the input field in Figma. Use the input field in screens, and use the field on its own only for a toolbar search or filter.
+
+### Content
+
+#### Labels
+
+Write labels in sentence case, in two or three words, with no colon at the end. Keep the label visible above the field at all times.
+
+#### Required fields
+
+Mark each required field with the red asterisk before its label. In code, also add `aria-required="true"`, so screen readers say the field is required.
+
+#### Placeholders
+
+- Every field shows a placeholder with an example value, such as 560034 or name@company.com.
+- A search field is the exception. Its placeholder says what people can search by, such as Search by carrier or account ID.
+- The placeholder never repeats the label, and it never holds a rule people need, because it disappears as soon as they type. Put rules in the helper text.
+
+#### Helper text and errors
+
+- Use helper text to say the rule up front, such as Must be 4 characters.
+- Use error text to say what to fix, such as Enter 4 characters, such as GGN1.
+- Show the error right under the field, with the error icon and a red border, and move the helper text below it.
+- Keep both, because neither one replaces the other. Never show the error only in a tooltip.
+
+#### When to show an error
+
+Show an error only after someone has used the field. In a short form of two or three fields, check each field when the person leaves it. In a longer form, check everything when the person clicks the main button, then move focus to the first error. Always keep what they typed.
+
+#### Passwords
+
+A password field hides the characters and has a show and hide toggle. Its helper text lists every rule before people start typing.
+
+### Accessibility
+
+#### Error with helper text
+
+This field has an error, so its border is red and the error message sits above the helper text.
+
+Label
+:   Connect the label to the input with `for` and `id`. Clicking the label then moves focus to the field, and screen readers read the label.
+
+Errors
+:   Set `aria-invalid="true"` on the input, and link the error and helper text with `aria-describedby`. People then hear the label, the value, the error and the hint.
+
+Required
+:   Add `aria-required="true"`. The red asterisk is only for people who can see it.
+
+Keyboard
+:   Press `Tab` to move into the field. In a password field, the show and hide toggle is the next stop.
+
+### Tokens
+
+| Part and state | Fill | Border | Text and icon |
+| --- | --- | --- | --- |
+| field | surface/default `--pallet-surface-default` | border/default `--pallet-border-default` | text/default, or text/placeholder when empty |
+| field hover | surface/default `--pallet-surface-default` | border/strong `--pallet-border-strong` | Same as default |
+| field active | surface/default `--pallet-surface-default` | border/inverse `--pallet-border-inverse` | Same as default |
+| field focus | surface/default `--pallet-surface-default` | border/action, at border-weight/md | Same as default |
+| field error | surface/default `--pallet-surface-default` | border/error `--pallet-border-error` | text/error `--pallet-text-error` |
+| field error hover | surface/default `--pallet-surface-default` | border/error-strong `--pallet-border-error-strong` | text/error-strong `--pallet-text-error-strong` |
+| field error active | surface/default `--pallet-surface-default` | border/error-stronger `--pallet-border-error-stronger` | text/error-strong `--pallet-text-error-strong` |
+| field disabled | surface/disabled `--pallet-surface-disabled` | border/disabled `--pallet-border-disabled` | text/placeholder `--pallet-text-placeholder` |
+| label | None | None | text/default, with the required marker in icons/error |
+| error message | None | None | text/error and icons/error |
+| helper text | None | None | text/body `--pallet-text-body` |
+
+The field is at least size/control-md tall, with spacing/sm padding and radius/md corners. The label, field, error message and helper text sit spacing/md apart. The label uses label-medium, and the value, error message and helper text use label-regular.
+
+### Use it in code
+
+```html
+<div class="pallet-input-field">
+  <label class="pallet-label pallet-label--required" for="pincode">Pincode</label>
+  <div class="pallet-field">
+    <input type="text" id="pincode" inputmode="numeric" placeholder="560034"
+           aria-required="true" aria-invalid="true" aria-describedby="pincode-error pincode-hint">
+  </div>
+  <p class="pallet-input-field__error" id="pincode-error">
+    <span class="pallet-icon" aria-hidden="true">error</span>
+    <span>Enter a 6-digit pincode.</span>
+  </p>
+  <p class="pallet-input-field__hint" id="pincode-hint">Pickup site</p>
+</div>
+
+<!-- A field on its own, such as a toolbar search -->
+<div class="pallet-field">
+  <span class="pallet-icon" aria-hidden="true">search</span>
+  <input type="search" aria-label="Search carriers" placeholder="Search by carrier or account ID">
+</div>
+```
+
+### Related
+
+- [Text area](https://pallet.mayankjaindesign.com/components/text-area.html)
+
+  Use text area for values that run to more than one line.
+- Bhiwandi FC-2Gurugram FC-1Hosur FC-3Kolkata FC-4Sriperumbudur FC
+
+  [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
+
+  Use dropdown when people pick one value from five or more options.
+
+---
+
+## Text area
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/text-area.html
+
+A text area lets people write a value that runs to several lines, such as pickup instructions or a full address.
+
+### When to use
+
+#### Notes and addresses
+
+Use a text area for notes and addresses. It starts at four lines and people can drag it taller.
+
+#### When to use an input field instead
+
+If the value always fits on one line, such as a pincode or a site name, use an input field.
+
+### Anatomy
+
+1. The label names the value, as in an input field.
+2. The hint text sits under the label, not under the field, so it never clashes with the counter or an error message. Show Hint copy turns it on.
+3. The field holds several lines of text and can be dragged taller.
+4. The counter sits under the field on the right. It shows the characters used against the limit, and Show Character Limit turns it on.
+
+### States
+
+#### Field states
+
+A text area has the same states as the field in an input field: unfilled, filled and error, each with default, hover, active, focus and disabled.
+
+### Variants and properties
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Show hint and Hint copy | These show the helper text and set its words. | Add or remove the `.pallet-input-field__hint` paragraph. |
+| Show character limit | This shows the counter, such as 0/100. | Add `maxlength` to the textarea and a `.pallet-input-field__count` paragraph. |
+| Type and state | The field inside can be unfilled, filled or error, with the same five states as the input field. | These come from the textarea, and error follows `aria-invalid`. |
+
+### Content
+
+#### Character limits
+
+- Show a counter only when there is a limit. It shows the characters used against the limit, such as 57/200.
+- At the limit, the text area stops taking new characters and the counter turns red.
+- An error message under the field says the limit is reached, so people know why typing stopped.
+- The hint stays under the label, so it never clashes with the counter or the error.
+
+#### Placeholders
+
+As with input fields, show an example in the placeholder, and keep rules in the helper text.
+
+### Accessibility
+
+Label
+:   Connect the label to the textarea with `for` and `id`.
+
+Counter
+:   Link the counter with `aria-describedby`. Announce it when people get close to the limit, not on every key.
+
+Keyboard
+:   `Tab` moves into the text area. `Enter` starts a new line, so it never sends the form.
+
+### Tokens
+
+| Part and state | Fill | Border | Text and icon |
+| --- | --- | --- | --- |
+| field | surface/default `--pallet-surface-default` | border/default `--pallet-border-default` | text/default, or text/placeholder when empty |
+| field hover | surface/default `--pallet-surface-default` | border/strong `--pallet-border-strong` | Same as default |
+| field active | surface/default `--pallet-surface-default` | border/inverse `--pallet-border-inverse` | Same as default |
+| field focus | surface/default `--pallet-surface-default` | border/action, at border-weight/md | Same as default |
+| field error | surface/default `--pallet-surface-default` | border/error `--pallet-border-error` | text/error `--pallet-text-error` |
+| field error hover | surface/default `--pallet-surface-default` | border/error-strong `--pallet-border-error-strong` | text/error-strong `--pallet-text-error-strong` |
+| field error active | surface/default `--pallet-surface-default` | border/error-stronger `--pallet-border-error-stronger` | text/error-strong `--pallet-text-error-strong` |
+| field disabled | surface/disabled `--pallet-surface-disabled` | border/disabled `--pallet-border-disabled` | text/placeholder `--pallet-text-placeholder` |
+| counter | None | None | text/body, or text/error at the limit |
+
+The text area uses the same padding, corners and gaps as the input field, and starts four lines tall. Its text uses body, the helper text uses label-regular and the counter uses body-small.
+
+### Use it in code
+
+```html
+<div class="pallet-input-field">
+  <label class="pallet-label" for="pickup-note">Pickup note</label>
+  <p class="pallet-input-field__hint" id="pickup-note-hint">Drivers see this note on their app.</p>
+  <div class="pallet-field pallet-field--multiline">
+    <textarea id="pickup-note" rows="4" maxlength="200" placeholder="Gate 2, next to the weighbridge"
+              aria-describedby="pickup-note-hint pickup-note-count"></textarea>
+  </div>
+  <div class="pallet-input-field__foot">
+    <!-- An error message goes here, before the counter, when there is one -->
+    <p class="pallet-input-field__count" id="pickup-note-count">0/200</p>
+  </div>
+</div>
+```
+
+### Related
+
+- [Input field](https://pallet.mayankjaindesign.com/components/input-field.html)
+
+  Use input field for values that fit on one line.
+
+---
+
+## Dropdown
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/dropdown.html
+
+A dropdown lets people pick one value from a list, such as an origin site or a service type. When it opens, the options appear in a menu.
+
+### When to use
+
+#### Five or more options
+
+Use a dropdown when people pick one value from five or more options. Acme Retail has five sites, so Origin site is a dropdown.
+
+#### Four options or fewer
+
+With four options or fewer, use radio buttons, so people can see every option without opening anything. Service type has three options, so it uses radios.
+
+#### Long lists and several values
+
+For a very long list, or one that comes from data such as pincodes, use the search menu, which adds a search field at the top. To let people pick several values, such as the carriers for a site, use the multiselect menu, which puts a checkbox on each option.
+
+### Anatomy
+
+1. The label names the value, as in an input field.
+2. The field shows the chosen value, or a prompt when nothing is chosen yet. While the menu is open, the field has the blue focus border and the arrow points up.
+3. The menu lists the options. It opens under the field, or above it when there isn't room below, and scrolls when the list is long.
+4. The chosen option has blue text in label-medium. It gets a light blue background only on hover.
+
+### States
+
+#### Menu item states
+
+Each menu item has default, hover, focus and disabled states, and can be selected or not. Focus shows a blue border on the item people reach with the arrow keys. The closed field has the same states as an input field.
+
+### Where the menu opens
+
+#### A dropdown near the bottom edge
+
+- The menu opens under the field when there is room for all of it.
+- When the menu would run past the bottom of the window, or of a box that clips its content such as a table, it opens above the field instead.
+- Either way, the menu sits 4px from the field and keeps the same width.
+- Try it by opening the dropdown in this example, which sits at the bottom of a short box.
+
+### Variants and properties
+
+#### Without a label
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Type can be close or open. When open, the field inside uses its focus state and the arrow changes from keyboard\_arrow\_down to keyboard\_arrow\_up. | `dropdown.js` opens and closes the menu, sets `aria-expanded` and swaps the arrow. |
+| With label | This shows or hides the label. Hide it only for a dropdown on its own, such as a filter in a toolbar. | Leave out the `<label>` and add `aria-label` to the select. |
+| Menu type | Type can be default, search or multiselect. Search adds a search field at the top, and multiselect adds a checkbox to each option. | Add `pallet-menu--search` with a field at the top, or a `.pallet-checkbox` inside each `.pallet-menu__item--check`. |
+| Menu item right icon | Show icon right adds an icon after the label, such as a chevron for an item that opens more options. | Add a `.pallet-icon` span after the label. |
+| Menu item type and state | Each item can be selected or unselected, with default, hover, focus or disabled states. | In a native select these come from the browser. For a custom menu, use `aria-selected` and `aria-disabled`. |
+
+### Content
+
+#### Prompt
+
+When nothing is chosen yet, the field shows a prompt that says what to do, such as Choose a service type.
+
+#### Order of options
+
+List options in alphabetical order, unless another order means something, such as Surface, Express and Same day from slowest to fastest.
+
+#### Menus for actions
+
+- Use the same menu for actions, such as the more button on a table row.
+- Write each action as a verb, such as Edit site.
+- Put destructive actions, such as Delete site, at the bottom with a divider above them.
+- Show destructive actions in red with a delete icon, so people notice them before they click.
+- Ask for confirmation before anything is deleted. The confirmation message names what will go, such as Delete Gurugram FC-1?, and has a red Delete button and a Cancel button.
+
+### Accessibility
+
+Keyboard
+:   Press `Tab` to reach the dropdown. `Enter`, `Space` or the down arrow opens it, the arrow keys move through options and give the one in focus a blue border, and typing a letter jumps to a match. `Enter` picks the option, and `Escape` closes the menu and returns focus to the field.
+
+Screen reader
+:   People hear the label, the chosen value and how many options there are, such as "Origin site, Gurugram FC-1, 2 of 5".
+
+Build it with
+:   Put a native `<select>` inside `.pallet-dropdown` and load `dropdown.js`. The script draws Pallet's field and menu as a combobox with a listbox, and keeps the select in sync so forms still get the value. Without the script, the browser's own menu shows instead.
+
+Disabled items
+:   Disabled options are skipped by the arrow keys but still read out, so people know they exist.
+
+Search menu
+:   Typing in the search field filters the options. The down arrow moves from the search field into the options.
+
+Multiselect
+:   `Space` checks or unchecks the option in focus, and the menu stays open until `Escape`. Build it as a listbox with `aria-multiselectable="true"`, because a native select can't show checkboxes.
+
+### Tokens
+
+| Part and state | Fill | Border | Text and icon |
+| --- | --- | --- | --- |
+| field | Same as input field | Same as input field | text/default, or text/placeholder for the prompt |
+| field while open | surface/default `--pallet-surface-default` | border/action, at border-weight/md | Same as the field |
+| menu | surface/default `--pallet-surface-default` | border/default `--pallet-border-default` | None |
+| item | surface/default `--pallet-surface-default` | None | text/default `--pallet-text-default` |
+| item hover | surface/hover-subtle `--pallet-surface-hover-subtle` | None | text/default `--pallet-text-default` |
+| item selected | surface/default `--pallet-surface-default` | None | text/action `--pallet-text-action` |
+| item selected hover | surface/selected-strong `--pallet-surface-selected-strong` | None | text/action-hover `--pallet-text-action-hover` |
+| item focus | Same as the item | border/action, at border-weight/md | Same as the item |
+| item disabled | surface/default `--pallet-surface-default` | None | text/disabled `--pallet-text-disabled` |
+
+The menu has spacing/xs padding and radius/md corners. Each item is size/control-md tall, with spacing/sm padding on every side, spacing/sm between its parts and radius/lg corners. Items use label-regular, and a selected item uses label-medium unless it is disabled.
+
+### Use it in code
+
+Add `dropdown.js` once per page. It turns every `.pallet-dropdown` into Pallet's field and menu.
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/dropdown.js" defer></script>
+
+<div class="pallet-input-field">
+  <label class="pallet-label" for="origin-site">Origin site</label>
+  <div class="pallet-dropdown">
+  <div class="pallet-field">
+    <select id="origin-site">
+      <option value="" disabled selected>Choose a site</option>
+      <option>Bhiwandi FC-2</option>
+      <option>Gurugram FC-1</option>
+      <option>Hosur FC-3</option>
+      <option>Kolkata FC-4</option>
+      <option>Sriperumbudur FC</option>
+    </select>
+    <span class="pallet-icon" aria-hidden="true">keyboard_arrow_down</span>
+  </div>
+  </div>
+</div>
+```
+
+### Related
+
+- SurfaceExpressSame day
+
+  [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
+
+  Use radio buttons for four options or fewer.
+- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)
+
+  Use button icon with a menu for actions on a table row.
+
+---
+
+## Checkbox
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/checkbox.html
+
+A checkbox lets people choose any number of options that don't rule each other out, such as the carriers that serve a site.
+
+### When to use
+
+#### Several options
+
+- Use checkboxes when people can pick any number of options, including none.
+- Gurugram FC-1 can ship with several carriers at once, so each carrier is a checkbox.
+
+#### A choice that waits for Save
+
+- Use a checkbox when the choice only takes effect after people confirm, such as with a Save button.
+- For a setting that applies the moment people change it, use a switch.
+
+### Anatomy
+
+1. The group label names the set. It sits above the options in sentence case.
+2. The box is 14px square with radius/md corners. It shows a check when chosen.
+3. The option label sits to the right of the box, spacing/sm away. Clicking the label checks the box too.
+4. The hint sits under the group, as in an input field. An error message goes above it when there is one.
+
+### States
+
+#### Checkbox states
+
+- Each checkbox can be unchecked, checked or indeterminate, with default, hover, focus and disabled states.
+- Indeterminate only appears on a parent checkbox when some of its children are checked.
+
+### Variants and properties
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Type can be checked, unchecked or indeterminate. | Use `checked` on the input. Indeterminate is set from script with `input.indeterminate = true`, or by `checkbox.js` in a checkbox tree. |
+| State | State can be default, hover, focus or disabled. | Hover and focus come from the browser. Add `disabled` to the input for the disabled state. |
+| Label | checkbox-label pairs the box with a label in label-regular. | Wrap the input and a `<span>` in `<label class="pallet-checkbox">`. |
+
+### Layout
+
+#### In a row
+
+- Put a group's options in a row by default, spacing/2xl apart.
+- When a row runs out of space, the options wrap onto the next line.
+
+#### Stacked in a compact layout
+
+- Stack the options vertically when the layout is compact, such as in a drawer, a narrow column or on a phone.
+- Add `pallet-choice-group--vertical` to stack them, spacing/md apart.
+
+#### Parent and children
+
+- Use a parent checkbox when people often want every option in a set, such as all carriers.
+- Checking the parent checks every child, and unchecking it clears them all.
+- When only some children are checked, the parent shows the indeterminate state.
+- Indent the children under the parent so they line up with its label.
+
+### Content
+
+#### Labels
+
+- Keep option labels short, under three words where you can.
+- Write the group label in sentence case. Leave it out only when the surrounding component already names the set, such as a column header in a table.
+
+#### Long labels
+
+- Never cut a label off. When a label is too long for the space, it wraps under the first line.
+- The box stays lined up with the first line of the label.
+
+#### Errors and hints
+
+- A group can show an error and a hint, like an input field.
+- The error appears under the options with the filled error icon, and the hint moves below it.
+- Say what to do in the error, such as Choose at least one carrier.
+
+### Accessibility
+
+Build it with
+:   Put each input inside its `<label>`, so clicking the text checks the box. Wrap a group in `<fieldset>` with a `<legend>` for the group label.
+
+Screen reader
+:   People hear the group label, then each option with its state, such as "Carriers, group. Blue Dart, checkbox, checked".
+
+Indeterminate
+:   A parent in the indeterminate state is read as "mixed". `checkbox.js` sets this state for you.
+
+Errors and hints
+:   Link the error and the hint to the fieldset with `aria-describedby`, so they are read with the group label.
+
+### Tokens
+
+| Part and state | Fill | Border | Check and text |
+| --- | --- | --- | --- |
+| box | surface/default `--pallet-surface-default` | border/default `--pallet-border-default` | None |
+| box hover | surface/default `--pallet-surface-default` | border/strong `--pallet-border-strong` | None |
+| box checked or indeterminate | surface/action `--pallet-surface-action` | border/action `--pallet-border-action` | icons/on-action `--pallet-icons-on-action` |
+| box checked hover | surface/action-hover `--pallet-surface-action-hover` | border/action-hover `--pallet-border-action-hover` | icons/on-action `--pallet-icons-on-action` |
+| box focus | Same as the state | border/focus ring, at border-weight/md | Same as the state |
+| box disabled | surface/disabled `--pallet-surface-disabled` | border/default `--pallet-border-default` | icons/disabled `--pallet-icons-disabled` |
+| option label | None | None | text/default, or text/disabled |
+| group label | None | None | text/default `--pallet-text-default` |
+
+Option labels use label-regular. The box has radius/md corners and sits spacing/sm from its label.
+
+### Use it in code
+
+Add `checkbox.js` once per page if you use a parent checkbox. Plain checkboxes need only the CSS.
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/checkbox.js" defer></script>
+
+<fieldset class="pallet-choice-group" aria-describedby="carriers-hint">
+  <legend class="pallet-label">Carriers</legend>
+  <div class="pallet-choice-group__options">
+    <label class="pallet-checkbox"><input type="checkbox" name="carrier" value="bluedart" checked><span>Blue Dart</span></label>
+    <label class="pallet-checkbox"><input type="checkbox" name="carrier" value="delhivery"><span>Delhivery</span></label>
+  </div>
+  <p class="pallet-input-field__hint" id="carriers-hint">Orders go to the cheapest carrier you choose.</p>
+</fieldset>
+
+<div class="pallet-checkbox-tree">
+  <label class="pallet-checkbox"><input type="checkbox"><span>All carriers</span></label>
+  <div class="pallet-checkbox-tree__children">
+    <label class="pallet-checkbox"><input type="checkbox" checked><span>Blue Dart</span></label>
+    <label class="pallet-checkbox"><input type="checkbox"><span>Delhivery</span></label>
+  </div>
+</div>
+```
+
+### Related
+
+- SurfaceExpress
+
+  [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
+
+  Use radio buttons when people pick exactly one option.
+- Accept new orders
+
+  [Switch](https://pallet.mayankjaindesign.com/components/switch.html)
+
+  Use a switch for a setting that applies straight away.
+- Choose carriersBhiwandi FC-2Gurugram FC-1Hosur FC-3Kolkata FC-4Sriperumbudur FC
+
+  [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
+
+  Use a multiselect dropdown when the list of options is long.
+
+---
+
+## Radio
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/radio.html
+
+A radio button lets people pick exactly one option from a short list, such as the service type for an order.
+
+### When to use
+
+#### One choice from a few
+
+- Use radio buttons when people pick one option from four or fewer.
+- For five or more options, use a dropdown.
+
+#### Always one chosen
+
+- Always choose one option to start with, usually the one most people pick.
+- When people may need to leave the choice empty, add a None option and put it first.
+- Once a radio is chosen, people can't clear it. A None option gives them a way back.
+
+### Anatomy
+
+1. The group label names the choice. It sits above the options in sentence case.
+2. The circle is 14px across. The chosen option has a blue ring and a 6px blue dot.
+3. The option label sits to the right of the circle, spacing/sm away. Clicking the label picks the option too.
+4. The hint sits under the group, as in an input field. An error message goes above it when there is one.
+
+### States
+
+#### Radio states
+
+Each radio can be checked or unchecked, with default, hover, focus and disabled states.
+
+### Variants and properties
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Type can be checked or unchecked. | Use `checked` on one input in the group. |
+| State | State can be default, hover, focus or disabled. | Hover and focus come from the browser. Add `disabled` to the input for the disabled state. |
+| Label | radio-label pairs the circle with a label in label-regular. | Wrap the input and a `<span>` in `<label class="pallet-radio">`. |
+| Description | A second line under the label explains the option. | Use `.pallet-radio__text` with `.pallet-radio__title` and `.pallet-radio__desc`. |
+
+### Layout
+
+#### In a row
+
+- Put a group's options in a row by default, spacing/2xl apart.
+- When a row runs out of space, the options wrap onto the next line.
+
+#### Stacked in a compact layout
+
+- Stack the options vertically when the layout is compact, such as in a drawer, a narrow column or on a phone.
+- Add `pallet-choice-group--vertical` to stack them, spacing/md apart.
+
+#### With a description
+
+- Add a description when the label alone doesn't explain the difference between options.
+- Options with descriptions always stack vertically, so each description stays next to its label.
+
+### Content
+
+#### Labels
+
+- Keep option labels short and alike, so people can compare them at a glance.
+- List options in an order that means something, such as smallest to largest. Otherwise use alphabetical order.
+- Write the group label in sentence case.
+
+### Accessibility
+
+Keyboard
+:   Press `Tab` to reach the group. Focus lands on the chosen option, and the arrow keys move to the next option and choose it.
+
+Screen reader
+:   People hear the group label, the option, its state and its position, such as "Service type, Surface, radio button, checked, 1 of 3".
+
+Build it with
+:   Give every input in a group the same `name`, and wrap the group in `<fieldset>` with a `<legend>`. Put each input inside its `<label>`, so clicking the text picks the option.
+
+### Tokens
+
+| Part and state | Fill | Border | Dot and text |
+| --- | --- | --- | --- |
+| circle | surface/default `--pallet-surface-default` | border/default `--pallet-border-default` | None |
+| circle hover | surface/default `--pallet-surface-default` | border/strong `--pallet-border-strong` | None |
+| circle checked | surface/default `--pallet-surface-default` | border/action `--pallet-border-action` | surface/action dot |
+| circle checked hover | surface/default `--pallet-surface-default` | border/action-hover `--pallet-border-action-hover` | surface/action-hover dot |
+| circle focus | Same as the state | border/focus ring, at border-weight/md | Same as the state |
+| circle disabled | surface/disabled `--pallet-surface-disabled` | border/default `--pallet-border-default` | icons/disabled dot |
+| option label | None | None | text/default, or text/disabled |
+| description | None | None | text/body `--pallet-text-body` |
+
+Option labels use label-regular, and the title above a description uses label-semibold. The circle sits spacing/sm from its label.
+
+### Use it in code
+
+```html
+<fieldset class="pallet-choice-group" role="radiogroup">
+  <legend class="pallet-label">Service type</legend>
+  <div class="pallet-choice-group__options">
+    <label class="pallet-radio"><input type="radio" name="service" value="surface" checked><span>Surface</span></label>
+    <label class="pallet-radio"><input type="radio" name="service" value="express"><span>Express</span></label>
+    <label class="pallet-radio"><input type="radio" name="service" value="same-day"><span>Same day</span></label>
+  </div>
+</fieldset>
+```
+
+### Related
+
+- Blue DartDelhivery
+
+  [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html)
+
+  Use checkboxes when people can pick more than one option.
+- Bhiwandi FC-2Gurugram FC-1Hosur FC-3Kolkata FC-4Sriperumbudur FC
+
+  [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
+
+  Use a dropdown when there are five or more options.
+- GridTable
+
+  [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
+
+  Use a button group to switch between views of the same content.
+
+---
+
+## Switch
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/switch.html
+
+A switch turns a single setting on or off, such as whether a site accepts new orders.
+
+### When to use
+
+#### Settings that apply straight away
+
+- Use a switch for a setting that is either on or off.
+- Apply the change the moment people flip the switch, without a Save button, wherever you can.
+- A switch can also sit in a form with a Save button, such as Accept new orders in the Add site drawer. Then the change applies when people save.
+
+### Anatomy
+
+1. The track is 42 by 22 with fully rounded ends. It turns light blue when the switch is on.
+2. The knob is 14px across. It slides to the right and turns blue when the switch is on.
+3. The label sits to the right of the track, spacing/sm away. Clicking the label flips the switch too.
+
+### States
+
+#### Filled switch states
+
+Each switch can be on or off, with default, hover, focus and disabled states.
+
+#### Outlined switch states
+
+The outlined switch has the same states, with a white track and a border.
+
+### Variants and properties
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Version | Version can be filled or outlined. Filled is the default. | Add `pallet-switch--outlined` for the outlined version. |
+| Type | Type can be selected (on) or unselected (off). | Use `checked` on the input. |
+| State | State can be default, hover, focus or disabled. | Hover and focus come from the browser. Add `disabled` to the input for the disabled state. |
+| Label | switch-label pairs the switch with a label in label-regular. | Wrap the input, the track and a `<span>` in `<label class="pallet-switch">`. |
+
+### Filled or outlined
+
+#### Filled and outlined
+
+- Use the filled switch on white, such as a settings page or a form.
+- Use the outlined switch on a grey or tinted surface, such as a table row or a grey panel. A filled track blends into those backgrounds.
+- Use one version within a page section, so switches next to each other look the same.
+
+### Content
+
+#### Label
+
+- Write the label as the setting, such as Accept new orders.
+- Keep the label the same whether the switch is on or off. The switch itself shows the state.
+
+#### State text
+
+- When the switch has its own label above it, as in a form, you can add On or Off beside it.
+- Keep state text to three words at most, such as On and Off, or Shown and Hidden.
+
+#### Disabled
+
+- When a switch is disabled, say why in a line under it, so people know what to do.
+- Leave the switch out instead when people can never turn it on.
+
+### Accessibility
+
+Build it with
+:   Use a checkbox input with `role="switch"`, inside a `<label>`. The label and the switch can both be clicked.
+
+Keyboard
+:   Press `Tab` to reach the switch and `Space` to flip it.
+
+Screen reader
+:   People hear the label and the state, such as "Accept new orders, switch, on".
+
+Disabled
+:   Link the reason under a disabled switch with `aria-describedby`, so it is read with the label.
+
+### Tokens
+
+| Part and state | Track fill | Track border | Knob |
+| --- | --- | --- | --- |
+| filled off | surface/muted `--pallet-surface-muted` | None | surface/strong `--pallet-surface-strong` |
+| filled off hover | surface/hover-strong `--pallet-surface-hover-strong` | None | surface/strong `--pallet-surface-strong` |
+| filled on | surface/selected-strong `--pallet-surface-selected-strong` | None | surface/action `--pallet-surface-action` |
+| filled on hover | surface/selected-strong `--pallet-surface-selected-strong` | None | surface/action-hover `--pallet-surface-action-hover` |
+| filled disabled | surface/muted `--pallet-surface-muted` | None | surface/hover-strong `--pallet-surface-hover-strong` |
+| outlined off | surface/default `--pallet-surface-default` | border/default `--pallet-border-default` | surface/strong `--pallet-surface-strong` |
+| outlined off hover | surface/default `--pallet-surface-default` | border/strong `--pallet-border-strong` | surface/strong `--pallet-surface-strong` |
+| outlined on | surface/default `--pallet-surface-default` | border/action `--pallet-border-action` | surface/action `--pallet-surface-action` |
+| outlined on hover | surface/default `--pallet-surface-default` | border/action-hover `--pallet-border-action-hover` | surface/action-hover `--pallet-surface-action-hover` |
+| outlined disabled | surface/disabled `--pallet-surface-disabled` | border/default `--pallet-border-default` | surface/hover-strong `--pallet-surface-hover-strong` |
+| focus | Same as the state | border/focus ring, at border-weight/md | Same as the state |
+
+The track has spacing/xs padding and radius/full corners. The label uses label-regular and sits spacing/sm from the track. State text uses text/body.
+
+### Use it in code
+
+```html
+<label class="pallet-switch">
+  <input type="checkbox" role="switch" checked>
+  <span class="pallet-switch__track" aria-hidden="true"></span>
+  <span>Accept new orders</span>
+</label>
+
+<label class="pallet-switch pallet-switch--outlined">
+  <input type="checkbox" role="switch">
+  <span class="pallet-switch__track" aria-hidden="true"></span>
+  <span>Allow cash on delivery</span>
+</label>
+
+<div class="pallet-switch-field">
+  <label class="pallet-switch">
+    <input type="checkbox" role="switch" disabled aria-describedby="orders-reason">
+    <span class="pallet-switch__track" aria-hidden="true"></span>
+    <span>Accept new orders</span>
+  </label>
+  <p class="pallet-input-field__hint" id="orders-reason">Add a carrier to this site before it can accept orders.</p>
+</div>
+```
+
+### Related
+
+- Email the rate card
+
+  [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html)
+
+  Use a checkbox for a choice that waits for a Save button.
+- SurfaceExpress
+
+  [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
+
+  Use radio buttons when a setting has more than two options.
+- GridTable
+
+  [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
+
+  Use a button group to switch between views of the same content.
+
+---
+
+## Side nav
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/side-nav.html
+
+The side nav lists the main sections of Waybill and shows which one people are in. It runs down the left of every page.
+
+### When to use
+
+#### Main sections
+
+- Use a side nav when a product has more than five sections, or when people switch between sections often.
+- Waybill has six sections, and people move between Carriers and Serviceability many times a day, so it uses a side nav.
+- Show the side nav on every page, so people always know where they are.
+
+### Anatomy
+
+1. The logo shows the Waybill mark, the product name and the account. The arrow opens a menu to switch accounts.
+2. Nav items link to the main sections. The section people are in has a light blue background and blue text.
+3. Settings and help sit at the bottom, apart from the main sections.
+4. The avatar shows who is signed in and their role.
+
+### States
+
+#### Nav item states
+
+Each nav item has default, hover and focus states, and can be selected or not.
+
+### Variants and properties
+
+#### Expanded and compact
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Type can be expanded or compact. Compact shows only icons, with a menu button at the top that opens the full nav. Use it on tablets. | Add `pallet-side-nav--compact`. Each label stays in the page for screen readers. |
+| Nav item type and state | Each nav item can be selected or unselected, with default, hover and focus states. | Add `aria-current="page"` to the link for the section people are in. |
+| Nav item icon | Swap icon changes the icon. Show icon hides it. | Put a `.pallet-icon` span before the label. |
+| Logo | Show Waybill text, Show sub account and Show chevron turn the parts of the logo on or off. | Use `.pallet-workspace` with the mark, name and account. |
+
+### Accessibility
+
+Build it with
+:   Wrap the side nav in `<nav aria-label="Main">`, with each section as a link in a list.
+
+Current section
+:   Add `aria-current="page"` to the link for the section people are in, so screen readers say "current page".
+
+Keyboard
+:   Press `Tab` to move through the nav items and `Enter` to open one.
+
+Compact
+:   Icons in the compact nav keep their labels for screen readers, and show them as tooltips.
+
+### Tokens
+
+| Part and state | Fill | Border | Text and icon |
+| --- | --- | --- | --- |
+| side nav | surface/default `--pallet-surface-default` | border/default on the right | None |
+| nav item | surface/default `--pallet-surface-default` | None | text/default and icons/default |
+| nav item hover | surface/hover-subtle `--pallet-surface-hover-subtle` | None | text/default and icons/default |
+| nav item selected | surface/selected-strong `--pallet-surface-selected-strong` | None | text/action and icons/action |
+| nav item selected hover | surface/selected-strong `--pallet-surface-selected-strong` | None | text/action-hover and icons/action-hover |
+| nav item focus | Same as the state | border/focus ring, at border-weight/md | Same as the state |
+| logo name and account | None | None | text/default and text/body |
+
+The side nav is 250px wide, or 60px when compact, with spacing/xl padding above and below and spacing/md at the sides. Nav items are 36px tall, with spacing/sm padding, radius/lg corners and label-semibold text, spacing/xs apart.
+
+### Use it in code
+
+```html
+<nav class="pallet-side-nav" aria-label="Main">
+  <div class="pallet-workspace">
+    <img src="waybill-mark.svg" alt="">
+    <div class="pallet-workspace__text">
+      <span class="pallet-workspace__name">Waybill</span>
+      <span class="pallet-workspace__org">Acme Retail</span>
+    </div>
+    <span class="pallet-icon" aria-hidden="true">keyboard_arrow_down</span>
+  </div>
+  <ul class="pallet-side-nav__main">
+    <li><a class="pallet-nav-item" href="/home"><span class="pallet-icon" aria-hidden="true">home</span><span>Home</span></a></li>
+    <li><a class="pallet-nav-item" href="/carriers" aria-current="page"><span class="pallet-icon" aria-hidden="true">local_shipping</span><span>Carriers</span></a></li>
+  </ul>
+  <ul class="pallet-side-nav__bottom">
+    <li><a class="pallet-nav-item" href="/settings"><span class="pallet-icon" aria-hidden="true">settings</span><span>Settings</span></a></li>
+  </ul>
+</nav>
+```
+
+### Related
+
+- 1. [Warehouses](#)
+  2. Sites
+
+  [Header](https://pallet.mayankjaindesign.com/components/header.html)
+
+  Use the header for the breadcrumb and app-wide tools.
+- All8Active5
+
+  [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
+
+  Use tabs to switch between views inside a page.
+
+---
+
+## Header
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/header.html
+
+The header runs across the top of every page. It shows where people are and holds the tools they can use from anywhere in Waybill.
+
+### When to use
+
+#### App-wide tools
+
+- Put only app-wide tools in the header, such as search, notifications, help and the account menu.
+- Keep actions for the page, such as Add carrier, in the page heading instead.
+- In Pallet, the breadcrumb sits in the header, on the left.
+
+### Anatomy
+
+1. The breadcrumb shows where people are. It fills the space on the left.
+2. Ask assistant is an outlined button that opens the assistant from any page.
+3. Notifications is an outlined button icon. More app-wide tools sit next to it.
+
+### Variants and properties
+
+#### Desktop and mobile
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Device | Device can be desktop, tablet or mobile. Tablet adds the avatar on the right, and mobile shortens the breadcrumb and uses button icons only. | Change what sits in `.pallet-header` at each breakpoint. |
+
+### Accessibility
+
+Build it with
+:   Use a `<header>` element, with the breadcrumb in its own `<nav aria-label="Breadcrumb">`.
+
+Icon buttons
+:   Give every button icon in the header an `aria-label`, such as Notifications.
+
+### Tokens
+
+| Part | Fill | Border | Text and icon |
+| --- | --- | --- | --- |
+| header | surface/default `--pallet-surface-default` | border/default at the bottom | None |
+
+The header has spacing/md padding above and below and spacing/2xl at the sides, with spacing/lg between its parts. Buttons inside it are outlined.
+
+### Use it in code
+
+```html
+<header class="pallet-header">
+  <nav aria-label="Breadcrumb">
+    <ol class="pallet-breadcrumb">
+      <li><a href="/warehouses">Warehouses</a></li>
+      <li><span aria-current="page">Gurugram FC-1</span></li>
+    </ol>
+  </nav>
+  <button type="button" class="pallet-button pallet-button--outlined"><span class="pallet-icon" aria-hidden="true">try</span><span>Ask assistant</span></button>
+  <button type="button" class="pallet-button-icon pallet-button-icon--outlined" aria-label="Notifications"><span class="pallet-icon" aria-hidden="true">notifications</span></button>
+</header>
+```
+
+### Related
+
+- 1. [Warehouses](#)
+  2. Sites
+
+  [Breadcrumb](https://pallet.mayankjaindesign.com/components/breadcrumb.html)
+
+  Use the breadcrumb inside the header to show where people are.
+- [Carriers](#)
+
+  [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html)
+
+  Use the side nav to move between the main sections.
+
+---
+
+## Breadcrumb
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/breadcrumb.html
+
+A breadcrumb shows where a page sits in Waybill, from the section down to the page people are on.
+
+### When to use
+
+#### A page inside a section
+
+- Use a breadcrumb when a page sits more than one level below a main section, such as a single site inside Warehouses.
+- Leave it out on the main section pages, where the side nav already shows where people are.
+- A breadcrumb never replaces the side nav. It sits alongside it.
+
+### Anatomy
+
+1. Each level above the page is a link.
+2. A slash separates the levels, spacing/md on each side.
+3. The current page comes last, in label-semibold. It isn't a link.
+
+### States
+
+#### Breadcrumb states
+
+- Links have default, hover and focus states. On hover the link turns from text/body to text/default.
+- The current page always uses text/default in label-semibold.
+
+### Variants and properties
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Type can be unselected (a link) or selected (the current page). | Use a link for each level, and a `<span aria-current="page">` for the last one. |
+| Show separator | This shows or hides the slash after an item. | The slash is added by CSS before every item but the first. |
+
+### Accessibility
+
+Build it with
+:   Wrap the list in `<nav aria-label="Breadcrumb">` and use an ordered list. The slashes come from CSS, so screen readers skip them.
+
+Current page
+:   Mark the last item with `aria-current="page"`.
+
+### Tokens
+
+| Part and state | Text | Font |
+| --- | --- | --- |
+| link | text/body `--pallet-text-body` | label-regular |
+| link hover | text/default `--pallet-text-default` | label-regular |
+| link focus | border/focus ring, at border-weight/md | label-regular |
+| current page | text/default `--pallet-text-default` | label-semibold |
+| separator | text/body `--pallet-text-body` | label-regular |
+
+### Use it in code
+
+```html
+<nav aria-label="Breadcrumb">
+  <ol class="pallet-breadcrumb">
+    <li><a href="/warehouses">Warehouses</a></li>
+    <li><a href="/warehouses/sites">Sites</a></li>
+    <li><span aria-current="page">Gurugram FC-1</span></li>
+  </ol>
+</nav>
+```
+
+### Related
+
+- [Header](https://pallet.mayankjaindesign.com/components/header.html)
+
+  Use the header to hold the breadcrumb and app-wide tools.
+- [View rate card](#)
+
+  [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
+
+  Use link button for a single link to another page.
+
+---
+
+## Tabs
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/tabs.html
+
+Tabs switch between views inside one page, such as all carriers and the ones that need attention.
+
+### When to use
+
+#### Views inside a page
+
+- Use tabs to switch between views of related content on the same page.
+- Never use tabs to move to another page. Use the side nav or a link for that.
+
+### Anatomy
+
+1. The label says what people will see, in label-medium.
+2. The optional badge counter shows how many items are in that view.
+3. The selected tab has a 2px blue line under it.
+4. A 1px line runs under all the tabs.
+
+### States
+
+#### Tab states
+
+Each tab has default, hover, focus and disabled states, and can be selected or not.
+
+### Variants and properties
+
+#### Label, badge and icon
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type and state | Type can be selected or unselected, with default, hover, focus and disabled states. | Use `aria-selected` on each `role="tab"` button. Add `disabled` for the disabled state. |
+| Show badge | This shows a badge counter after the label. | Add a `.pallet-badge-counter` span. |
+| Show icon and Swap icon | These add an icon before the label and change it. | Add a `.pallet-icon` span before the label. |
+
+### Content
+
+#### Labels
+
+- Write each label in one or two words.
+- Say what view people will see, such as Rate cards, not a vague word such as More.
+
+### Accessibility
+
+Keyboard
+:   Press `Tab` to reach the selected tab. The arrow keys move to the next tab and show its view, and `Home` and `End` jump to the first and last tab. Load `tabs.js` for this.
+
+Screen reader
+:   People hear the tab, whether it is selected and its position, such as "Active, tab, 2 of 3".
+
+Build it with
+:   Use `role="tablist"` with an `aria-label`, and `role="tab"` buttons with `aria-selected`. Link each tab to its panel with `aria-controls`.
+
+### Tokens
+
+| Part and state | Line | Text |
+| --- | --- | --- |
+| tab | None | text/body `--pallet-text-body` |
+| tab hover | None | text/default `--pallet-text-default` |
+| tab selected | border/action, at border-weight/md | text/default `--pallet-text-default` |
+| tab focus | border/focus ring, at border-weight/md | Same as the state |
+| tab disabled | None | text/disabled `--pallet-text-disabled` |
+| tab list | border/default, at border-weight/sm | None |
+
+Each tab has spacing/md padding above and below, spacing/lg at the sides and spacing/sm between its parts. Labels use label-medium.
+
+### Use it in code
+
+Add `tabs.js` once per page for the arrow keys.
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tabs.js" defer></script>
+
+<div class="pallet-tabs" role="tablist" aria-label="Carrier views">
+  <button type="button" class="pallet-tab" role="tab" aria-selected="true" aria-controls="all-panel">
+    <span>All</span><span class="pallet-badge-counter">8</span>
+  </button>
+  <button type="button" class="pallet-tab" role="tab" aria-selected="false" aria-controls="active-panel" tabindex="-1">
+    <span>Active</span><span class="pallet-badge-counter">5</span>
+  </button>
+</div>
+```
+
+### Related
+
+- GridTable
+
+  [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
+
+  Use a button group to switch how the same content is shown.
+- [Carriers](#)
+
+  [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html)
+
+  Use the side nav to move to another section.
+
+---
+
+## Pagination
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/pagination.html
+
+Pagination splits a long table into pages and lets people move between them.
+
+### When to use
+
+#### Under a table
+
+- Use pagination when a table has more rows than fit on one page.
+- Put it right under the table, with no gap, so it reads as part of the table.
+
+### Anatomy
+
+1. Rows per page sets how many rows the table shows.
+2. Button icons move to the first, previous, next and last page. They are disabled when there is nowhere to go.
+3. The page field shows the current page with the page count, and people can type a page number to jump to it.
+
+### Content
+
+#### Page count
+
+- Show the current page with the page count, such as Page 3 of 145.
+- Keep the rows per page label short and clear about what it does.
+
+### Variants and properties
+
+#### First page and a later page
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Rows per page | The rows per page part holds the label and a dropdown without a label. | Use a `.pallet-pagination__group` with a span and a dropdown. |
+| Paginator | The paginator part holds the four button icons, the page field and the page count. | Use a second `.pallet-pagination__group`. Add `aria-disabled="true"` to buttons with nowhere to go. |
+
+### Accessibility
+
+Build it with
+:   Give each button icon an `aria-label`, such as Next page, and label the page field and the rows per page dropdown.
+
+Disabled buttons
+:   Use `aria-disabled="true"` on the first and previous buttons on page 1, so they stay reachable but do nothing.
+
+### Tokens
+
+| Part | Fill | Border | Text |
+| --- | --- | --- | --- |
+| pagination | surface/default `--pallet-surface-default` | border/default at the bottom | text/body `--pallet-text-body` |
+
+Pagination has spacing/md padding above and below and spacing/lg at the sides, with spacing/md between its parts. Text uses label-medium. The buttons are outlined button icons.
+
+### Use it in code
+
+```html
+<div class="pallet-pagination">
+  <div class="pallet-pagination__group">
+    <span>Rows per page</span>
+    <div class="pallet-input-field" style="width:80px"><div class="pallet-dropdown"><div class="pallet-field"><select aria-label="Rows per page"><option>10</option><option>25</option><option>50</option></select><span class="pallet-icon" aria-hidden="true">keyboard_arrow_down</span></div></div></div>
+  </div>
+  <div class="pallet-pagination__group">
+    <button type="button" class="pallet-button-icon pallet-button-icon--outlined" aria-label="Previous page" aria-disabled="true"><span class="pallet-icon" aria-hidden="true">chevron_left</span></button>
+    <span>Page</span>
+    <div class="pallet-input-field"><div class="pallet-field"><input aria-label="Page" value="1"></div></div>
+    <span>of 145</span>
+    <button type="button" class="pallet-button-icon pallet-button-icon--outlined" aria-label="Next page"><span class="pallet-icon" aria-hidden="true">chevron_right</span></button>
+  </div>
+</div>
+```
+
+### Related
+
+- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)
+
+  Use outlined button icons to move between pages.
+- Bhiwandi FC-2Gurugram FC-1Hosur FC-3Kolkata FC-4Sriperumbudur FC
+
+  [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
+
+  Use a dropdown for rows per page.
+
+---
+
+## Stepper
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/stepper.html
+
+A stepper shows the steps of a longer task and where people are in it, such as adding a new site.
+
+### When to use
+
+#### A task in a fixed order
+
+- Use a stepper for a task of three or more steps that always run in the same order.
+- Leave it out when the steps change based on people's answers, because the count would be wrong.
+
+### States
+
+#### Step states
+
+- A step can be done, current, not started, in error or disabled.
+- Done and current steps have a blue bar. The current step's label is in label-semibold.
+- An error step has a red bar and red label. Use it when a step people already passed has a problem to fix.
+- A disabled step has a grey bar and label. Use it for a step that doesn't apply, such as Carriers for a site that isn't live yet.
+
+### Variants and properties
+
+#### With and without headings
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Type can be default (not started), active (current), filled (done), error or disabled. | Add `aria-current="step"` to the current step, and `is-done`, `is-error` or `is-disabled` to the others. |
+| Show heading | This shows or hides the step label under the bar. | Leave out the text only when the step names are shown elsewhere. |
+
+### Accessibility
+
+Build it with
+:   Use an ordered list with an `aria-label` that names the task, such as Add a site.
+
+Current step
+:   Mark the current step with `aria-current="step"`, and say which step people are on in text too, such as Step 2 of 4.
+
+Errors
+:   Colour alone doesn't explain an error. Say what went wrong in the step's form, and add it to the step label for screen readers, such as Address, has an error.
+
+### Tokens
+
+| Part and state | Bar | Label |
+| --- | --- | --- |
+| not started | border/default `--pallet-border-default` | text/body, label-regular |
+| current | surface/action `--pallet-surface-action` | text/default, label-semibold |
+| done | surface/action `--pallet-surface-action` | text/default, label-regular |
+| error | surface/error `--pallet-surface-error` | text/error, label-regular |
+| disabled | surface/disabled `--pallet-surface-disabled` | text/disabled, label-regular |
+
+Each bar is 8px tall with radius/full ends. Steps are spacing/md apart, with spacing/sm between the bar and the label.
+
+### Use it in code
+
+```html
+<ol class="pallet-stepper" aria-label="Add a site">
+  <li class="is-done">Details</li>
+  <li aria-current="step">Address</li>
+  <li>Hours and capacity</li>
+  <li>Carriers</li>
+</ol>
+```
+
+### Related
+
+- DetailsActivity
+
+  [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
+
+  Use tabs when people can move between views in any order.
+
+---
+
+## Status badge
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/status-badge.html
+
+A status badge shows the state of a record, such as whether a pincode is covered, in a word or two.
+
+### When to use
+
+#### States that need action
+
+- Use a status badge for a state that changes what people do next, or how soon they act.
+- For a label that only describes something, such as a city or a service type, use plain text instead.
+
+### Colour and meaning
+
+#### One meaning per colour
+
+| Badge | Meaning |
+| --- | --- |
+| Covered | All good |
+| Prepaid only | Works, with a limit |
+| Not covered | Blocked, needs action |
+| Paused | Inactive |
+
+- Give each colour one meaning, and keep it the same everywhere in Waybill.
+- Always pair the colour with text that says the state, so colour is never the only signal.
+
+### Variants and properties
+
+#### Sizes
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Type can be neutral, success, warning or error. | Add `pallet-status-badge--success`, `--warning` or `--error`. Neutral needs no modifier. |
+| Size | Size can be comfortable or compact. | Add `pallet-status-badge--comfortable` for the larger size. Compact is the default. |
+| Badge text | The text inside the badge. | Put the text inside the span. |
+
+### Content
+
+#### Writing the text
+
+- Write badge text in sentence case, never in capitals.
+- Keep it to one to three words, such as Prepaid only.
+
+### Accessibility
+
+Colour
+:   Every badge has text, so people who can't tell the colours apart still read the state.
+
+Screen reader
+:   A badge is plain text. In a table, its column header names what the state is about, such as Coverage.
+
+### Tokens
+
+| Type | Fill | Text |
+| --- | --- | --- |
+| neutral | surface/hover-strong `--pallet-surface-hover-strong` | text/default `--pallet-text-default` |
+| success | surface/success-subtle `--pallet-surface-success-subtle` | text/success-strong `--pallet-text-success-strong` |
+| warning | surface/warning-subtle `--pallet-surface-warning-subtle` | text/warning-strong `--pallet-text-warning-strong` |
+| error | surface/error-subtle `--pallet-surface-error-subtle` | text/error-strong `--pallet-text-error-strong` |
+
+Compact badges use body-small, spacing/xs padding at the sides and radius/md corners. Comfortable badges use label-medium, spacing/xs padding above and below, spacing/sm at the sides and radius/lg corners.
+
+### Use it in code
+
+```html
+<span class="pallet-status-badge pallet-status-badge--success">Covered</span>
+<span class="pallet-status-badge pallet-status-badge--warning pallet-status-badge--comfortable">Prepaid only</span>
+```
+
+### Related
+
+- Active5
+
+  [Badge counter](https://pallet.mayankjaindesign.com/components/badge-counter.html)
+
+  Use a badge counter to show how many items there are.
+
+---
+
+## Badge counter
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/badge-counter.html
+
+A badge counter shows how many items there are, such as the carriers in a tab.
+
+### When to use
+
+#### Counts next to a label
+
+- Use a badge counter for a number only, never for a state. For a state, use a status badge.
+- Always put it next to the label or item it counts, such as a tab.
+- When counters sit side by side without a label, add a tooltip that says what each one counts.
+
+### Variants and properties
+
+#### Types and states
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Type can be number or dot. | Add `pallet-badge-counter--dot` and an `aria-label` for a dot. |
+| State | State can be muted, info, success, warning or error. | Add `pallet-badge-counter--info`, `--success`, `--warning` or `--error`. Muted needs no modifier. |
+| Number | The number inside the counter. | Put the number inside the span. |
+
+### Content
+
+#### Numbers in the person's locale
+
+- Format numbers for the person's locale, such as 1,00,000 for people in India and 100,000 elsewhere.
+- In code, `Intl.NumberFormat` or `toLocaleString()` does this for you.
+
+### Accessibility
+
+Screen reader
+:   A counter is read with its label, such as "Need attention, 3". Add a word to the label when the number alone isn't clear.
+
+Dot
+:   A dot has no text, so give it an `aria-label` such as New.
+
+### Tokens
+
+| State | Fill | Text |
+| --- | --- | --- |
+| muted | surface/muted `--pallet-surface-muted` | text/default `--pallet-text-default` |
+| info | surface/action `--pallet-surface-action` | text/on-action `--pallet-text-on-action` |
+| success | surface/success `--pallet-surface-success` | text/on-action `--pallet-text-on-action` |
+| warning | surface/warning `--pallet-surface-warning` | text/on-action `--pallet-text-on-action` |
+| error | surface/error `--pallet-surface-error` | text/on-action `--pallet-text-on-action` |
+
+The counter is 20px tall in body-small, at least 20px wide. Muted counters have radius/md corners and the coloured ones radius/lg. The dot is 12px across with radius/full.
+
+### Use it in code
+
+```html
+<span class="pallet-badge-counter">8</span>
+<span class="pallet-badge-counter pallet-badge-counter--error">3</span>
+<span class="pallet-badge-counter pallet-badge-counter--info pallet-badge-counter--dot" aria-label="New"></span>
+```
+
+### Related
+
+- Covered
+
+  [Status badge](https://pallet.mayankjaindesign.com/components/status-badge.html)
+
+  Use a status badge to show a state.
+- All8
+
+  [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
+
+  Use a badge counter in a tab to show how many items it holds.
+
+---
+
+## Snackbar
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/snackbar.html
+
+A snackbar confirms what just happened, such as a site being added. It shows for a short time at the bottom right of the screen.
+
+### When to use
+
+#### Short, temporary feedback
+
+- Use a snackbar for short feedback that people don't need to keep, such as confirming a save.
+- When people need the message to stay on screen, such as an error in a form, show it inline next to the problem instead.
+- Show the snackbar at the bottom right of the screen.
+
+### Anatomy
+
+1. The icon matches the type.
+2. The title says what happened.
+3. The close button dismisses the snackbar.
+4. The body says what happens next, in one or two sentences.
+5. One optional action, such as View site, sits at the end.
+
+### Variants and properties
+
+#### Types
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Type can be info, success, warning or error. | Add `pallet-snackbar--success`, `--warning` or `--error`. Info needs no modifier. |
+| Show icon and Swap icon | These show the icon and change it. | Put a `.pallet-icon` span first. |
+| Show close | This shows the close button. | Add a `.pallet-snackbar__close` button last. |
+| Title and Description | The title and the body text. | Use `.pallet-snackbar__title` and `.pallet-snackbar__text`. |
+
+### Content
+
+#### Title, body and action
+
+- Keep the title short, and leave out the full stop.
+- Write the body in one or two sentences that say what to do next.
+- Add one short action at most, at the end of the message, such as Undo or View site.
+
+### Accessibility
+
+Screen reader
+:   Use `role="status"` so the message is read out without moving focus. Use `role="alert"` only for errors.
+
+Close button
+:   Give the close button an `aria-label`, such as Dismiss.
+
+### Tokens
+
+| Type | Fill | Border | Title and icon |
+| --- | --- | --- | --- |
+| info | surface/default `--pallet-surface-default` | border/strong `--pallet-border-strong` | text/default and icons/default |
+| success | surface/success-subtle `--pallet-surface-success-subtle` | border/success `--pallet-border-success` | text/success and icons/success |
+| warning | surface/warning-subtle `--pallet-surface-warning-subtle` | border/warning `--pallet-border-warning` | text/warning and icons/warning |
+| error | surface/error-subtle `--pallet-surface-error-subtle` | border/error `--pallet-border-error` | text/error and icons/error |
+
+The snackbar is 400px wide with spacing/lg padding and radius/xl corners. The title uses label-semibold, and the body uses body in text/body. The close icon is always icons/default.
+
+### Use it in code
+
+```html
+<div class="pallet-snackbar pallet-snackbar--success" role="status">
+  <span class="pallet-icon" aria-hidden="true">check_circle</span>
+  <div class="pallet-snackbar__body">
+    <span class="pallet-snackbar__title">Sriperumbudur FC added</span>
+    <p class="pallet-snackbar__text">Carriers can book pickups from tomorrow, 3 Dec.</p>
+    <a class="pallet-link-button" href="/sites/sriperumbudur"><span>View site</span></a>
+  </div>
+  <button type="button" class="pallet-snackbar__close" aria-label="Dismiss"><span class="pallet-icon" aria-hidden="true">close</span></button>
+</div>
+```
+
+### Related
+
+- Site code
+
+  Enter 4 characters.
+
+  [Input field](https://pallet.mayankjaindesign.com/components/input-field.html)
+
+  Use an inline error in a form for a message that must stay visible.
+- [View site](#)
+
+  [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
+
+  Use a link button for the one action in a snackbar.
+
+---
+
+## Progress bar
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/progress-bar.html
+
+A progress bar shows how much of something is used or done, such as a site's capacity for the day.
+
+### When to use
+
+#### How much is used
+
+- Use a progress bar to show an amount against a limit, such as orders against a site's daily capacity.
+- Always give it a label. When the label isn't shown, add it with `aria-label`.
+
+### Variants and properties
+
+#### Types
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Type can be default, warning, success or error. | Add `pallet-progress--warning`, `--success` or `--error`. |
+| Show label and Label | These show the label above the bar and set its text. | Put the label in the first span of `.pallet-progress__row`. |
+| Show % and Percent indicator | These show the percentage on the right. | Put the number in the `<b>` of `.pallet-progress__row`. |
+| Progress | Progress sets how full the bar is, in steps of 10% in Figma. | Set the width of `.pallet-progress__bar` and `aria-valuenow`. |
+
+### Accessibility
+
+Build it with
+:   Give the track `role="progressbar"` with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`.
+
+Label
+:   Every bar has an `aria-label`, even when the label isn't shown, so screen readers say what it measures.
+
+### Tokens
+
+| Part and type | Fill | Text |
+| --- | --- | --- |
+| track | surface/selected-strong `--pallet-surface-selected-strong` | None |
+| bar default | surface/action `--pallet-surface-action` | None |
+| bar warning | surface/warning `--pallet-surface-warning` | None |
+| bar success | surface/success `--pallet-surface-success` | None |
+| bar error | surface/error `--pallet-surface-error` | None |
+| label | None | text/body, label-medium |
+| percentage | None | text/default, label-semibold |
+
+The bar is 8px tall with radius/full ends, spacing/sm below the label.
+
+### Use it in code
+
+```html
+<div class="pallet-progress pallet-progress--warning">
+  <div class="pallet-progress__row"><span>Capacity used</span><b>88%</b></div>
+  <div class="pallet-progress__track" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="Capacity used">
+    <div class="pallet-progress__bar" style="width: 88%"></div>
+  </div>
+</div>
+```
+
+### Related
+
+- 1. Details
+  2. Address
+
+  [Stepper](https://pallet.mayankjaindesign.com/components/stepper.html)
+
+  Use a stepper to show progress through the steps of a task.
+
+---
+
+## Empty state
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/empty-state.html
+
+An empty state fills the space where content would be, such as a table with no carriers yet, and tells people what to do next.
+
+### When to use
+
+There are four kinds of empty state. Each one needs different words.
+
+#### First use
+
+Use it the first time people open a page, before they've added anything.
+
+#### No results
+
+Use it when a search or filter finds nothing. Say what people searched for, and how to widen the search.
+
+#### Cleared by the person
+
+Use it when people have finished everything in a list, such as clearing all alerts.
+
+#### Error
+
+Use it when the content couldn't load. Say what to do, and offer a way to try again.
+
+### Anatomy
+
+1. The icon is optional and only decorative. Leave it out when space is tight.
+2. The headline is short and positive.
+3. The body says the next step and what people gain from it.
+4. The primary action is the one thing to do next.
+5. An optional outlined button links to help, such as a guide.
+
+### Variants and properties
+
+#### Headline and body only
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Show heading and Show description | These show the headline and the body. | Use `.pallet-empty-state__title` and a `<p>` inside `.pallet-empty-state__text`. |
+| Show primary button | This shows the filled button for the next step. | Add a filled button in `.pallet-empty-state__actions`. |
+| Show secondary button | This shows an outlined button. Use it only to link to help. | Add an outlined button before the filled one. |
+| Icon | The icon in a grey circle. It is optional. | Add a `.pallet-icon-item` first, or leave it out. |
+
+### Content
+
+#### Headline, body and action
+
+- Write a short, positive headline, such as Add your first carrier.
+- In the body, say the next step and what people gain from it.
+- Use one primary action. Add a second, outlined button only to link to help.
+- This example has no icon, as it would on a small card.
+
+### Accessibility
+
+Headline
+:   Use a heading for the headline, at the right level for the page, so people can find it with headings.
+
+Icon
+:   The icon is decorative, so hide it with `aria-hidden="true"`.
+
+### Tokens
+
+| Part | Fill | Text and icon |
+| --- | --- | --- |
+| icon circle | surface/hover-strong `--pallet-surface-hover-strong` | icons/default `--pallet-icons-default` |
+| headline | None | text/default, h5 |
+| body | None | text/body, label-regular |
+
+The empty state is up to 400px wide and centred, with spacing/xl between the icon, the text and the actions. The headline and body are spacing/sm apart, and the buttons spacing/lg apart. The icon circle is 60px with a 40px icon.
+
+### Use it in code
+
+```html
+<div class="pallet-empty-state">
+  <span class="pallet-icon-item"><span class="pallet-icon" aria-hidden="true">local_shipping</span></span>
+  <div class="pallet-empty-state__text">
+    <h3 class="pallet-empty-state__title">Add your first carrier</h3>
+    <p>Connect a carrier to start booking pickups. You can compare their rates once two are added.</p>
+  </div>
+  <div class="pallet-empty-state__actions">
+    <button type="button" class="pallet-button pallet-button--outlined"><span>View guide</span></button>
+    <button type="button" class="pallet-button pallet-button--filled"><span>Add carrier</span></button>
+  </div>
+</div>
+```
+
+### Related
+
+- Add carrier
+
+  [Button](https://pallet.mayankjaindesign.com/components/button.html)
+
+  Use one filled button for the next step.
+
+---
+
+## Table
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/table.html
+
+A table lists records that share the same fields, such as pincodes or carriers, so people can scan, compare and act on them.
+
+### When to use
+
+#### Many records with the same fields
+
+- Use a table when there are many records and people compare them field by field.
+- For a few simple items, such as setup steps, use a list instead.
+
+### Cell types
+
+| Cell | Use it for | Example |
+| --- | --- | --- |
+| Text | Words, left-aligned | Karnataka |
+| Numeric | Numbers, right-aligned so they line up | 1,2408612,904 |
+| Link | The value that opens the record | [560034](#) |
+| Avatar | A name with a short code or picture | BLBengaluru |
+| Badge | A state, with a status badge | Prepaid only |
+| Checkbox | Selecting rows for batch actions |  |
+| Icon | A yes or no value, with a label for screen readers |  |
+
+- Pick the cell type by the kind of value in the column, and use the same type all the way down.
+
+### Column titles
+
+#### Short titles, and long ones that wrap
+
+- Write column titles in one or two words, in sentence case, such as Coverage.
+- Every sortable column shows the sort arrows, so people can see which columns they can sort.
+- When a title doesn't fit, it wraps to a second line. Past two lines, it cuts off, and the full title shows in a tooltip when people hover over it.
+
+### Sorting
+
+#### Select a column title to sort
+
+- Every sortable column shows both arrows in light grey, so people can see which columns they can sort.
+- Selecting a title sorts the rows from lowest to highest, and the up arrow turns dark.
+- Selecting it again reverses the order, and the down arrow turns dark.
+- Only one column is sorted at a time. Sorting another column clears the first one.
+
+### Toolbar
+
+#### Actions above the table
+
+- Put the actions for the whole table in a toolbar right above it, with search and filters on the left.
+- Show up to five actions. Put the rest in a more menu at the end.
+- Use one filled button at most, for the main action.
+
+### Selecting rows
+
+#### Bulk actions
+
+- When people check one or more rows, the bulk action bar takes the toolbar's place.
+- The bar says how many rows are selected, on the left.
+- Show two actions at most, as link buttons, such as Mark prepaid and Export. Put the rest in the more menu at the end.
+- Unchecking every row brings the toolbar back. Try it by checking a row.
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Show more-actions | This shows or hides the more menu. Hide it when there are only one or two actions. | Leave out the more\_vert button icon. The bar keeps its height either way. |
+
+### Loading
+
+#### Skeleton rows
+
+- While a table loads, show grey skeleton rows in place of the data, not a spinner.
+- Keep the real column titles, so people know what is coming.
+
+### Empty table
+
+#### No rows yet
+
+When a table has no rows, keep the column titles and put an empty state where the rows would be.
+
+### Variants and properties
+
+#### Sort arrows
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Column type | Type can be checkbox, icon, status, text, avatar, link or numbers. It sets the cells all the way down. | Use the cell markup from Cell types, with `is-number` on number columns and `is-check` on the checkbox column. |
+| Header cell type and state | A header cell can hold text, a checkbox or nothing, with default and hover states. | Use `<th scope="col">`. Hover comes from the browser. |
+| Show sort arrow | This shows the sort arrows after the title. | Wrap the title in `<button type="button" class="pallet-table__sort">`. Load `table.js` to sort the rows. |
+| Sort arrow type | The arrows can be default, ascending or descending. | Set `aria-sort` on the header cell to none, ascending or descending. |
+| Cell type and state | Each cell type has default, hover, selected and empty states. | Hover comes from the browser on the row. A checked row gets `is-selected` from `table.js`. Leave an empty cell blank. |
+
+### Accessibility
+
+Build it with
+:   Use a real `<table>` with `<th scope="col">` for each column title.
+
+Sorting
+:   Each sortable title is a button, so people can sort with the keyboard. `table.js` sets `aria-sort` on the sorted column to ascending or descending, and to none on the others.
+
+Checkboxes
+:   Give each row's checkbox a label that names the row, such as Select 560034. The header checkbox is Select all rows.
+
+Bulk action bar
+:   The count in the bar is read out as it changes, because it has `aria-live="polite"`. Load `table.js` for the bar.
+
+Loading
+:   Mark the table `aria-busy="true"` while it loads, and hide the skeleton rows from screen readers.
+
+### Tokens
+
+| Part and state | Fill | Border | Text |
+| --- | --- | --- | --- |
+| header | surface/subtle `--pallet-surface-subtle` | border/default at the bottom | text/body, label-semibold |
+| header hover | surface/subtle `--pallet-surface-subtle` | border/default at the bottom | text/default `--pallet-text-default` |
+| row | surface/default `--pallet-surface-default` | border/default at the bottom | text/default, label-regular |
+| row hover | surface/subtle `--pallet-surface-subtle` | border/default at the bottom | Same as the row |
+| row selected | surface/selected-subtle `--pallet-surface-selected-subtle` | border/default at the bottom | Same as the row |
+| bulk action bar | surface/default `--pallet-surface-default` | border/default, with radius/md corners | text/default, label-semibold |
+| skeleton | surface/muted `--pallet-surface-muted` | None | None |
+
+Header cells are 40px tall with spacing/sm padding above and below. Body rows are 52px tall with spacing/md padding. Cells sit spacing/md from the sides. The bulk action bar is at least size/row (52px) tall, so it keeps its height when the more menu is hidden. It has spacing/md padding at the sides and none above or below, with the count and the actions at either end and spacing/lg between the actions.
+
+### Use it in code
+
+Add `table.js` once per page for selecting rows and the batch actions bar.
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/table.js" defer></script>
+
+<div class="pallet-table-block">
+  <div class="pallet-table-toolbar">
+    <div class="pallet-table-toolbar__group"><!-- search and filters --></div>
+    <div class="pallet-table-toolbar__group"><!-- up to five actions --></div>
+  </div>
+  <div class="pallet-table-batch" role="region" aria-label="Bulk actions">
+    <span data-count aria-live="polite"></span>
+    <div class="pallet-table-batch__actions">
+      <button type="button" class="pallet-link-button"><span>Mark prepaid</span></button>
+      <button type="button" class="pallet-link-button"><span>Export</span></button>
+      <button type="button" class="pallet-button-icon pallet-button-icon--transparent" aria-label="More bulk actions"><span class="pallet-icon" aria-hidden="true">more_vert</span></button>
+    </div>
+  </div>
+  <div class="pallet-table-wrap">
+    <table class="pallet-table">
+      <thead><tr>
+        <th scope="col" class="is-check"><label class="pallet-checkbox"><input type="checkbox" aria-label="Select all rows"></label></th>
+        <th scope="col" aria-sort="none"><button type="button" class="pallet-table__sort">Pincode</button></th>
+        <th scope="col" class="is-number">Carriers</th>
+      </tr></thead>
+      <tbody><tr>
+        <td class="is-check"><label class="pallet-checkbox"><input type="checkbox" aria-label="Select 560034"></label></td>
+        <td><a href="/pincodes/560034">560034</a></td>
+        <td class="is-number">5 of 8</td>
+      </tr></tbody>
+    </table>
+  </div>
+</div>
+```
+
+### Related
+
+- [Pagination](https://pallet.mayankjaindesign.com/components/pagination.html)
+
+  Use pagination right under a long table.
+- Covered
+
+  [Status badge](https://pallet.mayankjaindesign.com/components/status-badge.html)
+
+  Use a status badge for a state in a table cell.
+- 1. Add a site
+
+  [List](https://pallet.mayankjaindesign.com/components/list.html)
+
+  Use a list for a few simple items.
+
+---
+
+## Card
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/card.html
+
+A card groups a few facts about one thing, such as a site, inside a bordered box.
+
+### When to use
+
+#### Facts about one thing
+
+- Use a card to group a few facts about one thing, such as a site's orders and carriers.
+- Never use a card to reveal more information or actions when people open or hover it. Use a modal or a menu for that.
+
+### Variants and properties
+
+#### Heading and description
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Show heading | This shows the heading in label-medium. | Use `.pallet-card__title`. |
+| Show description | This shows the line under the heading in label-regular. | Use `.pallet-card__sub`. |
+
+### Tokens
+
+| Part | Fill | Border | Text |
+| --- | --- | --- | --- |
+| card | surface/default `--pallet-surface-default` | border/default `--pallet-border-default` | None |
+| heading | None | None | text/default `--pallet-text-default` |
+| description | None | None | text/body `--pallet-text-body` |
+
+The card has spacing/lg padding and radius/lg corners. The heading and description are spacing/2xs apart.
+
+### Use it in code
+
+```html
+<div class="pallet-card">
+  <div class="pallet-card__head">
+    <div>
+      <div class="pallet-card__title">Gurugram FC-1</div>
+      <div class="pallet-card__sub">Own warehouse, Haryana</div>
+    </div>
+  </div>
+</div>
+```
+
+### Related
+
+- 19,840 pincodes
+
+  [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
+
+  Use a KPI card for one key number.
+
+---
+
+## KPI card
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/kpi-card.html
+
+A KPI card shows one key number at the top of a page, such as how many pincodes a site delivers to.
+
+### When to use
+
+#### Key numbers for a page
+
+- Use KPI cards for the few numbers people check first on a page, such as coverage on Serviceability.
+- Keep to four cards or fewer in a row, so each number stands out.
+
+### Anatomy
+
+1. The icon item shows what the number is about. Its colour can match the number's meaning, such as warning.
+2. The label says what is counted.
+3. The value is the number, in h5.
+4. The description gives context, such as a change since last week.
+
+### Variants and properties
+
+#### Icon types
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Icon item type | The icon item can be info, default, success, warning or error. | Add `pallet-icon-item--default`, `--success`, `--warning` or `--error` to the icon item. Info needs no modifier. |
+| Swap icon | This changes the icon in the icon item. | Change the icon name inside the icon item. |
+| Show key | This shows the label above the number. | Use `.pallet-key-value__label`. |
+| Show value | This shows the number. | Use `.pallet-key-value__value`. |
+| Show description | This shows the line of context under the number. | Use `.pallet-key-value__meta`, or leave it out. |
+
+### Content
+
+#### Label and description
+
+- Write the label as what is counted, in sentence case.
+- Format the number for the person's locale.
+- Use the description for context that helps people act, such as the change since last week.
+
+#### Long labels
+
+- A label never wraps onto a second line. When it is too long for the card, it cuts off with an ellipsis, and the full label shows in a tooltip.
+- Avoid long labels, so they never need to cut off. Aim for three or four words, such as Prepaid orders only.
+
+### Tokens
+
+| Part | Fill | Border | Text |
+| --- | --- | --- | --- |
+| card | surface/default `--pallet-surface-default` | border/default `--pallet-border-default` | None |
+| label | None | None | text/body, label-regular |
+| value | None | None | text/default, h5 |
+| description | None | None | text/placeholder, body-small |
+
+The card has spacing/2xl padding, radius/lg corners and spacing/md between the icon and the text.
+
+### Use it in code
+
+```html
+<div class="pallet-kpi-card">
+  <span class="pallet-icon-item pallet-icon-item--warning"><span class="pallet-icon" aria-hidden="true">warning</span></span>
+  <div class="pallet-key-value">
+    <span class="pallet-key-value__label">Prepaid orders only</span>
+    <span class="pallet-key-value__value">1,252</span>
+    <span class="pallet-key-value__meta">42 more than last week</span>
+  </div>
+</div>
+```
+
+### Related
+
+- Orders today1,240
+
+  [Key value](https://pallet.mayankjaindesign.com/components/key-value.html)
+
+  Use key value for a label and value without a card.
+- [Icon item](https://pallet.mayankjaindesign.com/components/icon-item.html)
+
+  Use an icon item for the icon in a KPI card.
+
+---
+
+## Key value
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/key-value.html
+
+Key value shows a label with its value, such as orders today, with an optional line of context.
+
+### When to use
+
+#### Facts with a label
+
+- Use key value for single facts that people read at a glance, such as on a site card.
+- For many values in rows, use a table.
+
+### Variants and properties
+
+#### With and without description
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Show key | This shows the label above the value. | Use `.pallet-key-value__label`. |
+| Show value | This shows the value. | Use `.pallet-key-value__value`. |
+| Show description | This shows a line of context under the value. | Use `.pallet-key-value__meta`. |
+
+### Tokens
+
+| Part | Text |
+| --- | --- |
+| key | text/body, label-regular |
+| value | text/default, h5 |
+| description | text/placeholder, body-small |
+
+The parts are spacing/xs apart.
+
+### Use it in code
+
+```html
+<div class="pallet-key-value">
+  <span class="pallet-key-value__label">Orders today</span>
+  <span class="pallet-key-value__value">1,240</span>
+  <span class="pallet-key-value__meta">Up 8% on Monday</span>
+</div>
+```
+
+### Related
+
+- 19,840 pincodes
+
+  [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
+
+  Use a KPI card to give a key number more weight.
+
+---
+
+## List
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/list.html
+
+A list shows a few simple items in order, such as the steps to set up an account.
+
+### When to use
+
+#### A few simple items
+
+- Use a list for simple data that people only read, or pick one item from.
+- When the data is large, or items have items inside them, use a table instead.
+
+### Variants and properties
+
+#### Marker types
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Marker type | The marker can be unfilled, with the step number, or filled, with a check for a step that is done. | Add `is-done` to the `.pallet-list__item`. |
+| Show header and Show description | These show the item's title and the line under it. | Use `.pallet-list__title` and `.pallet-list__desc`. |
+
+### Accessibility
+
+Build it with
+:   Use an ordered list when the order matters, such as steps.
+
+Done steps
+:   Say that a step is done in text too, such as a hidden ", done" after the title, because the check is only an icon.
+
+### Tokens
+
+| Part | Fill | Border | Text |
+| --- | --- | --- | --- |
+| marker | surface/default `--pallet-surface-default` | border/default `--pallet-border-default` | text/default, label-semibold |
+| marker done | surface/action `--pallet-surface-action` | border/action `--pallet-border-action` | icons/on-action `--pallet-icons-on-action` |
+| title | None | None | text/default, label-semibold |
+| description | None | None | text/body, label-regular |
+
+Each item has spacing/sm padding and spacing/sm between the 40px marker and the text.
+
+### Use it in code
+
+```html
+<ol class="pallet-list">
+  <li class="pallet-list__item is-done">
+    <span class="pallet-list__marker" aria-hidden="true"><span class="pallet-icon">done</span></span>
+    <div><div class="pallet-list__title">Create your account<span class="pallet-visually-hidden">, done</span></div><div class="pallet-list__desc">Your work email and a password.</div></div>
+  </li>
+  <li class="pallet-list__item">
+    <span class="pallet-list__marker" aria-hidden="true">2</span>
+    <div><div class="pallet-list__title">Add your first site</div><div class="pallet-list__desc">Where your orders ship from.</div></div>
+  </li>
+</ol>
+```
+
+### Related
+
+- Many records
+
+  [Table](https://pallet.mayankjaindesign.com/components/table.html)
+
+  Use a table for large or nested data.
+
+---
+
+## Avatar
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/avatar.html
+
+An avatar shows who someone is, with their photo or initials, such as the person signed in to Waybill.
+
+### When to use
+
+#### A person with their role
+
+- Use an avatar with a label to show a person and their role, such as in the side nav.
+- Use initials when there is no photo.
+
+### States
+
+#### Avatar states
+
+An avatar that opens something, such as an account menu, has hover and focus states.
+
+### Variants and properties
+
+#### Avatar label
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Type can be initials or image. | Use an `<img class="pallet-avatar">`, or a span with `pallet-avatar--initials`. |
+| Avatar label | Show header, Show description and Show arrow add the name, the role and an arrow. | Use `.pallet-avatar-label` with `__name` and `__role`. |
+
+### Accessibility
+
+Alt text
+:   Use the person's name as the alt text, such as alt="Mayank Jain".
+
+Decorative
+:   When the name is already written next to the avatar, use an empty alt (`alt=""`) so screen readers skip it.
+
+### Tokens
+
+| Part and state | Fill | Text |
+| --- | --- | --- |
+| avatar | surface/muted `--pallet-surface-muted` | text/default, label-semibold |
+| avatar hover | surface/hover-strong `--pallet-surface-hover-strong` | Same as default |
+| avatar focus | border/focus ring, at border-weight/md | Same as default |
+| name | None | text/default, label-medium |
+| role | None | text/body, label-regular |
+
+The avatar is 40px with radius/full. In an avatar label it sits spacing/sm from the text, with spacing/sm padding around.
+
+### Use it in code
+
+```html
+<div class="pallet-avatar-label">
+  <img class="pallet-avatar" src="mayank.png" alt="">
+  <div class="pallet-avatar-label__text">
+    <span class="pallet-avatar-label__name">Mayank Jain</span>
+    <span class="pallet-avatar-label__role">Admin</span>
+  </div>
+</div>
+
+<span class="pallet-avatar pallet-avatar--initials" role="img" aria-label="Mayank Jain">MJ</span>
+```
+
+### Related
+
+- Main sections
+
+  [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html)
+
+  Use the side nav, which shows the signed-in person at the bottom.
+
+---
+
+## Page heading
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/page-heading.html
+
+The page heading is the title at the top of a page, with a short line under it that says what the page is for.
+
+### When to use
+
+#### Every page
+
+- Start every page with a page heading.
+- Write a short title that says what people will find, such as Serviceability.
+- Use the line under it to say what the page helps people do.
+
+### Content
+
+#### Long titles wrap
+
+When a title is too long for the space, it wraps onto the next line. It never cuts off.
+
+### Accessibility
+
+Heading level
+:   Use the page's only `<h1>` for the title.
+
+Focus on load
+:   When a page loads, move focus to the title, so screen reader users start there. Give the h1 `tabindex="-1"` and call `focus()` on it.
+
+### Tokens
+
+| Part | Text |
+| --- | --- |
+| title | text/default, h3 |
+| description | text/body, body |
+
+The title and description are spacing/xs apart.
+
+### Use it in code
+
+```html
+<div class="pallet-page-heading">
+  <h1 tabindex="-1">Serviceability</h1>
+  <p>Which carriers deliver to each pincode, and how fast, from the site you pick.</p>
+</div>
+<script>document.querySelector(".pallet-page-heading h1").focus();</script>
+```
+
+### Related
+
+- Warehouses / Sites
+
+  [Breadcrumb](https://pallet.mayankjaindesign.com/components/breadcrumb.html)
+
+  Use the breadcrumb in the header to show where the page sits.
+
+---
+
+## Icon item
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/icon-item.html
+
+An icon item is an icon in a coloured circle. It marks what a KPI card or an empty state is about.
+
+### Variants and properties
+
+#### Types and sizes
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Type can be info, default, success, warning or error. | Add `pallet-icon-item--default`, `--success`, `--warning` or `--error`. Info needs no modifier. |
+| Size | Size can be small (40px) or medium (60px). | Add `pallet-icon-item--md` for medium. |
+| Swap icon | This changes the icon. | Change the icon name inside the span. |
+
+### Tokens
+
+| Type | Fill | Icon |
+| --- | --- | --- |
+| info | surface/selected-strong `--pallet-surface-selected-strong` | icons/action `--pallet-icons-action` |
+| default | surface/hover-strong `--pallet-surface-hover-strong` | icons/default `--pallet-icons-default` |
+| success | surface/success-subtle `--pallet-surface-success-subtle` | icons/success `--pallet-icons-success` |
+| warning | surface/warning-subtle `--pallet-surface-warning-subtle` | icons/warning `--pallet-icons-warning` |
+| error | surface/error-subtle `--pallet-surface-error-subtle` | icons/error `--pallet-icons-error` |
+
+The small size is 40px with a 24px icon, and the medium size is 60px with a 40px icon. Both have radius/full.
+
+### Use it in code
+
+```html
+<span class="pallet-icon-item pallet-icon-item--success"><span class="pallet-icon" aria-hidden="true">check_circle</span></span>
+```
+
+### Related
+
+- 19,840 pincodes
+
+  [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
+
+  Use an icon item in a KPI card.
+
+---
+
+## Separator
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/separator.html
+
+A separator is a thin line that divides groups of content, such as the actions in a menu.
+
+### When to use
+
+#### Between groups
+
+- Use a separator between groups that belong to different things, such as a menu's destructive action.
+- Don't use one between every item. Space alone often does the job.
+
+### Tokens
+
+| Part | Line |
+| --- | --- |
+| separator | border/default, at border-weight/sm |
+
+The separator is 24px tall, with the 1px line in the middle and spacing/md above and below it.
+
+### Use it in code
+
+```html
+<hr class="pallet-separator">
+```
+
+---
+
+## Modal
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/modal.html
+
+A modal asks people for an answer before they go on, such as confirming that two carriers should be paused. It sits on top of the page, over a dark backdrop.
+
+### When to use
+
+#### A short task that needs an answer now
+
+- Use a modal for a short task that people don't do often and that needs an answer before they go on, such as confirming a change.
+- Keep tasks people repeat often on the page itself.
+- Never use a modal for a long task, a large table or several steps. Use a drawer or a new page for those.
+- Open one modal at a time. Never open a modal from another modal.
+- Try it with the Pause carriers button.
+
+### Anatomy
+
+1. The title is a short question or verb phrase, in h5.
+2. The body says what will happen. Only the body scrolls when it is long.
+3. A separator sits above the buttons.
+4. Cancel is an outlined button.
+5. The primary button repeats the verb in the title. It sits on the far right.
+
+### Variants and properties
+
+#### Info and destructive
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Type | Type can be info or destructive. Destructive uses a destructive button as the primary. | Use `pallet-destructive-button--filled` for the primary button. |
+| Show secondary button | This shows Cancel, an outlined button. | Add an outlined button before the primary. |
+| Show tertiary button | This shows a transparent button on the left of the others, for a third choice. | Add a transparent button first. |
+| Size | Size can be small (400px), medium (520px) or large (720px). Pick it by how much the modal holds. Figma has the medium size so far. | Add `pallet-modal--sm` or `pallet-modal--lg`. Medium needs no modifier. |
+
+### Content
+
+#### Title and buttons
+
+- Write the title as a short verb phrase that matches the button people clicked, such as Pause new orders.
+- Repeat the title's verb on the primary button, such as Pause orders.
+- Never use vague labels such as OK, Yes or Done.
+- Put the buttons on the right, with the primary button last.
+
+### Closing
+
+#### Backdrop and Escape
+
+- Escape and Cancel always close a modal.
+- Clicking the backdrop closes a modal only when it just shows information. A modal that asks for an answer stays open, so people don't lose it by accident.
+- Try it: this one closes when you click outside it.
+
+### Accessibility
+
+Build it with
+:   Use a `<dialog>` and open it with `showModal()`, or load `overlay.js` and add `data-pallet-open` to the button. The browser keeps focus inside and closes it on `Escape`.
+
+First focus
+:   Focus goes to the first field when there is one, or to the primary button when there isn't. Add `autofocus` to that element.
+
+Closing
+:   When the modal closes, focus goes back to the button that opened it.
+
+Title
+:   Link the title with `aria-labelledby`, so screen readers read it when the modal opens.
+
+### Tokens
+
+| Part | Fill | Border | Text |
+| --- | --- | --- | --- |
+| modal | surface/default `--pallet-surface-default` | border/default `--pallet-border-default` | None |
+| title | None | None | text/default, h5 |
+| body | None | None | text/body, body |
+| backdrop | surface/overlay at 60% | None | None |
+
+The modal has spacing/xl padding, radius/lg corners and spacing/md between the title, body and buttons. Buttons are spacing/md apart.
+
+### Use it in code
+
+Add `overlay.js` once per page.
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/overlay.js" defer></script>
+
+<button type="button" class="pallet-button pallet-button--outlined" data-pallet-open="pause-modal"><span>Pause carriers</span></button>
+
+<dialog class="pallet-modal" id="pause-modal" aria-labelledby="pause-title">
+  <h2 id="pause-title">Pause 2 carriers?</h2>
+  <div class="pallet-modal__body">
+    <p>Blue Dart and DTDC won't get new orders until you turn them back on.</p>
+  </div>
+  <hr class="pallet-separator">
+  <div class="pallet-modal__actions">
+    <button type="button" class="pallet-button pallet-button--outlined" data-pallet-close><span>Cancel</span></button>
+    <button type="button" class="pallet-button pallet-button--filled" autofocus><span>Pause carriers</span></button>
+  </div>
+</dialog>
+```
+
+### Related
+
+- Add a site
+
+  [Drawer](https://pallet.mayankjaindesign.com/components/drawer.html)
+
+  Use a drawer for a longer task or several steps.
+- Delete site
+
+  [Destructive button](https://pallet.mayankjaindesign.com/components/destructive-button.html)
+
+  Use a destructive button as the primary in a destructive modal.
+
+---
+
+## Drawer
+
+The full guide with live examples is at https://pallet.mayankjaindesign.com/components/drawer.html
+
+A drawer slides in from the right for a longer task, such as adding a site, while the page behind stays in view.
+
+### When to use
+
+#### A secondary task
+
+- Use a drawer for a task that takes a few steps or fields, while people keep the page in view, such as Add a site.
+- For a short question that needs an answer now, use a modal instead.
+- Try it with the Add a site button.
+
+### Anatomy
+
+1. The title is one line with no full stop, with an optional line under it, such as the step.
+2. The close button sits in the header, with any other actions for the drawer.
+3. A stepper shows the steps, when the task has three or more.
+4. The body holds the fields, and scrolls when it is long.
+5. The buttons sit in a footer that stays in place while the body scrolls.
+
+### Variants and properties
+
+| Property | What it does | In code |
+| --- | --- | --- |
+| Header | The header holds a page heading and a transparent close button icon. | Use `.pallet-drawer__head`. |
+| Stepper | A stepper sits under the header for a task with three or more steps. Leave it out for a single step. | Add a `.pallet-stepper` after the header. |
+| Footer buttons | An outlined button and a filled button, on the right. | Use `.pallet-drawer__foot`. |
+
+The drawer has no variants in Figma. Its parts are shown in the anatomy above.
+
+### Accessibility
+
+Build it with
+:   Use a `<dialog class="pallet-drawer">` opened with `showModal()`, or with `overlay.js`.
+
+Opening
+:   When the drawer opens, focus moves into it, to the first field. Add `autofocus` to that field.
+
+Closing
+:   `Escape` and the close button close the drawer, and focus goes back to the button that opened it.
+
+Close button
+:   Give the close button an `aria-label`, such as Close.
+
+### Tokens
+
+| Part | Fill | Border | Text |
+| --- | --- | --- | --- |
+| drawer | surface/default `--pallet-surface-default` | border/default on the left | None |
+| title | None | None | text/default, h3 |
+| backdrop | surface/overlay at 60% | None | None |
+
+The drawer is 595px wide and as tall as the screen, with spacing/2xl padding and spacing/xl between its parts. Footer buttons are spacing/lg apart.
+
+### Use it in code
+
+```html
+<button type="button" class="pallet-button pallet-button--filled" data-pallet-open="add-site"><span>Add a site</span></button>
+
+<dialog class="pallet-drawer" id="add-site" aria-labelledby="add-site-title">
+  <div class="pallet-drawer__head">
+    <div class="pallet-page-heading"><h2 id="add-site-title">Add a site</h2><p>Step 1 of 4</p></div>
+    <button type="button" class="pallet-button-icon pallet-button-icon--transparent" aria-label="Close" data-pallet-close><span class="pallet-icon" aria-hidden="true">close</span></button>
+  </div>
+  <hr class="pallet-separator">
+  <div class="pallet-drawer__body"><!-- fields, the first with autofocus --></div>
+  <hr class="pallet-separator">
+  <div class="pallet-drawer__foot">
+    <button type="button" class="pallet-button pallet-button--outlined" data-pallet-close><span>Cancel</span></button>
+    <button type="button" class="pallet-button pallet-button--filled"><span>Next</span></button>
+  </div>
+</dialog>
+```
+
+### Related
+
+- Pause 2 carriers?
+
+  [Modal](https://pallet.mayankjaindesign.com/components/modal.html)
+
+  Use a modal for a short question that needs an answer now.
+- 1. Details
+  2. Address
+
+  [Stepper](https://pallet.mayankjaindesign.com/components/stepper.html)
+
+  Use a stepper in a drawer for a task with three or more steps.
+
+## Tokens
+
+Each line gives the token name, its CSS variable and its value.
+- surface/action: --pallet-surface-action = #2e5bda
+- text/on-action: --pallet-text-on-action = #ffffff
+- border/action: --pallet-border-action = #2e5bda
+- surface/action-hover: --pallet-surface-action-hover = #2549ae
+- icons/on-action: --pallet-icons-on-action = #ffffff
+- display/font-size: --pallet-display-font-size = 48px
+- display/line-height: --pallet-display-line-height = 56px
+- display/font-weight: --pallet-display-font-weight = 600
+- display/paragraph-spacing: --pallet-display-paragraph-spacing = 32px
+- h1/font-size: --pallet-h1-font-size = 40px
+- h1/line-height: --pallet-h1-line-height = 48px
+- h1/font-weight: --pallet-h1-font-weight = 600
+- h1/paragraph-spacing: --pallet-h1-paragraph-spacing = 32px
+- h2/font-size: --pallet-h2-font-size = 32px
+- h2/line-height: --pallet-h2-line-height = 40px
+- h2/font-weight: --pallet-h2-font-weight = 600
+- h2/paragraph-spacing: --pallet-h2-paragraph-spacing = 24px
+- h3/font-size: --pallet-h3-font-size = 28px
+- h3/line-height: --pallet-h3-line-height = 32px
+- h3/font-weight: --pallet-h3-font-weight = 600
+- h3/paragraph-spacing: --pallet-h3-paragraph-spacing = 20px
+- h4/font-size: --pallet-h4-font-size = 24px
+- h4/line-height: --pallet-h4-line-height = 28px
+- h4/font-weight: --pallet-h4-font-weight = 600
+- h4/paragraph-spacing: --pallet-h4-paragraph-spacing = 20px
+- h5/font-size: --pallet-h5-font-size = 20px
+- h5/line-height: --pallet-h5-line-height = 24px
+- h5/font-weight: --pallet-h5-font-weight = 600
+- h5/paragraph-spacing: --pallet-h5-paragraph-spacing = 16px
+- body/font-size: --pallet-body-font-size = 16px
+- body/line-height: --pallet-body-line-height = 24px
+- body/font-weight: --pallet-body-font-weight = 400
+- body/paragraph-spacing: --pallet-body-paragraph-spacing = 20px
+- label-medium/font-size: --pallet-label-medium-font-size = 16px
+- label-medium/line-height: --pallet-label-medium-line-height = 20px
+- label-medium/font-weight: --pallet-label-medium-font-weight = 500
+- label-medium/paragraph-spacing: --pallet-label-medium-paragraph-spacing = 0px
+- border-weight/none: --pallet-border-weight-none = 0px
+- radius/none: --pallet-radius-none = 0px
+- border-weight/sm: --pallet-border-weight-sm = 1px
+- border-weight/md: --pallet-border-weight-md = 2px
+- border-weight/lg: --pallet-border-weight-lg = 4px
+- radius/sm: --pallet-radius-sm = 1px
+- radius/md: --pallet-radius-md = 2px
+- radius/lg: --pallet-radius-lg = 4px
+- radius/xl: --pallet-radius-xl = 8px
+- border/action-hover: --pallet-border-action-hover = #2549ae
+- border/focus: --pallet-border-focus = #2e5bda
+- surface/disabled: --pallet-surface-disabled = #ebebed
+- text/disabled: --pallet-text-disabled = #aeb1b5
+- border/disabled: --pallet-border-disabled = #ebebed
+- icons/disabled: --pallet-icons-disabled = #aeb1b5
+- surface/default: --pallet-surface-default = #ffffff
+- text/default: --pallet-text-default = #353c47
+- border/default: --pallet-border-default = #d7d8da
+- icons/default: --pallet-icons-default = #353c47
+- surface/hover-strong: --pallet-surface-hover-strong = #d7d8da
+- icons/action: --pallet-icons-action = #2e5bda
+- text/action: --pallet-text-action = #2e5bda
+- icons/error: --pallet-icons-error = #d92d20
+- text/error: --pallet-text-error = #d92d20
+- label-regular/font-size: --pallet-label-regular-font-size = 16px
+- label-regular/line-height: --pallet-label-regular-line-height = 20px
+- label-regular/font-weight: --pallet-label-regular-font-weight = 400
+- label-regular/paragraph-spacing: --pallet-label-regular-paragraph-spacing = 0px
+- label-semibold/font-size: --pallet-label-semibold-font-size = 16px
+- label-semibold/line-height: --pallet-label-semibold-line-height = 20px
+- label-semibold/font-weight: --pallet-label-semibold-font-weight = 600
+- label-semibold/paragraph-spacing: --pallet-label-semibold-paragraph-spacing = 0px
+- text/placeholder: --pallet-text-placeholder = #868a91
+- border/strong: --pallet-border-strong = #868a91
+- surface/error: --pallet-surface-error = #d92d20
+- border/error: --pallet-border-error = #d92d20
+- text/error-strong: --pallet-text-error-strong = #ae241a
+- border/error-strong: --pallet-border-error-strong = #ae241a
+- icons/error-strong: --pallet-icons-error-strong = #ae241a
+- surface/hover-subtle: --pallet-surface-hover-subtle = #ebebed
+- surface/error-subtle: --pallet-surface-error-subtle = #fbeae9
+- text/body: --pallet-text-body = #5d636c
+- surface/selected-strong: --pallet-surface-selected-strong = #d5def8
+- surface/selected-subtle: --pallet-surface-selected-subtle = #eaeffb
+- surface/muted: --pallet-surface-muted = #ebebed
+- text/action-hover: --pallet-text-action-hover = #2549ae
+- icons/action-hover: --pallet-icons-action-hover = #2549ae
+- surface/strong: --pallet-surface-strong = #868a91
+- body-small/font-size: --pallet-body-small-font-size = 14px
+- body-small/font-weight: --pallet-body-small-font-weight = 500
+- body-small/line-height: --pallet-body-small-line-height = 20px
+- body-small/paragraph-spacing: --pallet-body-small-paragraph-spacing = 12px
+- surface/success: --pallet-surface-success = #2e9a51
+- surface/warning: --pallet-surface-warning = #c77700
+- icons/body: --pallet-icons-body = #5d636c
+- surface/success-subtle: --pallet-surface-success-subtle = #eaf5ee
+- surface/warning-subtle: --pallet-surface-warning-subtle = #f9f1e5
+- icons/success: --pallet-icons-success = #2e9a51
+- text/success: --pallet-text-success = #2e9a51
+- icons/warning: --pallet-icons-warning = #c77700
+- text/warning: --pallet-text-warning = #c77700
+- text/success-strong: --pallet-text-success-strong = #257b41
+- text/warning-strong: --pallet-text-warning-strong = #9f5f00
+- surface/inverse: --pallet-surface-inverse = #353c47
+- surface/subtle: --pallet-surface-subtle = #f5f5f6
+- surface/error-strong: --pallet-surface-error-strong = #ae241a
+- border/error-subtle: --pallet-border-error-subtle = #fbeae9
+- border/success: --pallet-border-success = #2e9a51
+- border/warning: --pallet-border-warning = #c77700
+- border/inverse: --pallet-border-inverse = #353c47
+- icons/success-strong: --pallet-icons-success-strong = #257b41
+- icons/warning-strong: --pallet-icons-warning-strong = #9f5f00
+- border/success-subtle: --pallet-border-success-subtle = #eaf5ee
+- border/success-strong: --pallet-border-success-strong = #257b41
+- border/warning-subtle: --pallet-border-warning-subtle = #f9f1e5
+- border/warning-strong: --pallet-border-warning-strong = #9f5f00
+- surface/overlay: --pallet-surface-overlay = #353c47
+- spacing/none: --pallet-spacing-none = 0px
+- spacing/2xs: --pallet-spacing-2xs = 2px
+- spacing/xs: --pallet-spacing-xs = 4px
+- spacing/sm: --pallet-spacing-sm = 8px
+- spacing/md: --pallet-spacing-md = 12px
+- spacing/lg: --pallet-spacing-lg = 16px
+- spacing/xl: --pallet-spacing-xl = 20px
+- spacing/2xl: --pallet-spacing-2xl = 24px
+- spacing/3xl: --pallet-spacing-3xl = 32px
+- spacing/4xl: --pallet-spacing-4xl = 40px
+- spacing/5xl: --pallet-spacing-5xl = 48px
+- radius/full: --pallet-radius-full = 999px
+- size/control-sm: --pallet-size-control-sm = 32px
+- size/control-md: --pallet-size-control-md = 40px
+- size/control-lg: --pallet-size-control-lg = 48px
+- size/row: --pallet-size-row = 52px
+- surface/action-pressed: --pallet-surface-action-pressed = #1c3783
+- border/action-pressed: --pallet-border-action-pressed = #1c3783
+- text/action-pressed: --pallet-text-action-pressed = #1c3783
+- icons/action-pressed: --pallet-icons-action-pressed = #1c3783
+- surface/error-stronger: --pallet-surface-error-stronger = #821b13
+- border/error-stronger: --pallet-border-error-stronger = #821b13
+- text/error-stronger: --pallet-text-error-stronger = #821b13
+- icons/error-stronger: --pallet-icons-error-stronger = #821b13
