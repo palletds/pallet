@@ -85,7 +85,7 @@ Each option is at least size/control-sm tall. It has spacing/xs above and below,
 Add `button-group.js` once per page, so the arrow keys move the focus without selecting.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/button-group.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/button-group.js" defer></script>
 
 <fieldset class="pallet-button-group">
   <legend class="pallet-visually-hidden">View</legend>

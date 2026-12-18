@@ -23,19 +23,19 @@ Before you write any code:
 3. When Pallet has no component for something, say so, and name the guide you checked first.
 
 Load the fonts IBM Plex Sans and Material Symbols Outlined from Google Fonts. Then load these stylesheets in this order:
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tokens.css
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/typography.css
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/actions.css
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/components.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/tokens.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/typography.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/actions.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/components.css
 
 If the screen has a button group, a dropdown, a parent checkbox, tabs, a selectable table, a menu, a modal or a drawer, also load these scripts once:
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/button-group.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/dropdown.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/checkbox.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tabs.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/table.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/overlay.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/menu.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/button-group.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/dropdown.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/checkbox.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/tabs.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/table.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/overlay.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/menu.js
 
 If you build with React, Vue or another framework, follow the section "Use Pallet in React and other frameworks" in llms-full.txt. Use Pallet's markup and scripts, and don't rebuild their behaviour yourself.
 

@@ -10,7 +10,7 @@ from pathlib import Path
 from brands import brand
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 FIGMA = "https://www.figma.com/design/ME7OKQgKS7rRMrIN3tU7XL/Pallet-Design-System"
 GITHUB_ORG = "palletds"  # GitHub organisation that holds the repo. jsDelivr builds the CDN address from it.
 GITHUB = f"https://github.com/{GITHUB_ORG}/pallet"
@@ -40,6 +40,7 @@ NAV = [
                    ("Radio", "components/radio.html"),
                    ("Switch", "components/switch.html")]),
     ("Navigation", [("Side nav", "components/side-nav.html"),
+                    ("Logo", "components/logo.html"),
                     ("Header", "components/header.html"),
                     ("Breadcrumb", "components/breadcrumb.html"),
                     ("Tabs", "components/tabs.html"),
@@ -1075,6 +1076,7 @@ def build_llms():
         f"- [Radio]({SITE}/components/radio.html): <label class=\"pallet-radio\"><input type=\"radio\" name=\"service\"><span>Surface</span></label>, in the same .pallet-choice-group. Use radios for four options or fewer, always with one option checked, and add a None option when people may need to leave it empty.",
         f"- [Switch]({SITE}/components/switch.html): <label class=\"pallet-switch\"><input type=\"checkbox\" role=\"switch\"><span class=\"pallet-switch__track\" aria-hidden=\"true\"></span><span>Accept new orders</span></label>. Add pallet-switch--outlined on grey or tinted surfaces. Apply the change at once where you can. Explain a disabled switch in a .pallet-input-field__hint inside .pallet-switch-field.",
         f"- [Side nav]({SITE}/components/side-nav.html): <nav class=\"pallet-side-nav\" aria-label=\"Main\"> with .pallet-workspace (logo), <ul class=\"pallet-side-nav__main\"> and <ul class=\"pallet-side-nav__bottom\"> holding <a class=\"pallet-nav-item\">. Mark the current section with aria-current=\"page\". Add pallet-side-nav--compact for tablets. Use it when there are more than five sections. Put it in .pallet-app-shell so it fills the window height.",
+        f"- [Logo]({SITE}/components/logo.html): <div class=\"pallet-workspace-menu\"> holding <button class=\"pallet-workspace\" aria-haspopup=\"menu\" aria-controls=\"account-menu\"> with the mark <img>, .pallet-workspace__text (.pallet-workspace__name and .pallet-workspace__org with data-menu-value) and a keyboard_arrow_down icon, then <ul class=\"pallet-menu\" id=\"account-menu\" role=\"menu\" hidden>. Accounts are role=\"menuitemradio\" with aria-checked; Account settings and Sign out follow a divider, Sign out last. Load menu.js. With one account, use a plain <div class=\"pallet-workspace\"> and no arrow.",
         f"- [Header]({SITE}/components/header.html): <header class=\"pallet-header\"> with the breadcrumb on the left and only app-wide tools on the right, as outlined buttons and button icons.",
         f"- [Breadcrumb]({SITE}/components/breadcrumb.html): <nav aria-label=\"Breadcrumb\"><ol class=\"pallet-breadcrumb\"> with a link per level and <span aria-current=\"page\"> last. Only for pages more than one level deep.",
         f"- [Tabs]({SITE}/components/tabs.html): <div class=\"pallet-tabs\" role=\"tablist\"> with <button class=\"pallet-tab\" role=\"tab\" aria-selected=\"true\">, an optional .pallet-badge-counter. Never use tabs to move between pages. Load tabs.js.",

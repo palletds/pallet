@@ -28,10 +28,10 @@ Pallet is a design system for enterprise software that runs fulfillment, such as
    ```html
    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tokens.css">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/typography.css">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/actions.css">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/components.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/tokens.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/typography.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/actions.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/components.css">
    ```
 2. ### Write HTML with Pallet's classes
 
@@ -48,7 +48,7 @@ Pallet is a design system for enterprise software that runs fulfillment, such as
    Some components need a small script for keyboard and selection behaviour. Add the ones you use at the end of the `<body>`, from the same address as the stylesheets.
 
    ```html
-   <script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tabs.js" defer></script>
+   <script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/tabs.js" defer></script>
    ```
 
    | Component | Script | What it does |
@@ -61,7 +61,7 @@ Pallet is a design system for enterprise software that runs fulfillment, such as
    | Modal and drawer | `overlay.js` | Opens and closes the overlay, and moves focus into it. |
    | Menu button | `menu.js` | Opens a menu from a button, such as the account menu on the logo in the side nav. |
 
-The version number in the address, such as `@v0.1.2`, keeps your screens on that release. Updates only reach your project when you change the number yourself.
+The version number in the address, such as `@v0.1.3`, keeps your screens on that release. Updates only reach your project when you change the number yourself.
 
 ## Use Pallet in React and other frameworks
 

@@ -8,7 +8,8 @@ They cover only the rows marked Include in the "Research by component" sheet (de
 - tabs: never used to move between pages; one or two word labels that say what view people see; arrow keys move between tabs
 - pagination: sits right under the table; shows the page with the page count (no item range, by choice); short rows per page label
 - stepper: only for fixed-order tasks of three or more steps; five states: done, current, not started, error and disabled
-Logo and nav item are parts of the side nav, not guides of their own.
+- logo: the product mark, name and account at the top of the side nav and on sign-in pages; it opens the account menu (added in 0.1.3)
+Nav item is part of the side nav, not a guide of its own.
 """
 import build_site as S
 import inputs_guides as IG
@@ -114,7 +115,7 @@ def build_side_nav():
          {"n": 3, "sel": ".pallet-side-nav__bottom", "side": "bottom", "frac": 0.3},
          {"n": 4, "sel": ".pallet-avatar-label", "side": "bottom", "frac": 0.8}],
         ".pallet-side-nav",
-        ["The logo shows the Waybill mark, the product name and the account. The arrow opens a menu to switch accounts.",
+        ["The logo shows the Waybill mark, the product name and the account. The arrow opens a menu to switch accounts. The logo has its own guide.",
          "Nav items link to the main sections. The section people are in has a light blue background and blue text.",
          "Settings and help sit at the bottom, apart from the main sections.",
          "The avatar shows who is signed in and their role."], wide=True))
@@ -131,7 +132,7 @@ def build_side_nav():
         ["Type", "Type can be expanded or compact. Compact shows only icons, with a menu button at the top that opens the full nav. Use it on tablets.", "Add <code>pallet-side-nav--compact</code>. Each label stays in the page for screen readers."],
         ["Nav item type and state", "Each nav item can be selected or unselected, with default, hover and focus states.", "Add <code>aria-current=\"page\"</code> to the link for the section people are in."],
         ["Nav item icon", "Swap icon changes the icon. Show icon hides it.", "Put a <code>.pallet-icon</code> span before the label."],
-        ["Logo", "Show Waybill text, Show sub account and Show chevron turn the parts of the logo on or off.", "Use <code>.pallet-workspace</code> with the mark, name and account."],
+        ["Logo", "Show Waybill text, Show sub account and Show chevron turn the parts of the logo on or off.", "Use <code>.pallet-workspace</code> with the mark, name and account. The logo guide has the full markup, with the account menu."],
     ]))
 
     b += S.section("accessibility", "Accessibility", S.a11y([
@@ -185,10 +186,124 @@ def build_side_nav():
 </nav>
 '''))
     b += S.section("related", "Related", S.related_list([
+        ("Logo", "logo.html", '<span class="mock-text">Waybill, Acme Retail</span>', "Use the logo at the top of the side nav, and to switch accounts."),
         ("Header", "header.html", breadcrumb(["Warehouses", "Sites"]), "Use the header for the breadcrumb and app-wide tools."),
         ("Tabs", "tabs.html", tabs([tab("All", 8, True), tab("Active", 5)], "Related tabs"), "Use tabs to switch between views inside a page."),
     ]))
     S.page("components/side-nav.html", "Side nav", b, "How to use the Pallet side nav.")
+
+
+# ---------------------------------------------------------------- Logo
+ACCOUNTS = ["Acme Retail", "Acme Wholesale", "Acme Exports"]
+
+
+def logo(name=True, account=True, chevron=True, button=False, menu_id=None, open_=False, mark_only=False):
+    mark = f'<img src="{UP}/waybill-mark.svg" alt="">'
+    if mark_only:
+        return f'<div class="pallet-workspace">{mark}</div>'
+    text = ""
+    if name or account:
+        text = '<span class="pallet-workspace__text">' + (
+            '<span class="pallet-workspace__name">Waybill</span>' if name else "") + (
+            f'<span class="pallet-workspace__org"{" data-menu-value" if button else ""}>Acme Retail</span>' if account else "") + "</span>"
+    arrow = S.icon("keyboard_arrow_down") if chevron else ""
+    if not button:
+        return f'<div class="pallet-workspace">{mark}{text}{arrow}</div>'
+    items = "".join(f'<li class="pallet-menu__item" role="menuitemradio" aria-checked="{"true" if a == ACCOUNTS[0] else "false"}" tabindex="-1">{a}</li>' for a in ACCOUNTS)
+    items += ('<li class="pallet-menu__divider" role="separator"></li>'
+              '<li class="pallet-menu__item" role="menuitem" tabindex="-1">Account settings</li>'
+              '<li class="pallet-menu__item" role="menuitem" tabindex="-1">Sign out</li>')
+    # An open example is a still picture: no aria-controls, so menu.js leaves it open when people click elsewhere.
+    wire = f' aria-haspopup="menu" aria-expanded="false" aria-controls="{menu_id}"' if not open_ else ' aria-expanded="true" tabindex="-1"'
+    return (f'<div class="pallet-workspace-menu" style="width:226px"{" inert" if open_ else ""}>'
+            f'<button type="button" class="pallet-workspace"{wire}>{mark}{text}{arrow}</button>'
+            f'<ul class="pallet-menu" id="{menu_id}" role="menu" aria-label="Accounts"{"" if open_ else " hidden"}>{items}</ul></div>')
+
+
+def build_logo():
+    b = S.intro("Logo", "The logo shows the product mark, the product name and the account people are working in. It sits at the top of the side nav and on sign-in pages.")
+    b += S.section("when-to-use", "When to use", S.example("At the top of the side nav", '<div style="width:226px">' + logo(button=True, menu_id="logo-demo-menu") + "</div>",
+        S.points("Use the logo at the top of the side nav, with the account under the product name.",
+                 "When people belong to more than one account, make the logo a button that opens the account menu. Try it here.",
+                 "When people have only one account, show the logo without the arrow, because there is nothing to switch to.")) +
+        S.example("On sign-in pages", logo(account=False, chevron=False),
+        S.points("Use the logo with the product name only on sign-in and create account pages, before anyone has picked an account.")))
+
+    b += S.section("anatomy", "Anatomy", S.anatomy(
+        logo(),
+        [{"n": 1, "sel": "img", "side": "top"},
+         {"n": 2, "sel": ".pallet-workspace__name", "side": "top"},
+         {"n": 3, "sel": ".pallet-workspace__org", "side": "bottom"},
+         {"n": 4, "sel": ".pallet-icon", "side": "bottom"}],
+        ".pallet-workspace",
+        ["The mark is the product's symbol. It is 36px and always shows.",
+         "The product name says which product people are in.",
+         "The account says which business people are working for, such as Acme Retail.",
+         "The arrow shows that the logo opens the account menu."]))
+
+    b += S.section("states", "States", S.example("Closed and open", '<div class="mock-row" style="align-items:flex-start;gap:var(--pallet-spacing-4xl);min-height:300px">'
+        + logo(button=True, menu_id="logo-state-closed") + logo(button=True, menu_id="logo-state-open", open_=True) + "</div>",
+        S.points("Closed is the default.",
+                 "Open shows the account menu 4px under the logo, at the same width.",
+                 "The logo also has hover and focus states from the browser, like any button.")))
+
+    b += S.section("variants", "Variants and properties", S.variants("What the logo shows", [[
+        ("Full", logo()), ("Without the account", logo(account=False)), ("Mark only", logo(mark_only=True))]]) + S.props_table([
+        ["Type", "Type is close or open. Open shows the account menu under the logo.", "Set <code>aria-expanded</code> on the button. <code>menu.js</code> does this when people click it."],
+        ["Show Waybill text", "This shows or hides the product name.", "Add or remove <code>.pallet-workspace__name</code>."],
+        ["Show sub account and Sub account name", "These show the account and set its name.", "Add <code>.pallet-workspace__org</code> with the account name."],
+        ["Show chevron", "This shows the arrow when the logo opens a menu.", "Add a <code>keyboard_arrow_down</code> icon after the text."],
+        ["Swap icon", "This swaps the mark for your product's own.", "Change the <code>img</code> inside <code>.pallet-workspace</code>."],
+    ]) + S.points("Use the mark only where space is tight, such as the compact side nav on tablets.",
+                  "Keep the mark the same size in every variant, so the logo doesn't jump when the text is hidden."))
+
+    b += S.section("content", "Content", S.example("The account menu", '<div style="min-height:300px">' + logo(button=True, menu_id="logo-content-menu", open_=True) + "</div>",
+        S.points("List the accounts first. The account people are in shows in blue.",
+                 "Put Account settings and Sign out after a divider, with Sign out last.",
+                 "Show each account by the name people know it by, such as Acme Wholesale, not by an ID.")))
+
+    b += S.section("accessibility", "Accessibility", S.a11y([
+        ("Build it with", "When the logo opens a menu, make it a <code>&lt;button&gt;</code> with <code>aria-haspopup=\"menu\"</code> and <code>aria-controls</code> set to the menu's id. Otherwise use a <code>&lt;div&gt;</code>."),
+        ("Accounts", "Give each account <code>role=\"menuitemradio\"</code> and mark the current one with <code>aria-checked=\"true\"</code>, so screen readers say which account is chosen."),
+        ("Keyboard", "Press <kbd>Enter</kbd> or <kbd>Space</kbd> to open the menu, the arrow keys to move through it, and Escape to close it. <code>menu.js</code> handles this."),
+        ("Mark", "Give the mark <code>alt=\"\"</code> when the product name is shown next to it. When the mark is alone, set its <code>alt</code> to the product name."),
+    ]))
+
+    b += S.section("tokens", "Tokens", S.tokens_table(["Part", "Text and icon", "Font"], [
+        ["product name", "text/default", "label-semibold"],
+        ["account", "text/body", "label-regular"],
+        ["arrow", "icons/default", "None"],
+        ["focus ring", "border/focus at border-weight/md", "None"],
+    ]) + "<p>The mark is 36px, with spacing/md between the mark, the text and the arrow. The menu opens spacing/xs under the logo.</p>")
+
+    b += S.section("code", "Use it in code", "<p>Add <code>menu.js</code> once per page when the logo opens a menu.</p>" + S.code(f'''
+<script src="{S.CDN}/menu.js" defer></script>
+
+<div class="pallet-workspace-menu">
+  <button type="button" class="pallet-workspace" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu">
+    <img src="logo-mark.svg" alt="">
+    <span class="pallet-workspace__text">
+      <span class="pallet-workspace__name">Waybill</span>
+      <span class="pallet-workspace__org" data-menu-value>Acme Retail</span>
+    </span>
+    <span class="pallet-icon" aria-hidden="true">keyboard_arrow_down</span>
+  </button>
+  <ul class="pallet-menu" id="account-menu" role="menu" aria-label="Accounts" hidden>
+    <li class="pallet-menu__item" role="menuitemradio" aria-checked="true" tabindex="-1">Acme Retail</li>
+    <li class="pallet-menu__item" role="menuitemradio" aria-checked="false" tabindex="-1">Acme Wholesale</li>
+    <li class="pallet-menu__divider" role="separator"></li>
+    <li class="pallet-menu__item" role="menuitem" tabindex="-1">Account settings</li>
+    <li class="pallet-menu__item" role="menuitem" tabindex="-1">Sign out</li>
+  </ul>
+</div>
+''') + "<p>When people pick an account, <code>menu.js</code> marks it as the chosen account and copies its name into the element marked <code>data-menu-value</code>.</p>")
+
+    b += S.section("related", "Related", S.related_list([
+        ("Side nav", "side-nav.html", f'<div style="width:200px">{nav_item("Carriers", "local_shipping", True)}</div>', "Use the side nav, which holds the logo at the top."),
+        ("Dropdown", "dropdown.html", '<span class="mock-text">Menu</span>', "Use the dropdown guide for the rules every Pallet menu follows."),
+        ("Avatar", "avatar.html", '<span class="mock-text">Mayank Jain</span>', "Use an avatar to show the person who is signed in, at the bottom of the side nav."),
+    ]))
+    S.page("components/logo.html", "Logo", b, "How to use the Pallet logo and its account menu.")
 
 
 # ---------------------------------------------------------------- Header
@@ -483,6 +598,7 @@ def build_stepper():
 
 def build_all():
     build_side_nav()
+    build_logo()
     build_header()
     build_breadcrumb()
     build_tabs()

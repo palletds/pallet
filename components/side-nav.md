@@ -14,7 +14,7 @@ The side nav lists the main sections of Waybill and shows which one people are i
 
 ## Anatomy
 
-1. The logo shows the Waybill mark, the product name and the account. The arrow opens a menu to switch accounts.
+1. The logo shows the Waybill mark, the product name and the account. The arrow opens a menu to switch accounts. The logo has its own guide.
 2. Nav items link to the main sections. The section people are in has a light blue background and blue text.
 3. Settings and help sit at the bottom, apart from the main sections.
 4. The avatar shows who is signed in and their role.
@@ -34,7 +34,7 @@ Each nav item has default, hover and focus states, and can be selected or not.
 | Type | Type can be expanded or compact. Compact shows only icons, with a menu button at the top that opens the full nav. Use it on tablets. | Add `pallet-side-nav--compact`. Each label stays in the page for screen readers. |
 | Nav item type and state | Each nav item can be selected or unselected, with default, hover and focus states. | Add `aria-current="page"` to the link for the section people are in. |
 | Nav item icon | Swap icon changes the icon. Show icon hides it. | Put a `.pallet-icon` span before the label. |
-| Logo | Show Waybill text, Show sub account and Show chevron turn the parts of the logo on or off. | Use `.pallet-workspace` with the mark, name and account. |
+| Logo | Show Waybill text, Show sub account and Show chevron turn the parts of the logo on or off. | Use `.pallet-workspace` with the mark, name and account. The logo guide has the full markup, with the account menu. |
 
 ## Accessibility
 
@@ -105,5 +105,6 @@ The side nav is 250px wide, or 60px when compact, with spacing/xl padding above 
 
 ## Related
 
+- [Logo](https://pallet.mayankjaindesign.com/components/logo.html): Use the logo at the top of the side nav, and to switch accounts.
 - [Header](https://pallet.mayankjaindesign.com/components/header.html): Use the header for the breadcrumb and app-wide tools.
 - [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html): Use tabs to switch between views inside a page.

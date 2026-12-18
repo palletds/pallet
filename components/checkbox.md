@@ -109,7 +109,7 @@ Option labels use label-regular. The box has radius/md corners and sits spacing/
 Add `checkbox.js` once per page if you use a parent checkbox. Plain checkboxes need only the CSS.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/checkbox.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/checkbox.js" defer></script>
 
 <fieldset class="pallet-choice-group" aria-describedby="carriers-hint">
   <legend class="pallet-label">Carriers</legend>

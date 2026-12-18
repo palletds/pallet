@@ -70,7 +70,7 @@ Each tab has spacing/md padding above and below, spacing/lg at the sides and spa
 Add `tabs.js` once per page for the arrow keys.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tabs.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.3/dist/tabs.js" defer></script>
 
 <div class="pallet-tabs" role="tablist" aria-label="Carrier views">
   <button type="button" class="pallet-tab" role="tab" aria-selected="true" aria-controls="all-panel">
