@@ -629,3 +629,7 @@ kbd { font-weight: var(--pallet-label-semibold-font-weight); }
 .sidebar.is-searching .nav-group + .nav-group { margin-top: var(--pallet-spacing-lg); }
 .nav-empty { margin: 0 var(--pallet-spacing-md); color: var(--pallet-text-body); }
 .mobile-menu .nav-search { position: static; margin: 0 0 var(--pallet-spacing-lg); padding: 0; }
+
+/* Two drawers side by side on the drawer guide */
+.drawer-pair { display: flex; flex-wrap: wrap; gap: var(--pallet-spacing-2xl); align-items: flex-start; }
+.drawer-pair .overlay-preview { flex: 1 1 320px; min-width: 0; }

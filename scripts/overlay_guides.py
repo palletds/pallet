@@ -34,18 +34,24 @@ def preview(inner):
     return f'<div class="overlay-preview">{inner}</div>'
 
 
-def drawer(dialog_id=None, long=False):
-    steps = NG.stepper(["Details", "Address", "Hours and capacity", "Carriers"], 0)
+_DRAWER_N = 0
+
+
+def drawer(dialog_id=None, long=False, stepper=True, title="Add a site", desc="Step 1 of 4", primary="Next"):
+    global _DRAWER_N
+    _DRAWER_N += 1
+    base = dialog_id or f"drawer-{_DRAWER_N}"
+    steps = NG.stepper(["Details", "Address", "Capacity", "Carriers"], 0) if stepper else ""
     fields = ('<div class="pallet-input-field"><label class="pallet-label" for="{0}-name">Site name</label><div class="pallet-field"><input id="{0}-name" placeholder="Gurugram FC-1"{1}></div>'
-              '<p class="pallet-input-field__hint">This shows in the side nav, reports and the carrier portal.</p></div>').format(dialog_id or "d", " autofocus" if dialog_id else "")
+              '<p class="pallet-input-field__hint">This shows in the side nav, reports and the carrier portal.</p></div>').format(base, " autofocus" if dialog_id else "")
     if long:
-        fields += "".join(f'<div class="pallet-input-field"><label class="pallet-label" for="{dialog_id or "d"}-f{i}">{l}</label><div class="pallet-field"><input id="{dialog_id or "d"}-f{i}" placeholder="{p}"></div></div>'
+        fields += "".join(f'<div class="pallet-input-field"><label class="pallet-label" for="{base}-f{i}">{l}</label><div class="pallet-field"><input id="{base}-f{i}" placeholder="{p}"></div></div>'
                           for i, (l, p) in enumerate([("Site code", "GGN1"), ("Contact name", "Priya Sharma"), ("Contact phone", "98100 12345"), ("Daily capacity", "2,000 orders"), ("Pickup cut-off", "5:00 pm")]))
     close = (f'<button type="button" class="pallet-button-icon pallet-button-icon--transparent" aria-label="Close"{" data-pallet-close" if dialog_id else ""}>{S.icon("close")}</button>')
-    tid = (dialog_id or "d") + "-title"
-    inner = (f'<div class="pallet-drawer__head"><div class="pallet-page-heading"><h2 id="{tid}">Add a site</h2><p>Step 1 of 4</p></div>{close}</div>'
+    tid = base + "-title"
+    inner = (f'<div class="pallet-drawer__head"><div class="pallet-page-heading"><h2 id="{tid}">{title}</h2>{f"<p>{desc}</p>" if desc else ""}</div>{close}</div>'
              f'{steps}<hr class="pallet-separator"><div class="pallet-drawer__body">{fields}</div><hr class="pallet-separator">'
-             f'<div class="pallet-drawer__foot">{S.btn("button", "outlined", "Cancel", attrs=" data-pallet-close" if dialog_id else "")}{S.btn("button", "filled", "Next")}</div>')
+             f'<div class="pallet-drawer__foot">{S.btn("button", "outlined", "Cancel", attrs=" data-pallet-close" if dialog_id else "")}{S.btn("button", "filled", primary)}</div>')
     if dialog_id:
         return f'<dialog class="pallet-drawer" id="{dialog_id}" aria-labelledby="{tid}">{inner}</dialog>'
     return f'<div class="pallet-drawer" role="dialog" aria-labelledby="{tid}">{inner}</div>'
@@ -157,15 +163,21 @@ def build_drawer():
         ".pallet-drawer",
         ["The title is one line with no full stop, with an optional line under it, such as the step.",
          "The close button sits in the header, with any other actions for the drawer.",
-         "A stepper shows the steps, when the task has three or more.",
+         "A stepper shows the steps, when the task has three or more. Turn it off for a task with one or two steps.",
          "The body holds the fields, and scrolls when it is long.",
          "The buttons sit in a footer that stays in place while the body scrolls."], wide=True))
 
-    b += S.section("variants", "Variants and properties", S.props_table([
-            ["Header", "The header holds a page heading and a transparent close button icon.", "Use <code>.pallet-drawer__head</code>."],
-            ["Stepper", "A stepper sits under the header for a task with three or more steps. Leave it out for a single step.", "Add a <code>.pallet-stepper</code> after the header."],
+    b += S.section("variants", "Variants and properties", S.example("With and without a stepper",
+        '<div class="drawer-pair">' + preview(drawer()) + preview(drawer(stepper=False, title="Edit site", desc="Gurugram FC-1", primary="Save changes")) + '</div>',
+        S.points("Add a site takes four steps, so it shows the stepper.",
+                 "Edit site is a single form, so its stepper is off and the main button says Save changes."), "column") + S.props_table([
+            ["Drawer Heading", "This sets the title of the drawer, such as Add a site. Write it in sentence case, with no full stop.", "The text of the <code>&lt;h2&gt;</code> in <code>.pallet-page-heading</code>."],
+            ["Short Description", "This sets the line under the title, such as Step 1 of 4 or a short note about the task.", "The <code>&lt;p&gt;</code> under the <code>&lt;h2&gt;</code>."],
+            ["Show Heading and Show Description", "These show or hide the title and the line under it. Keep the heading on in screens, because screen readers use it as the drawer's name. Turn the description off when there is nothing useful to add.", "Leave out the <code>&lt;p&gt;</code> for no description. Always keep the <code>&lt;h2&gt;</code>."],
+            ["Show stepper", "This shows or hides the stepper under the header. It is on by default. Turn it on for a task with three or more steps, and off for a single form.", "Add a <code>.pallet-stepper</code> after the header, or leave it out."],
+            ["Header", "The header holds the page heading and a transparent close button icon.", "Use <code>.pallet-drawer__head</code>."],
             ["Footer buttons", "An outlined button and a filled button, on the right.", "Use <code>.pallet-drawer__foot</code>."],
-        ]) + "<p>The drawer has no variants in Figma. Its parts are shown in the anatomy above.</p>")
+        ]) + "<p>The drawer has no variants in Figma. Change it with the properties above, and put the form fields in the body.</p>")
 
     b += S.section("accessibility", "Accessibility", S.a11y([
         ("Build it with", "Use a <code>&lt;dialog class=\"pallet-drawer\"&gt;</code> opened with <code>showModal()</code>, or with <code>overlay.js</code>."),

@@ -3606,19 +3606,27 @@ A drawer slides in from the right for a longer task, such as adding a site, whil
 
 1. The title is one line with no full stop, with an optional line under it, such as the step.
 2. The close button sits in the header, with any other actions for the drawer.
-3. A stepper shows the steps, when the task has three or more.
+3. A stepper shows the steps, when the task has three or more. Turn it off for a task with one or two steps.
 4. The body holds the fields, and scrolls when it is long.
 5. The buttons sit in a footer that stays in place while the body scrolls.
 
 ### Variants and properties
 
+#### With and without a stepper
+
+- Add a site takes four steps, so it shows the stepper.
+- Edit site is a single form, so its stepper is off and the main button says Save changes.
+
 | Property | What it does | In code |
 | --- | --- | --- |
-| Header | The header holds a page heading and a transparent close button icon. | Use `.pallet-drawer__head`. |
-| Stepper | A stepper sits under the header for a task with three or more steps. Leave it out for a single step. | Add a `.pallet-stepper` after the header. |
+| Drawer Heading | This sets the title of the drawer, such as Add a site. Write it in sentence case, with no full stop. | The text of the `<h2>` in `.pallet-page-heading`. |
+| Short Description | This sets the line under the title, such as Step 1 of 4 or a short note about the task. | The `<p>` under the `<h2>`. |
+| Show Heading and Show Description | These show or hide the title and the line under it. Keep the heading on in screens, because screen readers use it as the drawer's name. Turn the description off when there is nothing useful to add. | Leave out the `<p>` for no description. Always keep the `<h2>`. |
+| Show stepper | This shows or hides the stepper under the header. It is on by default. Turn it on for a task with three or more steps, and off for a single form. | Add a `.pallet-stepper` after the header, or leave it out. |
+| Header | The header holds the page heading and a transparent close button icon. | Use `.pallet-drawer__head`. |
 | Footer buttons | An outlined button and a filled button, on the right. | Use `.pallet-drawer__foot`. |
 
-The drawer has no variants in Figma. Its parts are shown in the anatomy above.
+The drawer has no variants in Figma. Change it with the properties above, and put the form fields in the body.
 
 ### Accessibility
 
