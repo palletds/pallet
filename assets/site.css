@@ -569,12 +569,12 @@ kbd { font-weight: var(--pallet-label-semibold-font-weight); }
 .thumbs-count { margin: var(--pallet-spacing-md) 0 0; color: var(--pallet-text-body); font-size: 14px; line-height: 20px; }
 @media (min-width: 601px) { .thumbs-count { display: none; } }
 
-/* Small screens: a bar fixed to the bottom of every guide, with the previous guide, a button that opens the list of all guides, and the next guide. */
+/* Small screens: a bar fixed to the bottom of every guide, with the previous guide and the next guide. The full list of guides is in the menu at the top. */
 .guide-bar { display: none; }
 @media (max-width: 960px) {
   .guide-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--pallet-spacing-md);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--pallet-spacing-md);
     padding: var(--pallet-spacing-sm) var(--pallet-spacing-lg) calc(var(--pallet-spacing-sm) + env(safe-area-inset-bottom));
     background: var(--pallet-surface-default); border-top: var(--pallet-border-weight-sm) solid var(--pallet-border-default);
   }

@@ -16,9 +16,6 @@
     }
   }
   btn.addEventListener("click", function () { set(menu.hidden); });
-  // The "All guides" button in the bar at the bottom of guides opens the same menu.
-  var all = document.querySelector(".guide-bar__all");
-  if (all) all.addEventListener("click", function () { set(true); btn.focus(); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !menu.hidden) { set(false); btn.focus(); }
   });

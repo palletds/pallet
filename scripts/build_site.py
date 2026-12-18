@@ -98,7 +98,6 @@ def page(path, title, body, description, home=False, root=False):
             return f'<a class="guide-bar__{cls}" href="{up}{h}">{inner}</a>'
         guide_bar = ('<nav class="guide-bar" aria-label="Previous and next guide">'
                      + side(idx - 1, "prev", "chevron_left", "Previous")
-                     + '<button type="button" class="pallet-button-icon pallet-button-icon--outlined guide-bar__all" aria-controls="site-menu" aria-label="All guides"><span class="pallet-icon" aria-hidden="true">menu</span></button>'
                      + side(idx + 1, "next", "chevron_right", "Next")
                      + '</nav>')
     doc = f"""<!doctype html>
