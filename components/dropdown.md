@@ -133,9 +133,5 @@ Add `dropdown.js` once per page. It turns every `.pallet-dropdown` into Pallet's
 
 ## Related
 
-- [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
-
-  Use radio buttons for four options or fewer.
-- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)
-
-  Use button icon with a menu for actions on a table row.
+- [Radio](https://pallet.mayankjaindesign.com/components/radio.html): Use radio buttons for four options or fewer.
+- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html): Use button icon with a menu for actions on a table row.

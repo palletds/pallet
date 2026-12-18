@@ -84,9 +84,5 @@ Add `tabs.js` once per page for the arrow keys.
 
 ## Related
 
-- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
-
-  Use a button group to switch how the same content is shown.
-- [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html)
-
-  Use the side nav to move to another section.
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html): Use a button group to switch how the same content is shown.
+- [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html): Use the side nav to move to another section.

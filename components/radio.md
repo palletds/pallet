@@ -105,12 +105,6 @@ Option labels use label-regular, and the title above a description uses label-se
 
 ## Related
 
-- [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html)
-
-  Use checkboxes when people can pick more than one option.
-- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
-
-  Use a dropdown when there are five or more options.
-- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
-
-  Use a button group to switch between views of the same content.
+- [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html): Use checkboxes when people can pick more than one option.
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html): Use a dropdown when there are five or more options.
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html): Use a button group to switch between views of the same content.

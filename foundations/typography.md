@@ -50,15 +50,15 @@ IBM Plex Sans covers Latin and Cyrillic, and it has sister families for Devanaga
 
 Set `lang` on every translated string, so the browser picks the matching Plex family. Arabic also needs `dir="rtl"`, which mirrors the side nav and the alignment of tables.
 
-EnglishRate card updated for 1,248 pincodes
+English: Rate card updated for 1,248 pincodes
 
-Hindi1,248 पिनकोड के लिए रेट कार्ड अपडेट किया गया
+Hindi: 1,248 पिनकोड के लिए रेट कार्ड अपडेट किया गया
 
-Arabicتم تحديث بطاقة الأسعار لـ 1,248 رمزًا بريديًا
+Arabic: تم تحديث بطاقة الأسعار لـ 1,248 رمزًا بريديًا
 
-Japanese1,248件の郵便番号の料金表を更新しました
+Japanese: 1,248件の郵便番号の料金表を更新しました
 
-RussianТарифы обновлены для 1 248 индексов
+Russian: Тарифы обновлены для 1 248 индексов
 
 ## Numbers that line up
 

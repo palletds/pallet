@@ -104,15 +104,7 @@ Add `button-group.js` once per page, so the arrow keys move the focus without se
 
 ## Related
 
-- [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
-
-  Use tabs when each option shows different content.
-- [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
-
-  Use radio buttons for a choice that is saved with a form.
-- [Switch](https://pallet.mayankjaindesign.com/components/switch.html)
-
-  Use a switch to turn a setting on or off straight away.
-- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)
-
-  Use button icon for a single action.
+- [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html): Use tabs when each option shows different content.
+- [Radio](https://pallet.mayankjaindesign.com/components/radio.html): Use radio buttons for a choice that is saved with a form.
+- [Switch](https://pallet.mayankjaindesign.com/components/switch.html): Use a switch to turn a setting on or off straight away.
+- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html): Use button icon for a single action.

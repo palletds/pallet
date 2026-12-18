@@ -105,15 +105,7 @@ Every type uses spacing/sm between icon and label, spacing/md on the sides, bord
 
 ## Related
 
-- [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
-
-  Use link button to go to another page.
-- [Destructive button](https://pallet.mayankjaindesign.com/components/destructive-button.html)
-
-  Use destructive button for the last step of a delete.
-- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)
-
-  Use button icon where space is tight, such as in a table row.
-- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
-
-  Use button group to switch between views.
+- [Link button](https://pallet.mayankjaindesign.com/components/link-button.html): Use link button to go to another page.
+- [Destructive button](https://pallet.mayankjaindesign.com/components/destructive-button.html): Use destructive button for the last step of a delete.
+- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html): Use button icon where space is tight, such as in a table row.
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html): Use button group to switch between views.

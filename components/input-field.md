@@ -151,9 +151,5 @@ The field is at least size/control-md tall, with spacing/sm padding and radius/m
 
 ## Related
 
-- [Text area](https://pallet.mayankjaindesign.com/components/text-area.html)
-
-  Use text area for values that run to more than one line.
-- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
-
-  Use dropdown when people pick one value from five or more options.
+- [Text area](https://pallet.mayankjaindesign.com/components/text-area.html): Use text area for values that run to more than one line.
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html): Use dropdown when people pick one value from five or more options.

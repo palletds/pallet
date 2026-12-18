@@ -88,6 +88,4 @@ The empty state is up to 400px wide and centred, with spacing/xl between the ico
 
 ## Related
 
-- [Button](https://pallet.mayankjaindesign.com/components/button.html)
-
-  Use one filled button for the next step.
+- [Button](https://pallet.mayankjaindesign.com/components/button.html): Use one filled button for the next step.

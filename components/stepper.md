@@ -65,6 +65,4 @@ Each bar is 8px tall with radius/full ends. Steps are spacing/md apart, with spa
 
 ## Related
 
-- [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
-
-  Use tabs when people can move between views in any order.
+- [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html): Use tabs when people can move between views in any order.

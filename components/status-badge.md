@@ -70,6 +70,4 @@ Compact badges use body-small, spacing/xs padding at the sides and radius/md cor
 
 ## Related
 
-- [Badge counter](https://pallet.mayankjaindesign.com/components/badge-counter.html)
-
-  Use a badge counter to show how many items there are.
+- [Badge counter](https://pallet.mayankjaindesign.com/components/badge-counter.html): Use a badge counter to show how many items there are.

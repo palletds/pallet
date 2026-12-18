@@ -43,6 +43,4 @@ The parts are spacing/xs apart.
 
 ## Related
 
-- [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
-
-  Use a KPI card to give a key number more weight.
+- [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html): Use a KPI card to give a key number more weight.

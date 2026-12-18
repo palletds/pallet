@@ -59,9 +59,5 @@ The counter is 20px tall in body-small, at least 20px wide. Muted counters have 
 
 ## Related
 
-- [Status badge](https://pallet.mayankjaindesign.com/components/status-badge.html)
-
-  Use a status badge to show a state.
-- [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
-
-  Use a badge counter in a tab to show how many items it holds.
+- [Status badge](https://pallet.mayankjaindesign.com/components/status-badge.html): Use a status badge to show a state.
+- [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html): Use a badge counter in a tab to show how many items it holds.

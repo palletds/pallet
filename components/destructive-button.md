@@ -90,6 +90,4 @@ Spacing, radius and border weight match button.
 
 ## Related
 
-- [Button](https://pallet.mayankjaindesign.com/components/button.html)
-
-  Use button for anything that can be undone, and show a snackbar with Undo after a reversible removal.
+- [Button](https://pallet.mayankjaindesign.com/components/button.html): Use button for anything that can be undone, and show a snackbar with Undo after a reversible removal.

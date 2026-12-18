@@ -26,6 +26,17 @@ def to_markdown(path):
     for sel in DROP:
         for el in main.select(sel):
             el.decompose()
+    # Each related guide becomes one line: its link, then the sentence on when to use it.
+    for item in main.select(".related-item"):
+        link, text = item.select_one("a"), item.select_one("p")
+        if link:
+            item.clear()
+            item.append(link)
+            if text:
+                item.append(": " + text.get_text(" ", strip=True))
+    # Script samples read as "English: text".
+    for name in main.select(".script-row__name"):
+        name.string = name.get_text() + ": "
     # Links point at the live site, so they still work when the text is read elsewhere.
     base = os.path.dirname(path)
     for a in main.select("a[href]"):

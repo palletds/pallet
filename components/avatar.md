@@ -62,6 +62,4 @@ The avatar is 40px with radius/full. In an avatar label it sits spacing/sm from 
 
 ## Related
 
-- [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html)
-
-  Use the side nav, which shows the signed-in person at the bottom.
+- [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html): Use the side nav, which shows the signed-in person at the bottom.

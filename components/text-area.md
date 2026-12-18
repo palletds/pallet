@@ -94,6 +94,4 @@ The text area uses the same padding, corners and gaps as the input field, and st
 
 ## Related
 
-- [Input field](https://pallet.mayankjaindesign.com/components/input-field.html)
-
-  Use input field for values that fit on one line.
+- [Input field](https://pallet.mayankjaindesign.com/components/input-field.html): Use input field for values that fit on one line.

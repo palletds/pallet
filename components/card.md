@@ -45,6 +45,4 @@ The card has spacing/lg padding and radius/lg corners. The heading and descripti
 
 ## Related
 
-- [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
-
-  Use a KPI card for one key number.
+- [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html): Use a KPI card for one key number.

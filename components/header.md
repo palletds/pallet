@@ -59,9 +59,5 @@ The header has spacing/md padding above and below and spacing/2xl at the sides, 
 
 ## Related
 
-- [Breadcrumb](https://pallet.mayankjaindesign.com/components/breadcrumb.html)
-
-  Use the breadcrumb inside the header to show where people are.
-- [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html)
-
-  Use the side nav to move between the main sections.
+- [Breadcrumb](https://pallet.mayankjaindesign.com/components/breadcrumb.html): Use the breadcrumb inside the header to show where people are.
+- [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html): Use the side nav to move between the main sections.

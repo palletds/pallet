@@ -69,9 +69,5 @@ Pagination has spacing/md padding above and below and spacing/lg at the sides, w
 
 ## Related
 
-- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)
-
-  Use outlined button icons to move between pages.
-- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
-
-  Use a dropdown for rows per page.
+- [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html): Use outlined button icons to move between pages.
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html): Use a dropdown for rows per page.

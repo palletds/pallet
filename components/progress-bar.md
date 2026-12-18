@@ -57,6 +57,4 @@ The bar is 8px tall with radius/full ends, spacing/sm below the label.
 
 ## Related
 
-- [Stepper](https://pallet.mayankjaindesign.com/components/stepper.html)
-
-  Use a stepper to show progress through the steps of a task.
+- [Stepper](https://pallet.mayankjaindesign.com/components/stepper.html): Use a stepper to show progress through the steps of a task.

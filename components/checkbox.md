@@ -131,12 +131,6 @@ Add `checkbox.js` once per page if you use a parent checkbox. Plain checkboxes n
 
 ## Related
 
-- [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
-
-  Use radio buttons when people pick exactly one option.
-- [Switch](https://pallet.mayankjaindesign.com/components/switch.html)
-
-  Use a switch for a setting that applies straight away.
-- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
-
-  Use a multiselect dropdown when the list of options is long.
+- [Radio](https://pallet.mayankjaindesign.com/components/radio.html): Use radio buttons when people pick exactly one option.
+- [Switch](https://pallet.mayankjaindesign.com/components/switch.html): Use a switch for a setting that applies straight away.
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html): Use a multiselect dropdown when the list of options is long.

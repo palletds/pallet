@@ -64,9 +64,5 @@ Current page
 
 ## Related
 
-- [Header](https://pallet.mayankjaindesign.com/components/header.html)
-
-  Use the header to hold the breadcrumb and app-wide tools.
-- [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
-
-  Use link button for a single link to another page.
+- [Header](https://pallet.mayankjaindesign.com/components/header.html): Use the header to hold the breadcrumb and app-wide tools.
+- [Link button](https://pallet.mayankjaindesign.com/components/link-button.html): Use link button for a single link to another page.

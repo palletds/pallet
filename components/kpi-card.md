@@ -69,9 +69,5 @@ The card has spacing/2xl padding, radius/lg corners and spacing/md between the i
 
 ## Related
 
-- [Key value](https://pallet.mayankjaindesign.com/components/key-value.html)
-
-  Use key value for a label and value without a card.
-- [Icon item](https://pallet.mayankjaindesign.com/components/icon-item.html)
-
-  Use an icon item for the icon in a KPI card.
+- [Key value](https://pallet.mayankjaindesign.com/components/key-value.html): Use key value for a label and value without a card.
+- [Icon item](https://pallet.mayankjaindesign.com/components/icon-item.html): Use an icon item for the icon in a KPI card.
