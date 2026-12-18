@@ -45,8 +45,6 @@ The card has spacing/lg padding and radius/lg corners. The heading and descripti
 
 ## Related
 
-- 19,840 pincodes
-
-  [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
+- [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
 
   Use a KPI card for one key number.

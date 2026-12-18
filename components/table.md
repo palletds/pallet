@@ -161,13 +161,9 @@ Add `table.js` once per page for selecting rows and the batch actions bar.
 - [Pagination](https://pallet.mayankjaindesign.com/components/pagination.html)
 
   Use pagination right under a long table.
-- Covered
-
-  [Status badge](https://pallet.mayankjaindesign.com/components/status-badge.html)
+- [Status badge](https://pallet.mayankjaindesign.com/components/status-badge.html)
 
   Use a status badge for a state in a table cell.
-- 1. Add a site
-
-  [List](https://pallet.mayankjaindesign.com/components/list.html)
+- [List](https://pallet.mayankjaindesign.com/components/list.html)
 
   Use a list for a few simple items.

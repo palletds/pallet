@@ -34,8 +34,6 @@ The small size is 40px with a 24px icon, and the medium size is 60px with a 40px
 
 ## Related
 
-- 19,840 pincodes
-
-  [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
+- [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
 
   Use an icon item in a KPI card.

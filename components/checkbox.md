@@ -131,18 +131,12 @@ Add `checkbox.js` once per page if you use a parent checkbox. Plain checkboxes n
 
 ## Related
 
-- SurfaceExpress
-
-  [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
+- [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
 
   Use radio buttons when people pick exactly one option.
-- Accept new orders
-
-  [Switch](https://pallet.mayankjaindesign.com/components/switch.html)
+- [Switch](https://pallet.mayankjaindesign.com/components/switch.html)
 
   Use a switch for a setting that applies straight away.
-- Choose carriersBhiwandi FC-2Gurugram FC-1Hosur FC-3Kolkata FC-4Sriperumbudur FC
-
-  [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
 
   Use a multiselect dropdown when the list of options is long.

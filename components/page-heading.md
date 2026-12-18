@@ -47,8 +47,6 @@ The title and description are spacing/xs apart.
 
 ## Related
 
-- Warehouses / Sites
-
-  [Breadcrumb](https://pallet.mayankjaindesign.com/components/breadcrumb.html)
+- [Breadcrumb](https://pallet.mayankjaindesign.com/components/breadcrumb.html)
 
   Use the breadcrumb in the header to show where the page sits.

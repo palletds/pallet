@@ -154,8 +154,6 @@ The field is at least size/control-md tall, with spacing/sm padding and radius/m
 - [Text area](https://pallet.mayankjaindesign.com/components/text-area.html)
 
   Use text area for values that run to more than one line.
-- Bhiwandi FC-2Gurugram FC-1Hosur FC-3Kolkata FC-4Sriperumbudur FC
-
-  [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
 
   Use dropdown when people pick one value from five or more options.

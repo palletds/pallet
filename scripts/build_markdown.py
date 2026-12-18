@@ -17,7 +17,7 @@ os.chdir(ROOT)
 
 SITE = B.SITE
 DROP = [".stage", ".anatomy-figure", ".pallet-icon", ".code-head", ".site-footer", "script", "style", "img", "svg",
-        ".guide-bar", ".pallet-visually-hidden", ".use-result", ".use-ai__result", ".mock-row", ".thumbs"]
+        ".guide-bar", ".related-demo", ".pallet-visually-hidden", ".use-result", ".use-ai__result", ".mock-row", ".thumbs"]
 
 
 def to_markdown(path):

@@ -69,9 +69,7 @@ The card has spacing/2xl padding, radius/lg corners and spacing/md between the i
 
 ## Related
 
-- Orders today1,240
-
-  [Key value](https://pallet.mayankjaindesign.com/components/key-value.html)
+- [Key value](https://pallet.mayankjaindesign.com/components/key-value.html)
 
   Use key value for a label and value without a card.
 - [Icon item](https://pallet.mayankjaindesign.com/components/icon-item.html)

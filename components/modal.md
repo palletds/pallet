@@ -99,13 +99,9 @@ Add `overlay.js` once per page.
 
 ## Related
 
-- Add a site
-
-  [Drawer](https://pallet.mayankjaindesign.com/components/drawer.html)
+- [Drawer](https://pallet.mayankjaindesign.com/components/drawer.html)
 
   Use a drawer for a longer task or several steps.
-- Delete site
-
-  [Destructive button](https://pallet.mayankjaindesign.com/components/destructive-button.html)
+- [Destructive button](https://pallet.mayankjaindesign.com/components/destructive-button.html)
 
   Use a destructive button as the primary in a destructive modal.

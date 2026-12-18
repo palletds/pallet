@@ -88,14 +88,9 @@ The side nav is 250px wide, or 60px when compact, with spacing/xl padding above 
 
 ## Related
 
-- 1. [Warehouses](#)
-  2. Sites
-
-  [Header](https://pallet.mayankjaindesign.com/components/header.html)
+- [Header](https://pallet.mayankjaindesign.com/components/header.html)
 
   Use the header for the breadcrumb and app-wide tools.
-- All8Active5
-
-  [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
+- [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
 
   Use tabs to switch between views inside a page.

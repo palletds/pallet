@@ -121,18 +121,12 @@ The track has spacing/xs padding and radius/full corners. The label uses label-r
 
 ## Related
 
-- Email the rate card
-
-  [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html)
+- [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html)
 
   Use a checkbox for a choice that waits for a Save button.
-- SurfaceExpress
-
-  [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
+- [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
 
   Use radio buttons when a setting has more than two options.
-- GridTable
-
-  [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
 
   Use a button group to switch between views of the same content.

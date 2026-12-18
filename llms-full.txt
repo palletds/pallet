@@ -714,22 +714,16 @@ Every type uses spacing/sm between icon and label, spacing/md on the sides, bord
 
 ### Related
 
-- [View rate card](#)
-
-  [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
+- [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
 
   Use link button to go to another page.
-- Delete carrier
-
-  [Destructive button](https://pallet.mayankjaindesign.com/components/destructive-button.html)
+- [Destructive button](https://pallet.mayankjaindesign.com/components/destructive-button.html)
 
   Use destructive button for the last step of a delete.
 - [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)
 
   Use button icon where space is tight, such as in a table row.
-- CardsTable
-
-  [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
 
   Use button group to switch between views.
 
@@ -827,9 +821,7 @@ Spacing, radius and border weight match button.
 
 ### Related
 
-- Remove carrier
-
-  [Button](https://pallet.mayankjaindesign.com/components/button.html)
+- [Button](https://pallet.mayankjaindesign.com/components/button.html)
 
   Use button for anything that can be undone, and show a snackbar with Undo after a reversible removal.
 
@@ -922,9 +914,7 @@ A link button has no fill, border or padding. It uses spacing/md between icon an
 
 ### Related
 
-- Add carrier
-
-  [Button](https://pallet.mayankjaindesign.com/components/button.html)
+- [Button](https://pallet.mayankjaindesign.com/components/button.html)
 
   Use button when the action is the main one in its area.
 
@@ -1020,14 +1010,10 @@ Padding is spacing/sm on every side, corners are radius/lg and the border is bor
 
 ### Related
 
-- Download CSV
-
-  [Button](https://pallet.mayankjaindesign.com/components/button.html)
+- [Button](https://pallet.mayankjaindesign.com/components/button.html)
 
   Use button when a text label is clearer than an icon.
-- CardsTable
-
-  [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
 
   Use button group to switch between two or more views.
 
@@ -1139,19 +1125,13 @@ Add `button-group.js` once per page, so the arrow keys move the focus without se
 
 ### Related
 
-- All8Active5
-
-  [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
+- [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
 
   Use tabs when each option shows different content.
-- Own warehouse3PL partner
-
-  [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
+- [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
 
   Use radio buttons for a choice that is saved with a form.
-- Accept new orders
-
-  [Switch](https://pallet.mayankjaindesign.com/components/switch.html)
+- [Switch](https://pallet.mayankjaindesign.com/components/switch.html)
 
   Use a switch to turn a setting on or off straight away.
 - [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)
@@ -1316,9 +1296,7 @@ The field is at least size/control-md tall, with spacing/sm padding and radius/m
 - [Text area](https://pallet.mayankjaindesign.com/components/text-area.html)
 
   Use text area for values that run to more than one line.
-- Bhiwandi FC-2Gurugram FC-1Hosur FC-3Kolkata FC-4Sriperumbudur FC
-
-  [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
 
   Use dropdown when people pick one value from five or more options.
 
@@ -1561,9 +1539,7 @@ Add `dropdown.js` once per page. It turns every `.pallet-dropdown` into Pallet's
 
 ### Related
 
-- SurfaceExpressSame day
-
-  [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
+- [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
 
   Use radio buttons for four options or fewer.
 - [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)
@@ -1705,19 +1681,13 @@ Add `checkbox.js` once per page if you use a parent checkbox. Plain checkboxes n
 
 ### Related
 
-- SurfaceExpress
-
-  [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
+- [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
 
   Use radio buttons when people pick exactly one option.
-- Accept new orders
-
-  [Switch](https://pallet.mayankjaindesign.com/components/switch.html)
+- [Switch](https://pallet.mayankjaindesign.com/components/switch.html)
 
   Use a switch for a setting that applies straight away.
-- Choose carriersBhiwandi FC-2Gurugram FC-1Hosur FC-3Kolkata FC-4Sriperumbudur FC
-
-  [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
 
   Use a multiselect dropdown when the list of options is long.
 
@@ -1830,19 +1800,13 @@ Option labels use label-regular, and the title above a description uses label-se
 
 ### Related
 
-- Blue DartDelhivery
-
-  [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html)
+- [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html)
 
   Use checkboxes when people can pick more than one option.
-- Bhiwandi FC-2Gurugram FC-1Hosur FC-3Kolkata FC-4Sriperumbudur FC
-
-  [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
 
   Use a dropdown when there are five or more options.
-- GridTable
-
-  [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
 
   Use a button group to switch between views of the same content.
 
@@ -1971,19 +1935,13 @@ The track has spacing/xs padding and radius/full corners. The label uses label-r
 
 ### Related
 
-- Email the rate card
-
-  [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html)
+- [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html)
 
   Use a checkbox for a choice that waits for a Save button.
-- SurfaceExpress
-
-  [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
+- [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
 
   Use radio buttons when a setting has more than two options.
-- GridTable
-
-  [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
 
   Use a button group to switch between views of the same content.
 
@@ -2079,15 +2037,10 @@ The side nav is 250px wide, or 60px when compact, with spacing/xl padding above 
 
 ### Related
 
-- 1. [Warehouses](#)
-  2. Sites
-
-  [Header](https://pallet.mayankjaindesign.com/components/header.html)
+- [Header](https://pallet.mayankjaindesign.com/components/header.html)
 
   Use the header for the breadcrumb and app-wide tools.
-- All8Active5
-
-  [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
+- [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
 
   Use tabs to switch between views inside a page.
 
@@ -2154,15 +2107,10 @@ The header has spacing/md padding above and below and spacing/2xl at the sides, 
 
 ### Related
 
-- 1. [Warehouses](#)
-  2. Sites
-
-  [Breadcrumb](https://pallet.mayankjaindesign.com/components/breadcrumb.html)
+- [Breadcrumb](https://pallet.mayankjaindesign.com/components/breadcrumb.html)
 
   Use the breadcrumb inside the header to show where people are.
-- [Carriers](#)
-
-  [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html)
+- [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html)
 
   Use the side nav to move between the main sections.
 
@@ -2237,9 +2185,7 @@ Current page
 - [Header](https://pallet.mayankjaindesign.com/components/header.html)
 
   Use the header to hold the breadcrumb and app-wide tools.
-- [View rate card](#)
-
-  [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
+- [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
 
   Use link button for a single link to another page.
 
@@ -2331,14 +2277,10 @@ Add `tabs.js` once per page for the arrow keys.
 
 ### Related
 
-- GridTable
-
-  [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
 
   Use a button group to switch how the same content is shown.
-- [Carriers](#)
-
-  [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html)
+- [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html)
 
   Use the side nav to move to another section.
 
@@ -2418,9 +2360,7 @@ Pagination has spacing/md padding above and below and spacing/lg at the sides, w
 - [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)
 
   Use outlined button icons to move between pages.
-- Bhiwandi FC-2Gurugram FC-1Hosur FC-3Kolkata FC-4Sriperumbudur FC
-
-  [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
 
   Use a dropdown for rows per page.
 
@@ -2493,9 +2433,7 @@ Each bar is 8px tall with radius/full ends. Steps are spacing/md apart, with spa
 
 ### Related
 
-- DetailsActivity
-
-  [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
+- [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
 
   Use tabs when people can move between views in any order.
 
@@ -2573,9 +2511,7 @@ Compact badges use body-small, spacing/xs padding at the sides and radius/md cor
 
 ### Related
 
-- Active5
-
-  [Badge counter](https://pallet.mayankjaindesign.com/components/badge-counter.html)
+- [Badge counter](https://pallet.mayankjaindesign.com/components/badge-counter.html)
 
   Use a badge counter to show how many items there are.
 
@@ -2642,14 +2578,10 @@ The counter is 20px tall in body-small, at least 20px wide. Muted counters have 
 
 ### Related
 
-- Covered
-
-  [Status badge](https://pallet.mayankjaindesign.com/components/status-badge.html)
+- [Status badge](https://pallet.mayankjaindesign.com/components/status-badge.html)
 
   Use a status badge to show a state.
-- All8
-
-  [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
+- [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html)
 
   Use a badge counter in a tab to show how many items it holds.
 
@@ -2731,16 +2663,10 @@ The snackbar is 400px wide with spacing/lg padding and radius/xl corners. The ti
 
 ### Related
 
-- Site code
-
-  Enter 4 characters.
-
-  [Input field](https://pallet.mayankjaindesign.com/components/input-field.html)
+- [Input field](https://pallet.mayankjaindesign.com/components/input-field.html)
 
   Use an inline error in a form for a message that must stay visible.
-- [View site](#)
-
-  [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
+- [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
 
   Use a link button for the one action in a snackbar.
 
@@ -2805,10 +2731,7 @@ The bar is 8px tall with radius/full ends, spacing/sm below the label.
 
 ### Related
 
-- 1. Details
-  2. Address
-
-  [Stepper](https://pallet.mayankjaindesign.com/components/stepper.html)
+- [Stepper](https://pallet.mayankjaindesign.com/components/stepper.html)
 
   Use a stepper to show progress through the steps of a task.
 
@@ -2904,9 +2827,7 @@ The empty state is up to 400px wide and centred, with spacing/xl between the ico
 
 ### Related
 
-- Add carrier
-
-  [Button](https://pallet.mayankjaindesign.com/components/button.html)
+- [Button](https://pallet.mayankjaindesign.com/components/button.html)
 
   Use one filled button for the next step.
 
@@ -3075,14 +2996,10 @@ Add `table.js` once per page for selecting rows and the batch actions bar.
 - [Pagination](https://pallet.mayankjaindesign.com/components/pagination.html)
 
   Use pagination right under a long table.
-- Covered
-
-  [Status badge](https://pallet.mayankjaindesign.com/components/status-badge.html)
+- [Status badge](https://pallet.mayankjaindesign.com/components/status-badge.html)
 
   Use a status badge for a state in a table cell.
-- 1. Add a site
-
-  [List](https://pallet.mayankjaindesign.com/components/list.html)
+- [List](https://pallet.mayankjaindesign.com/components/list.html)
 
   Use a list for a few simple items.
 
@@ -3135,9 +3052,7 @@ The card has spacing/lg padding and radius/lg corners. The heading and descripti
 
 ### Related
 
-- 19,840 pincodes
-
-  [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
+- [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
 
   Use a KPI card for one key number.
 
@@ -3214,9 +3129,7 @@ The card has spacing/2xl padding, radius/lg corners and spacing/md between the i
 
 ### Related
 
-- Orders today1,240
-
-  [Key value](https://pallet.mayankjaindesign.com/components/key-value.html)
+- [Key value](https://pallet.mayankjaindesign.com/components/key-value.html)
 
   Use key value for a label and value without a card.
 - [Icon item](https://pallet.mayankjaindesign.com/components/icon-item.html)
@@ -3270,9 +3183,7 @@ The parts are spacing/xs apart.
 
 ### Related
 
-- 19,840 pincodes
-
-  [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
+- [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
 
   Use a KPI card to give a key number more weight.
 
@@ -3336,9 +3247,7 @@ Each item has spacing/sm padding and spacing/sm between the 40px marker and the 
 
 ### Related
 
-- Many records
-
-  [Table](https://pallet.mayankjaindesign.com/components/table.html)
+- [Table](https://pallet.mayankjaindesign.com/components/table.html)
 
   Use a table for large or nested data.
 
@@ -3408,9 +3317,7 @@ The avatar is 40px with radius/full. In an avatar label it sits spacing/sm from 
 
 ### Related
 
-- Main sections
-
-  [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html)
+- [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html)
 
   Use the side nav, which shows the signed-in person at the bottom.
 
@@ -3465,9 +3372,7 @@ The title and description are spacing/xs apart.
 
 ### Related
 
-- Warehouses / Sites
-
-  [Breadcrumb](https://pallet.mayankjaindesign.com/components/breadcrumb.html)
+- [Breadcrumb](https://pallet.mayankjaindesign.com/components/breadcrumb.html)
 
   Use the breadcrumb in the header to show where the page sits.
 
@@ -3509,9 +3414,7 @@ The small size is 40px with a 24px icon, and the medium size is 60px with a 40px
 
 ### Related
 
-- 19,840 pincodes
-
-  [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
+- [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
 
   Use an icon item in a KPI card.
 
@@ -3647,14 +3550,10 @@ Add `overlay.js` once per page.
 
 ### Related
 
-- Add a site
-
-  [Drawer](https://pallet.mayankjaindesign.com/components/drawer.html)
+- [Drawer](https://pallet.mayankjaindesign.com/components/drawer.html)
 
   Use a drawer for a longer task or several steps.
-- Delete site
-
-  [Destructive button](https://pallet.mayankjaindesign.com/components/destructive-button.html)
+- [Destructive button](https://pallet.mayankjaindesign.com/components/destructive-button.html)
 
   Use a destructive button as the primary in a destructive modal.
 
@@ -3738,15 +3637,10 @@ The drawer is 595px wide and as tall as the screen, with spacing/2xl padding and
 
 ### Related
 
-- Pause 2 carriers?
-
-  [Modal](https://pallet.mayankjaindesign.com/components/modal.html)
+- [Modal](https://pallet.mayankjaindesign.com/components/modal.html)
 
   Use a modal for a short question that needs an answer now.
-- 1. Details
-  2. Address
-
-  [Stepper](https://pallet.mayankjaindesign.com/components/stepper.html)
+- [Stepper](https://pallet.mayankjaindesign.com/components/stepper.html)
 
   Use a stepper in a drawer for a task with three or more steps.
 

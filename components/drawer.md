@@ -76,14 +76,9 @@ The drawer is 595px wide and as tall as the screen, with spacing/2xl padding and
 
 ## Related
 
-- Pause 2 carriers?
-
-  [Modal](https://pallet.mayankjaindesign.com/components/modal.html)
+- [Modal](https://pallet.mayankjaindesign.com/components/modal.html)
 
   Use a modal for a short question that needs an answer now.
-- 1. Details
-  2. Address
-
-  [Stepper](https://pallet.mayankjaindesign.com/components/stepper.html)
+- [Stepper](https://pallet.mayankjaindesign.com/components/stepper.html)
 
   Use a stepper in a drawer for a task with three or more steps.

@@ -85,8 +85,6 @@ A link button has no fill, border or padding. It uses spacing/md between icon an
 
 ## Related
 
-- Add carrier
-
-  [Button](https://pallet.mayankjaindesign.com/components/button.html)
+- [Button](https://pallet.mayankjaindesign.com/components/button.html)
 
   Use button when the action is the main one in its area.

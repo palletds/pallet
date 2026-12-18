@@ -105,18 +105,12 @@ Option labels use label-regular, and the title above a description uses label-se
 
 ## Related
 
-- Blue DartDelhivery
-
-  [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html)
+- [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html)
 
   Use checkboxes when people can pick more than one option.
-- Bhiwandi FC-2Gurugram FC-1Hosur FC-3Kolkata FC-4Sriperumbudur FC
-
-  [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
 
   Use a dropdown when there are five or more options.
-- GridTable
-
-  [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
 
   Use a button group to switch between views of the same content.

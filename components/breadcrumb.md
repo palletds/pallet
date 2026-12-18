@@ -67,8 +67,6 @@ Current page
 - [Header](https://pallet.mayankjaindesign.com/components/header.html)
 
   Use the header to hold the breadcrumb and app-wide tools.
-- [View rate card](#)
-
-  [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
+- [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
 
   Use link button for a single link to another page.

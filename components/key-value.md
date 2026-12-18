@@ -43,8 +43,6 @@ The parts are spacing/xs apart.
 
 ## Related
 
-- 19,840 pincodes
-
-  [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
+- [KPI card](https://pallet.mayankjaindesign.com/components/kpi-card.html)
 
   Use a KPI card to give a key number more weight.

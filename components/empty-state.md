@@ -88,8 +88,6 @@ The empty state is up to 400px wide and centred, with spacing/xl between the ico
 
 ## Related
 
-- Add carrier
-
-  [Button](https://pallet.mayankjaindesign.com/components/button.html)
+- [Button](https://pallet.mayankjaindesign.com/components/button.html)
 
   Use one filled button for the next step.

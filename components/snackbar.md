@@ -74,15 +74,9 @@ The snackbar is 400px wide with spacing/lg padding and radius/xl corners. The ti
 
 ## Related
 
-- Site code
-
-  Enter 4 characters.
-
-  [Input field](https://pallet.mayankjaindesign.com/components/input-field.html)
+- [Input field](https://pallet.mayankjaindesign.com/components/input-field.html)
 
   Use an inline error in a form for a message that must stay visible.
-- [View site](#)
-
-  [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
+- [Link button](https://pallet.mayankjaindesign.com/components/link-button.html)
 
   Use a link button for the one action in a snackbar.

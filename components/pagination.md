@@ -72,8 +72,6 @@ Pagination has spacing/md padding above and below and spacing/lg at the sides, w
 - [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)
 
   Use outlined button icons to move between pages.
-- Bhiwandi FC-2Gurugram FC-1Hosur FC-3Kolkata FC-4Sriperumbudur FC
-
-  [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
+- [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html)
 
   Use a dropdown for rows per page.

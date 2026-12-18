@@ -133,9 +133,7 @@ Add `dropdown.js` once per page. It turns every `.pallet-dropdown` into Pallet's
 
 ## Related
 
-- SurfaceExpressSame day
-
-  [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
+- [Radio](https://pallet.mayankjaindesign.com/components/radio.html)
 
   Use radio buttons for four options or fewer.
 - [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html)

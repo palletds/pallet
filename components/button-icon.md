@@ -88,13 +88,9 @@ Padding is spacing/sm on every side, corners are radius/lg and the border is bor
 
 ## Related
 
-- Download CSV
-
-  [Button](https://pallet.mayankjaindesign.com/components/button.html)
+- [Button](https://pallet.mayankjaindesign.com/components/button.html)
 
   Use button when a text label is clearer than an icon.
-- CardsTable
-
-  [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html)
 
   Use button group to switch between two or more views.

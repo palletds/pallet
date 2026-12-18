@@ -56,8 +56,6 @@ Each item has spacing/sm padding and spacing/sm between the 40px marker and the 
 
 ## Related
 
-- Many records
-
-  [Table](https://pallet.mayankjaindesign.com/components/table.html)
+- [Table](https://pallet.mayankjaindesign.com/components/table.html)
 
   Use a table for large or nested data.
