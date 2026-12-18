@@ -40,7 +40,7 @@ Don't edit these files in your own project. Override them in your own stylesheet
 
 1. Change the variable or component in the Pallet Figma file first.
 2. Update `tokens/figma-export.json` with the new values, or edit the guide text in `scripts/build_site.py`.
-3. Run `python3 scripts/build_tokens.py`, then `cd scripts && python3 build_site.py`, then `cd .. && python3 scripts/build_templates.py && python3 scripts/subset_icons.py`. The last step limits the icon font to the icons the site uses, so pages load faster.
+3. Run `python3 scripts/build_tokens.py`, then `cd scripts && python3 build_site.py`, then `cd .. && python3 scripts/build_templates.py && python3 scripts/subset_icons.py && python3 scripts/stamp_assets.py`. The icon step limits the icon font to the icons the site uses, so pages load faster. The stamp step adds a version to each stylesheet and script link, so browsers always load the newest file.
 4. Commit, then tag a release such as `v0.1.1` so projects can move to it when they are ready.
 
 ## Deploy
