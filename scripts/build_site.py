@@ -10,7 +10,7 @@ from pathlib import Path
 from brands import brand
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 FIGMA = "https://www.figma.com/design/ME7OKQgKS7rRMrIN3tU7XL/Pallet-Design-System"
 GITHUB_ORG = "palletds"  # GitHub organisation that holds the repo. jsDelivr builds the CDN address from it.
 GITHUB = f"https://github.com/{GITHUB_ORG}/pallet"
@@ -447,7 +447,9 @@ function ServiceField({ value, onChange }) {
     body += section("rules", "Rules for using Pallet", """
 <ul class="rules">
 <li>Use the semantic tokens in your own CSS, such as <code>var(--pallet-surface-action)</code>, instead of copying hex values. If a colour changes in a future version, your screens follow it.</li>
-<li>Don't edit Pallet's files. If you need a different look, override it in your own stylesheet, which loads after Pallet's.</li>
+<li>Don't edit Pallet's files. Load Pallet's stylesheets first and your own after them.</li>
+<li>To change a Pallet component, add your own class to it and style that, such as <code>.dl-nav.pallet-side-nav</code>, instead of relying on the order of the files.</li>
+<li>Don't change a component's size, padding or colour. Change the container around it.</li>
 <li>Keep one filled button per page, for the main action.</li>
 <li>Pair every status colour with a word, so the meaning never depends on colour alone.</li>
 <li>Write labels, titles and buttons in sentence case.</li>
@@ -937,6 +939,8 @@ If you build with React, Vue or another framework, follow the section "Use Palle
 
 Follow these rules:
 - Use Pallet's tokens for every colour, space and corner radius, such as var(--pallet-surface-action). Don't add new hex colours, sizes or fonts.
+- Load Pallet's stylesheets before your own, and change a Pallet component only through your own class on it. Change the container around a component, not its size, padding or colour.
+- If the screen has a side nav, put it and the main area in <div class="pallet-app-shell"> so the nav fills the window height.
 - Follow the rules in each component guide. For example, each area of a page has only one filled button, and four options or fewer use radio buttons instead of a dropdown.
 
 When you finish, end with a table of every part of the screen, saying for each one whether it is a Pallet component, a Pallet component whose behaviour you rebuilt, or something you made yourself.
@@ -1040,6 +1044,8 @@ def build_llms():
         "## Rules",
         "",
         "- Use semantic tokens such as var(--pallet-surface-action) for every colour, space and radius. Don't add new hex values, sizes or fonts.",
+        "- Load Pallet's stylesheets before your own. To change a Pallet component, add your own class to it, such as .dl-nav.pallet-side-nav. Don't change a component's size, padding or colour; change the container around it.",
+        "- Put the side nav and the main area inside <div class=\"pallet-app-shell\">, with the main area in .pallet-app-shell__main, so the nav fills the window height.",
         "- Use IBM Plex Sans for all text. Nothing is smaller than 14px.",
         "- Each area of a page has one filled button at most. A page header, a modal and a drawer each count as their own area.",
         "- Write button labels in sentence case, in two or three words that say what happens, such as Add carrier.",
@@ -1068,7 +1074,7 @@ def build_llms():
         f"- [Checkbox]({SITE}/components/checkbox.html): <label class=\"pallet-checkbox\"><input type=\"checkbox\"><span>Blue Dart</span></label>. Group them in <fieldset class=\"pallet-choice-group\"> with <legend class=\"pallet-label\"> and <div class=\"pallet-choice-group__options\">, then an optional .pallet-input-field__error and .pallet-input-field__hint. Options sit in a row; add pallet-choice-group--vertical in compact layouts. For a parent, use .pallet-checkbox-tree with .pallet-checkbox-tree__children and load checkbox.js.",
         f"- [Radio]({SITE}/components/radio.html): <label class=\"pallet-radio\"><input type=\"radio\" name=\"service\"><span>Surface</span></label>, in the same .pallet-choice-group. Use radios for four options or fewer, always with one option checked, and add a None option when people may need to leave it empty.",
         f"- [Switch]({SITE}/components/switch.html): <label class=\"pallet-switch\"><input type=\"checkbox\" role=\"switch\"><span class=\"pallet-switch__track\" aria-hidden=\"true\"></span><span>Accept new orders</span></label>. Add pallet-switch--outlined on grey or tinted surfaces. Apply the change at once where you can. Explain a disabled switch in a .pallet-input-field__hint inside .pallet-switch-field.",
-        f"- [Side nav]({SITE}/components/side-nav.html): <nav class=\"pallet-side-nav\" aria-label=\"Main\"> with .pallet-workspace (logo), <ul class=\"pallet-side-nav__main\"> and <ul class=\"pallet-side-nav__bottom\"> holding <a class=\"pallet-nav-item\">. Mark the current section with aria-current=\"page\". Add pallet-side-nav--compact for tablets. Use it when there are more than five sections.",
+        f"- [Side nav]({SITE}/components/side-nav.html): <nav class=\"pallet-side-nav\" aria-label=\"Main\"> with .pallet-workspace (logo), <ul class=\"pallet-side-nav__main\"> and <ul class=\"pallet-side-nav__bottom\"> holding <a class=\"pallet-nav-item\">. Mark the current section with aria-current=\"page\". Add pallet-side-nav--compact for tablets. Use it when there are more than five sections. Put it in .pallet-app-shell so it fills the window height.",
         f"- [Header]({SITE}/components/header.html): <header class=\"pallet-header\"> with the breadcrumb on the left and only app-wide tools on the right, as outlined buttons and button icons.",
         f"- [Breadcrumb]({SITE}/components/breadcrumb.html): <nav aria-label=\"Breadcrumb\"><ol class=\"pallet-breadcrumb\"> with a link per level and <span aria-current=\"page\"> last. Only for pages more than one level deep.",
         f"- [Tabs]({SITE}/components/tabs.html): <div class=\"pallet-tabs\" role=\"tablist\"> with <button class=\"pallet-tab\" role=\"tab\" aria-selected=\"true\">, an optional .pallet-badge-counter. Never use tabs to move between pages. Load tabs.js.",

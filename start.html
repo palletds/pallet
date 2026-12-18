@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="dist/tokens.css?v=e8ce1d0f">
 <link rel="stylesheet" href="dist/typography.css?v=fa005466">
 <link rel="stylesheet" href="dist/actions.css?v=a063ace3">
-<link rel="stylesheet" href="dist/components.css?v=9a784866">
+<link rel="stylesheet" href="dist/components.css?v=c9f4a178">
 <script src="dist/button-group.js?v=b067a4c3" defer></script>
 <script src="dist/dropdown.js?v=fdce6680" defer></script>
 <script src="dist/checkbox.js?v=41de249f" defer></script>
@@ -33,7 +33,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="index.html"><img src="assets/logo/pallet-logo.svg" alt="" width="28" height="28"><span>Pallet</span></a>
-  <span class="version">Version 0.1.1</span>
+  <span class="version">Version 0.1.2</span>
   <nav class="header-links" aria-label="Site">
     <a href="start.html" aria-current="page">Guides</a>
     <a href="waybill.html">Waybill</a>
@@ -88,20 +88,20 @@
 <li><h3>Link the stylesheets</h3><p>You don't need to install anything. Add the fonts and Pallet's stylesheets to the <code>&lt;head&gt;</code> of your page, starting with the tokens.</p>
 <div class="code-block"><div class="code-head"><button type="button" class="pallet-button pallet-button--transparent code-copy" data-copy="code-1"><span class="pallet-icon" aria-hidden="true">content_copy</span><span>Copy code</span></button></div><pre id="code-1"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap&quot;&gt;
 &lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&quot;&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tokens.css&quot;&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/typography.css&quot;&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/actions.css&quot;&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/components.css&quot;&gt;</code></pre></div></li>
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tokens.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/typography.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/actions.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/components.css&quot;&gt;</code></pre></div></li>
 <li><h3>Write HTML with Pallet's classes</h3><p>Every Waybill screen on this site is built this way, so you can open one and copy its markup.</p>
 <div class="use-coderesult"><div class="code-block"><div class="code-head"><button type="button" class="pallet-button pallet-button--transparent code-copy" data-copy="code-2"><span class="pallet-icon" aria-hidden="true">content_copy</span><span>Copy code</span></button></div><pre id="code-2"><code>&lt;button type=&quot;button&quot; class=&quot;pallet-button pallet-button--filled&quot;&gt;
   &lt;span class=&quot;pallet-icon&quot; aria-hidden=&quot;true&quot;&gt;add&lt;/span&gt;
   &lt;span&gt;Add carrier&lt;/span&gt;
 &lt;/button&gt;</code></pre></div><div class="use-result"><span class="use-result__label">Result</span><button type="button" class="pallet-button pallet-button--filled"><span class="pallet-icon" aria-hidden="true">add</span><span>Add carrier</span></button></div></div></li>
 <li><h3>Add scripts for the parts that move</h3><p>Some components need a small script for keyboard and selection behaviour. Add the ones you use at the end of the <code>&lt;body&gt;</code>, from the same address as the stylesheets.</p>
-<div class="code-block"><div class="code-head"><button type="button" class="pallet-button pallet-button--transparent code-copy" data-copy="code-3"><span class="pallet-icon" aria-hidden="true">content_copy</span><span>Copy code</span></button></div><pre id="code-3"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tabs.js&quot; defer&gt;&lt;/script&gt;</code></pre></div>
+<div class="code-block"><div class="code-head"><button type="button" class="pallet-button pallet-button--transparent code-copy" data-copy="code-3"><span class="pallet-icon" aria-hidden="true">content_copy</span><span>Copy code</span></button></div><pre id="code-3"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tabs.js&quot; defer&gt;&lt;/script&gt;</code></pre></div>
 <div class="table-wrap"><table class=""><thead><tr><th scope="col">Component</th><th scope="col">Script</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Button group</td><td><code>button-group.js</code></td><td>Moves between options with the arrow keys.</td></tr><tr><td>Dropdown</td><td><code>dropdown.js</code></td><td>Turns a native select into Pallet's field and menu.</td></tr><tr><td>Checkbox</td><td><code>checkbox.js</code></td><td>Keeps a parent checkbox in step with the options under it.</td></tr><tr><td>Tabs</td><td><code>tabs.js</code></td><td>Moves between tabs with the arrow keys, Home and End.</td></tr><tr><td>Table</td><td><code>table.js</code></td><td>Selects rows and shows the bulk action bar.</td></tr><tr><td>Modal and drawer</td><td><code>overlay.js</code></td><td>Opens and closes the overlay, and moves focus into it.</td></tr><tr><td>Menu button</td><td><code>menu.js</code></td><td>Opens a menu from a button, such as the account menu on the logo in the side nav.</td></tr></tbody></table></div></li>
 </ol>
-<p>The version number in the address, such as <code>@v0.1.1</code>, keeps your screens on that release. Updates only reach your project when you change the number yourself.</p></section><section id="frameworks"><h2>Use Pallet in React and other frameworks</h2>
+<p>The version number in the address, such as <code>@v0.1.2</code>, keeps your screens on that release. Updates only reach your project when you change the number yourself.</p></section><section id="frameworks"><h2>Use Pallet in React and other frameworks</h2>
 <ul class="rules">
 <li>Pallet is CSS and a few small scripts, so it works in React, Vue, Svelte and Angular without a separate package.</li>
 <li>Load the stylesheets and scripts once, in the page that holds your app, such as <code>index.html</code>.</li>
@@ -140,7 +140,9 @@
 <p>Claude, Cursor and v0 can all draft screens this way. <a class="pallet-link-button inline" href="ai.html">Using Pallet with AI</a> has the full prompt and a checklist for reviewing what the tool makes.</p></section><section id="rules"><h2>Rules for using Pallet</h2>
 <ul class="rules">
 <li>Use the semantic tokens in your own CSS, such as <code>var(--pallet-surface-action)</code>, instead of copying hex values. If a colour changes in a future version, your screens follow it.</li>
-<li>Don't edit Pallet's files. If you need a different look, override it in your own stylesheet, which loads after Pallet's.</li>
+<li>Don't edit Pallet's files. Load Pallet's stylesheets first and your own after them.</li>
+<li>To change a Pallet component, add your own class to it and style that, such as <code>.dl-nav.pallet-side-nav</code>, instead of relying on the order of the files.</li>
+<li>Don't change a component's size, padding or colour. Change the container around it.</li>
 <li>Keep one filled button per page, for the main action.</li>
 <li>Pair every status colour with a word, so the meaning never depends on colour alone.</li>
 <li>Write labels, titles and buttons in sentence case.</li>

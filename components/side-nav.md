@@ -64,6 +64,23 @@ Compact
 
 The side nav is 250px wide, or 60px when compact, with spacing/xl padding above and below and spacing/md at the sides. Nav items are 36px tall, with spacing/sm padding, radius/lg corners and label-semibold text, spacing/xs apart.
 
+## Fill the page height
+
+- Put the side nav and the main area inside a div with the class `pallet-app-shell`, with the main area in `pallet-app-shell__main`.
+- The shell fills the window, and the side nav stays at full window height while the main area scrolls.
+- The bottom links, such as Settings, stay at the bottom of the window.
+- Don't set a height on the side nav yourself. Change the container around it instead.
+
+```html
+<div class="pallet-app-shell">
+  <nav class="pallet-side-nav" aria-label="Main">...</nav>
+  <div class="pallet-app-shell__main">
+    <header class="pallet-header">...</header>
+    <main>...</main>
+  </div>
+</div>
+```
+
 ## Use it in code
 
 ```html

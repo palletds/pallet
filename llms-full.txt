@@ -1,6 +1,6 @@
 # Pallet design system
 
-> Pallet is a design system for enterprise software that runs fulfillment, such as carriers, rate cards and warehouses. Version 0.1.1 has CSS for the tokens, typography and 33 components in seven families: actions, inputs, selection, navigation, feedback, data display and overlays.
+> Pallet is a design system for enterprise software that runs fulfillment, such as carriers, rate cards and warehouses. Version 0.1.2 has CSS for the tokens, typography and 33 components in seven families: actions, inputs, selection, navigation, feedback, data display and overlays.
 
 Every rule and component guide is in one file at https://pallet.mayankjaindesign.com/llms-full.txt. Read it before you build. Each guide is also a Markdown file next to its page, such as https://pallet.mayankjaindesign.com/components/table.md.
 
@@ -14,21 +14,23 @@ Load the fonts first, then these files in this order.
 
 - Fonts: https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap
 - Icons: https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0
-- Tokens: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tokens.css
-- Typography: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/typography.css
-- Actions: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/actions.css
-- Other components: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/components.css
-- Button group keyboard script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/button-group.js
-- Dropdown script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/dropdown.js. It turns a native select inside .pallet-dropdown into Pallet's field and menu.
-- Tabs script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tabs.js. It moves between tabs with the arrow keys, Home and End.
-- Table script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/table.js. It selects rows, sets the header checkbox and swaps the toolbar for the bulk action bar.
-- Overlay script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/overlay.js. It opens a <dialog> modal or drawer from data-pallet-open and closes it from data-pallet-close.
-- Menu script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/menu.js. A button with aria-haspopup="menu" and aria-controls opens the .pallet-menu with that id, such as the account menu on the side nav logo.
-- Checkbox script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/checkbox.js. It keeps a parent checkbox in a .pallet-checkbox-tree checked, unchecked or indeterminate.
+- Tokens: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tokens.css
+- Typography: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/typography.css
+- Actions: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/actions.css
+- Other components: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/components.css
+- Button group keyboard script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/button-group.js
+- Dropdown script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/dropdown.js. It turns a native select inside .pallet-dropdown into Pallet's field and menu.
+- Tabs script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tabs.js. It moves between tabs with the arrow keys, Home and End.
+- Table script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/table.js. It selects rows, sets the header checkbox and swaps the toolbar for the bulk action bar.
+- Overlay script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/overlay.js. It opens a <dialog> modal or drawer from data-pallet-open and closes it from data-pallet-close.
+- Menu script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/menu.js. A button with aria-haspopup="menu" and aria-controls opens the .pallet-menu with that id, such as the account menu on the side nav logo.
+- Checkbox script: https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/checkbox.js. It keeps a parent checkbox in a .pallet-checkbox-tree checked, unchecked or indeterminate.
 
 ## Rules
 
 - Use semantic tokens such as var(--pallet-surface-action) for every colour, space and radius. Don't add new hex values, sizes or fonts.
+- Load Pallet's stylesheets before your own. To change a Pallet component, add your own class to it, such as .dl-nav.pallet-side-nav. Don't change a component's size, padding or colour; change the container around it.
+- Put the side nav and the main area inside <div class="pallet-app-shell">, with the main area in .pallet-app-shell__main, so the nav fills the window height.
 - Use IBM Plex Sans for all text. Nothing is smaller than 14px.
 - Each area of a page has one filled button at most. A page header, a modal and a drawer each count as their own area.
 - Write button labels in sentence case, in two or three words that say what happens, such as Add carrier.
@@ -50,14 +52,14 @@ Load the fonts first, then these files in this order.
 - [Destructive button](https://pallet.mayankjaindesign.com/components/destructive-button.html): A destructive button is the last step of an action that deletes or removes data, such as Delete site. It uses the error colours, so the risk is clear before the click. Markup: <button class="pallet-destructive-button pallet-destructive-button--filled">. Types are --filled, --outlined and --transparent.
 - [Link button](https://pallet.mayankjaindesign.com/components/link-button.html): A link button is a low-emphasis action that reads like text. Use it for small actions beside other content, such as Forgot password or Clear filters. Markup: <a class="pallet-link-button" href="..."> for a destination, or a <button> with the same class for an action.
 - [Button icon](https://pallet.mayankjaindesign.com/components/button-icon.html): A button icon has an icon and no visible text. Use it for actions that repeat on every row or sit where space is tight, such as Edit and More actions in the Carriers table. Markup: <button class="pallet-button-icon pallet-button-icon--transparent" aria-label="More actions">. Types are --filled, --outlined and --transparent.
-- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html): A button group is a row of two to four options that changes how a page shows its data. On Sites and warehouses, people pick Cards or Table. Both show the same sites, just laid out differently. Markup: <fieldset class="pallet-button-group"> with a <legend class="pallet-visually-hidden">, holding <label class="pallet-button-group__option"><input type="radio" name="view"><span>Cards</span></label> for each option. Add --icon to the fieldset for icon-only options. Load https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/button-group.js once per page so the arrow keys move focus and Space or Enter selects.
+- [Button group](https://pallet.mayankjaindesign.com/components/button-group.html): A button group is a row of two to four options that changes how a page shows its data. On Sites and warehouses, people pick Cards or Table. Both show the same sites, just laid out differently. Markup: <fieldset class="pallet-button-group"> with a <legend class="pallet-visually-hidden">, holding <label class="pallet-button-group__option"><input type="radio" name="view"><span>Cards</span></label> for each option. Add --icon to the fieldset for icon-only options. Load https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/button-group.js once per page so the arrow keys move focus and Space or Enter selects.
 - [Input field](https://pallet.mayankjaindesign.com/components/input-field.html): An input field lets people type a short value, such as a site name, a work email or a pincode. It is a label, a field and the text under it, built to be used together. Markup: <div class="pallet-input-field"> holding <label class="pallet-label" for="id">, <div class="pallet-field"><input id="id"></div>, then an optional <p class="pallet-input-field__error"> with an error icon and an optional <p class="pallet-input-field__hint">. The error sits above the hint and never replaces it. Set aria-invalid="true" and aria-describedby on the input. Add pallet-label--required and aria-required="true" for required fields. Every field has a placeholder with an example value. A search field is the exception, and its placeholder says what people can search by.
 - [Text area](https://pallet.mayankjaindesign.com/components/text-area.html): A text area lets people write a value that runs to several lines, such as pickup instructions or a full address. Markup: the input field with <div class="pallet-field pallet-field--multiline"><textarea rows="4"></textarea></div>, with the hint right under the label, and an optional <div class="pallet-input-field__foot"> under the field holding the error message on the left and a <p class="pallet-input-field__count"> such as 0/200 on the right.
 - [Dropdown](https://pallet.mayankjaindesign.com/components/dropdown.html): A dropdown lets people pick one value from a list, such as an origin site or a service type. When it opens, the options appear in a menu. Markup: the input field with <div class="pallet-dropdown"> around .pallet-field, holding a native <select> and a keyboard_arrow_down icon. Load dropdown.js so the open menu uses Pallet's style. Use radio buttons for four options or fewer. Menus for actions use <ul class="pallet-menu"> with <li class="pallet-menu__item">, and destructive items go last after <li class="pallet-menu__divider">. For long or data-driven lists, add pallet-menu--search with a search field at the top. For several values, use role="listbox" aria-multiselectable="true" with a .pallet-checkbox inside each .pallet-menu__item--check.
 - [Checkbox](https://pallet.mayankjaindesign.com/components/checkbox.html): A checkbox lets people choose any number of options that don't rule each other out, such as the carriers that serve a site. Use checkboxes when people can pick any number of options, including none. Markup: <label class="pallet-checkbox"><input type="checkbox"><span>Blue Dart</span></label>. Group them in <fieldset class="pallet-choice-group"> with <legend class="pallet-label"> and <div class="pallet-choice-group__options">, then an optional .pallet-input-field__error and .pallet-input-field__hint. Options sit in a row; add pallet-choice-group--vertical in compact layouts. For a parent, use .pallet-checkbox-tree with .pallet-checkbox-tree__children and load checkbox.js.
 - [Radio](https://pallet.mayankjaindesign.com/components/radio.html): A radio button lets people pick exactly one option from a short list, such as the service type for an order. Use radio buttons when people pick one option from four or fewer. Markup: <label class="pallet-radio"><input type="radio" name="service"><span>Surface</span></label>, in the same .pallet-choice-group. Use radios for four options or fewer, always with one option checked, and add a None option when people may need to leave it empty.
 - [Switch](https://pallet.mayankjaindesign.com/components/switch.html): A switch turns a single setting on or off, such as whether a site accepts new orders. Use a switch for a setting that is either on or off. Markup: <label class="pallet-switch"><input type="checkbox" role="switch"><span class="pallet-switch__track" aria-hidden="true"></span><span>Accept new orders</span></label>. Add pallet-switch--outlined on grey or tinted surfaces. Apply the change at once where you can. Explain a disabled switch in a .pallet-input-field__hint inside .pallet-switch-field.
-- [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html): The side nav lists the main sections of Waybill and shows which one people are in. It runs down the left of every page. Use a side nav when a product has more than five sections, or when people switch between sections often. Markup: <nav class="pallet-side-nav" aria-label="Main"> with .pallet-workspace (logo), <ul class="pallet-side-nav__main"> and <ul class="pallet-side-nav__bottom"> holding <a class="pallet-nav-item">. Mark the current section with aria-current="page". Add pallet-side-nav--compact for tablets. Use it when there are more than five sections.
+- [Side nav](https://pallet.mayankjaindesign.com/components/side-nav.html): The side nav lists the main sections of Waybill and shows which one people are in. It runs down the left of every page. Use a side nav when a product has more than five sections, or when people switch between sections often. Markup: <nav class="pallet-side-nav" aria-label="Main"> with .pallet-workspace (logo), <ul class="pallet-side-nav__main"> and <ul class="pallet-side-nav__bottom"> holding <a class="pallet-nav-item">. Mark the current section with aria-current="page". Add pallet-side-nav--compact for tablets. Use it when there are more than five sections. Put it in .pallet-app-shell so it fills the window height.
 - [Header](https://pallet.mayankjaindesign.com/components/header.html): The header runs across the top of every page. It shows where people are and holds the tools they can use from anywhere in Waybill. Markup: <header class="pallet-header"> with the breadcrumb on the left and only app-wide tools on the right, as outlined buttons and button icons.
 - [Breadcrumb](https://pallet.mayankjaindesign.com/components/breadcrumb.html): A breadcrumb shows where a page sits in Waybill, from the section down to the page people are on. Use a breadcrumb when a page sits more than one level below a main section, such as a single site inside Warehouses. Markup: <nav aria-label="Breadcrumb"><ol class="pallet-breadcrumb"> with a link per level and <span aria-current="page"> last. Only for pages more than one level deep.
 - [Tabs](https://pallet.mayankjaindesign.com/components/tabs.html): Tabs switch between views inside one page, such as all carriers and the ones that need attention. Use tabs to switch between views of related content on the same page. Markup: <div class="pallet-tabs" role="tablist"> with <button class="pallet-tab" role="tab" aria-selected="true">, an optional .pallet-badge-counter. Never use tabs to move between pages. Load tabs.js.
@@ -163,10 +165,10 @@ Pallet is a design system for enterprise software that runs fulfillment, such as
    ```html
    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tokens.css">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/typography.css">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/actions.css">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/components.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tokens.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/typography.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/actions.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/components.css">
    ```
 2. ### Write HTML with Pallet's classes
 
@@ -183,7 +185,7 @@ Pallet is a design system for enterprise software that runs fulfillment, such as
    Some components need a small script for keyboard and selection behaviour. Add the ones you use at the end of the `<body>`, from the same address as the stylesheets.
 
    ```html
-   <script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tabs.js" defer></script>
+   <script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tabs.js" defer></script>
    ```
 
    | Component | Script | What it does |
@@ -196,7 +198,7 @@ Pallet is a design system for enterprise software that runs fulfillment, such as
    | Modal and drawer | `overlay.js` | Opens and closes the overlay, and moves focus into it. |
    | Menu button | `menu.js` | Opens a menu from a button, such as the account menu on the logo in the side nav. |
 
-The version number in the address, such as `@v0.1.1`, keeps your screens on that release. Updates only reach your project when you change the number yourself.
+The version number in the address, such as `@v0.1.2`, keeps your screens on that release. Updates only reach your project when you change the number yourself.
 
 ### Use Pallet in React and other frameworks
 
@@ -250,7 +252,9 @@ Claude, Cursor and v0 can all draft screens this way. [Using Pallet with AI](htt
 ### Rules for using Pallet
 
 - Use the semantic tokens in your own CSS, such as `var(--pallet-surface-action)`, instead of copying hex values. If a colour changes in a future version, your screens follow it.
-- Don't edit Pallet's files. If you need a different look, override it in your own stylesheet, which loads after Pallet's.
+- Don't edit Pallet's files. Load Pallet's stylesheets first and your own after them.
+- To change a Pallet component, add your own class to it and style that, such as `.dl-nav.pallet-side-nav`, instead of relying on the order of the files.
+- Don't change a component's size, padding or colour. Change the container around it.
 - Keep one filled button per page, for the main action.
 - Pair every status colour with a word, so the meaning never depends on colour alone.
 - Write labels, titles and buttons in sentence case.
@@ -298,24 +302,26 @@ Before you write any code:
 3. When Pallet has no component for something, say so, and name the guide you checked first.
 
 Load the fonts IBM Plex Sans and Material Symbols Outlined from Google Fonts. Then load these stylesheets in this order:
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tokens.css
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/typography.css
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/actions.css
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/components.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tokens.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/typography.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/actions.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/components.css
 
 If the screen has a button group, a dropdown, a parent checkbox, tabs, a selectable table, a menu, a modal or a drawer, also load these scripts once:
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/button-group.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/dropdown.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/checkbox.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tabs.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/table.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/overlay.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/menu.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/button-group.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/dropdown.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/checkbox.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tabs.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/table.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/overlay.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/menu.js
 
 If you build with React, Vue or another framework, follow the section "Use Pallet in React and other frameworks" in llms-full.txt. Use Pallet's markup and scripts, and don't rebuild their behaviour yourself.
 
 Follow these rules:
 - Use Pallet's tokens for every colour, space and corner radius, such as var(--pallet-surface-action). Don't add new hex colours, sizes or fonts.
+- Load Pallet's stylesheets before your own, and change a Pallet component only through your own class on it. Change the container around a component, not its size, padding or colour.
+- If the screen has a side nav, put it and the main area in <div class="pallet-app-shell"> so the nav fills the window height.
 - Follow the rules in each component guide. For example, each area of a page has only one filled button, and four options or fewer use radio buttons instead of a dropdown.
 
 When you finish, end with a table of every part of the screen, saying for each one whether it is a Pallet component, a Pallet component whose behaviour you rebuilt, or something you made yourself.
@@ -1090,7 +1096,7 @@ Each option is at least size/control-sm tall. It has spacing/xs above and below,
 Add `button-group.js` once per page, so the arrow keys move the focus without selecting.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/button-group.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/button-group.js" defer></script>
 
 <fieldset class="pallet-button-group">
   <legend class="pallet-visually-hidden">View</legend>
@@ -1487,7 +1493,7 @@ The menu has spacing/xs padding and radius/md corners. Each item is size/control
 Add `dropdown.js` once per page. It turns every `.pallet-dropdown` into Pallet's field and menu.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/dropdown.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/dropdown.js" defer></script>
 
 <div class="pallet-input-field">
   <label class="pallet-label" for="origin-site">Origin site</label>
@@ -1625,7 +1631,7 @@ Option labels use label-regular. The box has radius/md corners and sits spacing/
 Add `checkbox.js` once per page if you use a parent checkbox. Plain checkboxes need only the CSS.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/checkbox.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/checkbox.js" defer></script>
 
 <fieldset class="pallet-choice-group" aria-describedby="carriers-hint">
   <legend class="pallet-label">Carriers</legend>
@@ -1961,6 +1967,23 @@ Compact
 
 The side nav is 250px wide, or 60px when compact, with spacing/xl padding above and below and spacing/md at the sides. Nav items are 36px tall, with spacing/sm padding, radius/lg corners and label-semibold text, spacing/xs apart.
 
+### Fill the page height
+
+- Put the side nav and the main area inside a div with the class `pallet-app-shell`, with the main area in `pallet-app-shell__main`.
+- The shell fills the window, and the side nav stays at full window height while the main area scrolls.
+- The bottom links, such as Settings, stay at the bottom of the window.
+- Don't set a height on the side nav yourself. Change the container around it instead.
+
+```html
+<div class="pallet-app-shell">
+  <nav class="pallet-side-nav" aria-label="Main">...</nav>
+  <div class="pallet-app-shell__main">
+    <header class="pallet-header">...</header>
+    <main>...</main>
+  </div>
+</div>
+```
+
 ### Use it in code
 
 ```html
@@ -2199,7 +2222,7 @@ Each tab has spacing/md padding above and below, spacing/lg at the sides and spa
 Add `tabs.js` once per page for the arrow keys.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tabs.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tabs.js" defer></script>
 
 <div class="pallet-tabs" role="tablist" aria-label="Carrier views">
   <button type="button" class="pallet-tab" role="tab" aria-selected="true" aria-controls="all-panel">
@@ -2871,7 +2894,7 @@ Header cells are 40px tall with spacing/sm padding above and below. Body rows ar
 Add `table.js` once per page for selecting rows and the batch actions bar.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/table.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/table.js" defer></script>
 
 <div class="pallet-table-block">
   <div class="pallet-table-toolbar">
@@ -3421,7 +3444,7 @@ The modal has spacing/xl padding, radius/lg corners and spacing/md between the t
 Add `overlay.js` once per page.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/overlay.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/overlay.js" defer></script>
 
 <button type="button" class="pallet-button pallet-button--outlined" data-pallet-open="pause-modal"><span>Pause carriers</span></button>
 

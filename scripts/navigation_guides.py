@@ -151,6 +151,20 @@ def build_side_nav():
         ["logo name and account", "None", "None", "text/default and text/body"],
     ]) + "<p>The side nav is 250px wide, or 60px when compact, with spacing/xl padding above and below and spacing/md at the sides. Nav items are 36px tall, with spacing/sm padding, radius/lg corners and label-semibold text, spacing/xs apart.</p>")
 
+    b += S.section("page-height", "Fill the page height", S.points(
+        "Put the side nav and the main area inside a div with the class <code>pallet-app-shell</code>, with the main area in <code>pallet-app-shell__main</code>.",
+        "The shell fills the window, and the side nav stays at full window height while the main area scrolls.",
+        "The bottom links, such as Settings, stay at the bottom of the window.",
+        "Don't set a height on the side nav yourself. Change the container around it instead.",
+    ) + S.code('''
+<div class="pallet-app-shell">
+  <nav class="pallet-side-nav" aria-label="Main">...</nav>
+  <div class="pallet-app-shell__main">
+    <header class="pallet-header">...</header>
+    <main>...</main>
+  </div>
+</div>
+'''))
     b += S.section("code", "Use it in code", S.code('''
 <nav class="pallet-side-nav" aria-label="Main">
   <div class="pallet-workspace">

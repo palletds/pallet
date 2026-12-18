@@ -111,7 +111,7 @@ The menu has spacing/xs padding and radius/md corners. Each item is size/control
 Add `dropdown.js` once per page. It turns every `.pallet-dropdown` into Pallet's field and menu.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/dropdown.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/dropdown.js" defer></script>
 
 <div class="pallet-input-field">
   <label class="pallet-label" for="origin-site">Origin site</label>

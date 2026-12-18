@@ -23,24 +23,26 @@ Before you write any code:
 3. When Pallet has no component for something, say so, and name the guide you checked first.
 
 Load the fonts IBM Plex Sans and Material Symbols Outlined from Google Fonts. Then load these stylesheets in this order:
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tokens.css
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/typography.css
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/actions.css
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/components.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tokens.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/typography.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/actions.css
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/components.css
 
 If the screen has a button group, a dropdown, a parent checkbox, tabs, a selectable table, a menu, a modal or a drawer, also load these scripts once:
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/button-group.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/dropdown.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/checkbox.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tabs.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/table.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/overlay.js
-https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/menu.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/button-group.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/dropdown.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/checkbox.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tabs.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/table.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/overlay.js
+https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/menu.js
 
 If you build with React, Vue or another framework, follow the section "Use Pallet in React and other frameworks" in llms-full.txt. Use Pallet's markup and scripts, and don't rebuild their behaviour yourself.
 
 Follow these rules:
 - Use Pallet's tokens for every colour, space and corner radius, such as var(--pallet-surface-action). Don't add new hex colours, sizes or fonts.
+- Load Pallet's stylesheets before your own, and change a Pallet component only through your own class on it. Change the container around a component, not its size, padding or colour.
+- If the screen has a side nav, put it and the main area in <div class="pallet-app-shell"> so the nav fills the window height.
 - Follow the rules in each component guide. For example, each area of a page has only one filled button, and four options or fewer use radio buttons instead of a dropdown.
 
 When you finish, end with a table of every part of the screen, saying for each one whether it is a Pallet component, a Pallet component whose behaviour you rebuilt, or something you made yourself.

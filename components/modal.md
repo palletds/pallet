@@ -80,7 +80,7 @@ The modal has spacing/xl padding, radius/lg corners and spacing/md between the t
 Add `overlay.js` once per page.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/overlay.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/overlay.js" defer></script>
 
 <button type="button" class="pallet-button pallet-button--outlined" data-pallet-open="pause-modal"><span>Pause carriers</span></button>
 

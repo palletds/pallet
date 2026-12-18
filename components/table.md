@@ -124,7 +124,7 @@ Header cells are 40px tall with spacing/sm padding above and below. Body rows ar
 Add `table.js` once per page for selecting rows and the batch actions bar.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/table.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/table.js" defer></script>
 
 <div class="pallet-table-block">
   <div class="pallet-table-toolbar">

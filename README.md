@@ -11,16 +11,16 @@ Link the fonts and the stylesheets, pinned to a release:
 ```html
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/tokens.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/typography.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/actions.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/components.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/typography.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/actions.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/components.css">
 ```
 
 Components that respond to clicks or keys need their script too. Add only the ones you use, such as:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.1/dist/dropdown.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/palletds/pallet@v0.1.2/dist/dropdown.js" defer></script>
 ```
 
 The Using Pallet page on the site lists which component needs which script.
