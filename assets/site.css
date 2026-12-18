@@ -617,3 +617,15 @@ kbd { font-weight: var(--pallet-label-semibold-font-weight); }
   .home-layout .page-title, .title-with-logo { margin-top: var(--pallet-spacing-2xl); }
   .hero { padding-top: var(--pallet-spacing-2xl); }
 }
+
+/* Guide search at the top of the sidebar. It stays in view while the list scrolls. */
+.nav-search {
+  position: sticky; top: calc(-1 * var(--pallet-spacing-2xl)); z-index: 1;
+  margin: calc(-1 * var(--pallet-spacing-2xl)) calc(-1 * var(--pallet-spacing-lg)) var(--pallet-spacing-lg);
+  padding: var(--pallet-spacing-2xl) var(--pallet-spacing-lg) var(--pallet-spacing-sm);
+  background: var(--pallet-surface-default);
+}
+.nav-search .pallet-field input::-webkit-search-cancel-button { cursor: pointer; }
+.sidebar.is-searching .nav-group + .nav-group { margin-top: var(--pallet-spacing-lg); }
+.nav-empty { margin: 0 var(--pallet-spacing-md); color: var(--pallet-text-body); }
+.mobile-menu .nav-search { position: static; margin: 0 0 var(--pallet-spacing-lg); padding: 0; }

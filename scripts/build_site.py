@@ -69,6 +69,50 @@ NAV_ICONS = {"Getting started": "flag", "Foundations": "palette",
              "Actions": "touch_app", "Inputs": "edit_note", "Selection": "check_box", "Navigation": "explore", "Feedback": "notifications", "Data display": "table_chart", "Overlays": "layers", "Other components": "widgets"}
 
 
+# Other names people search by, so "toast" finds Snackbar and "select" finds Dropdown.
+SEARCH_KEYWORDS = {
+    "start.html": "install setup cdn react vue framework license getting started",
+    "ai.html": "ai llm prompt claude cursor v0 emergent llms.txt",
+    "foundations/colour.html": "color colour tokens palette surface text border",
+    "foundations/typography.html": "type font text heading body label",
+    "foundations/spacing.html": "space spacing padding gap size radius",
+    "components/button.html": "cta primary secondary action submit",
+    "components/destructive-button.html": "delete remove danger red",
+    "components/link-button.html": "link anchor text button",
+    "components/button-icon.html": "icon button more kebab close",
+    "components/button-group.html": "segmented toggle group view",
+    "components/input-field.html": "text input textbox form label field search",
+    "components/text-area.html": "textarea multiline notes comment",
+    "components/dropdown.html": "select combobox picker options menu",
+    "components/checkbox.html": "check tick multi select",
+    "components/radio.html": "radio button option single choice",
+    "components/switch.html": "toggle on off setting",
+    "components/side-nav.html": "sidebar navigation menu app shell left nav",
+    "components/logo.html": "brand account switcher workspace",
+    "components/header.html": "top bar app bar topbar",
+    "components/breadcrumb.html": "path trail",
+    "components/tabs.html": "tab bar segmented",
+    "components/pagination.html": "pages paging next previous",
+    "components/stepper.html": "steps wizard progress multi step",
+    "components/status-badge.html": "tag chip pill label status",
+    "components/badge-counter.html": "count number notification badge",
+    "components/snackbar.html": "toast notification message alert",
+    "components/progress-bar.html": "loader loading progress meter",
+    "components/empty-state.html": "no data zero state blank no results",
+    "components/table.html": "data grid rows columns sort bulk action select",
+    "components/card.html": "panel container box tile",
+    "components/kpi-card.html": "metric stat number dashboard",
+    "components/key-value.html": "details description list label value",
+    "components/list.html": "rows items list",
+    "components/avatar.html": "profile user initials photo",
+    "components/page-heading.html": "title page header actions",
+    "components/icon-item.html": "icon label meta",
+    "components/separator.html": "divider line hr rule",
+    "components/modal.html": "dialog popup confirm backdrop",
+    "components/drawer.html": "side panel sheet slide over",
+}
+
+
 def page(path, title, body, description, home=False, root=False):
     depth = path.count("/")
     up = "/" if root else "../" * depth
@@ -78,8 +122,15 @@ def page(path, title, body, description, home=False, root=False):
         items = []
         for label, href in links:
             current = ' aria-current="page"' if href == path else ""
-            items.append(f'<li><a href="{up}{href}"{current}>{label}</a></li>')
+            kw = SEARCH_KEYWORDS.get(href, "")
+            items.append(f'<li><a href="{up}{href}"{current} data-keywords="{group.lower()} {kw}">{label}</a></li>')
         nav.append(f'<div class="nav-group"><p class="nav-heading"><span class="pallet-icon" aria-hidden="true">{NAV_ICONS[group]}</span>{group}</p><ul>{"".join(items)}</ul></div>')
+    search = ('<div class="nav-search" role="search"><div class="pallet-field">'
+              '<span class="pallet-icon" aria-hidden="true">search</span>'
+              '<input type="search" class="nav-search__input" aria-label="Search guides" placeholder="Search guides" autocomplete="off" spellcheck="false">'
+              '</div></div>')
+    empty = '<p class="nav-empty" hidden>No guides match. Try another word, such as table or modal.</p>'
+    nav_html = search + "".join(nav) + empty
     top = 'waybill' if path == 'waybill.html' else 'moodboard' if path == 'moodboard.html' else ('' if home else 'guides')
     toc = ""
     if not home:
@@ -156,10 +207,10 @@ def page(path, title, body, description, home=False, root=False):
     <a class="mobile-menu__ext" href="{FIGMA}">{brand("figma")}<span>Figma file</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
     <a class="mobile-menu__ext" href="{GITHUB}">{brand("github")}<span>GitHub</span><span class="pallet-visually-hidden">, opens in a new tab</span><span class="pallet-icon" aria-hidden="true">open_in_new</span></a>
   </nav>
-  <nav class="sidebar mobile-menu__guides" aria-label="Guides">{"".join(nav)}</nav>
+  <nav class="sidebar mobile-menu__guides" aria-label="Guides">{nav_html}</nav>
 </div>
 <div class="{'home-layout' if home else 'layout'}{'' if (home or toc) else ' no-toc'}">
-  {'' if home else '<nav class="sidebar" aria-label="Main navigation">' + "".join(nav) + '</nav>'}
+  {'' if home else '<nav class="sidebar" aria-label="Main navigation">' + nav_html + '</nav>'}
   <main id="main" class="content">
 {body}
 <footer class="site-footer"><p class="site-footer__license">Pallet is free for personal and other noncommercial use under the <a href="{GITHUB}/blob/main/LICENSE">PolyForm Noncommercial License</a>. Commercial use needs a paid license, which you can get by emailing <a href="mailto:mayankjain1717@gmail.com">mayankjain1717@gmail.com</a>.</p></footer>
@@ -172,6 +223,7 @@ def page(path, title, body, description, home=False, root=False):
 <script src="{up}assets/frames.js" defer></script>
 <script src="{up}assets/copy.js" defer></script>
 <script src="{up}assets/menu.js" defer></script>
+<script src="{up}assets/search.js" defer></script>
 </body>
 </html>
 """
