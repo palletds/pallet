@@ -604,3 +604,16 @@ kbd { font-weight: var(--pallet-label-semibold-font-weight); }
   .mb-signs { align-content: center; }
   .mb-sizes { height: auto; min-height: 180px; }
 }
+
+/* Every page starts the same distance below the header: 32px on wider screens and 24px on phones. */
+.content { padding-top: var(--pallet-spacing-3xl); }
+.toc { padding-top: var(--pallet-spacing-3xl); }
+.home-layout .content { padding-top: 0; }
+.home-layout .page-title, .title-with-logo { margin-top: var(--pallet-spacing-3xl); }
+.hero { padding-top: var(--pallet-spacing-3xl); align-items: start; }
+@media (max-width: 960px) {
+  .content { padding-top: var(--pallet-spacing-2xl); }
+  .home-layout .page-title, .title-with-logo, .hero { margin-top: 0; }
+  .home-layout .page-title, .title-with-logo { margin-top: var(--pallet-spacing-2xl); }
+  .hero { padding-top: var(--pallet-spacing-2xl); }
+}
