@@ -610,7 +610,13 @@ kbd { font-weight: var(--pallet-label-semibold-font-weight); }
 .toc { padding-top: var(--pallet-spacing-3xl); }
 .home-layout .content { padding-top: 0; }
 .home-layout .page-title, .title-with-logo { margin-top: var(--pallet-spacing-3xl); }
-.hero { padding-top: var(--pallet-spacing-3xl); align-items: start; }
+.hero { padding-top: var(--pallet-spacing-3xl); align-items: center; }
+/* Centre the hero text on the screenshot itself: on wide screens the caption hangs below it, out of the layout. */
+@media (min-width: 1001px) {
+  .hero-shot { position: relative; }
+  .hero-shot figcaption { position: absolute; top: 100%; left: 0; right: 0; }
+  .hero { padding-bottom: calc(64px + 32px); }
+}
 @media (max-width: 960px) {
   .content { padding-top: var(--pallet-spacing-2xl); }
   .home-layout .page-title, .title-with-logo, .hero { margin-top: 0; }
